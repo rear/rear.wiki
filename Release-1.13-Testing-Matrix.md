@@ -1,0 +1,1 @@
+This page documents the testing performed before the Rear 1.13 release.
