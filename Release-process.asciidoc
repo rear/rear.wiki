@@ -2,13 +2,18 @@ In order to have a well-documented release process, please add the necessary ste
 
 == Preparing
 - Make version modifications
+- update rear.spec file(s) with correct version/date
+- validate (via the mkvendorrpm workflow) RPM files
 - Tag in subversion
 - Tag in Github
-- Create tarball
+- Create tar-ball
 
 == Distribution
-- Add new tarball to Sourceforge
-- Add new tarball to Github downloads at: ...
+- Add new tar-ball to Sourceforge
+- Add new tar-ball to Github downloads at: ...
+- Start the Fedora packaging (pre-requisite is official tar-ball at Sourceforge):
+ * Fedora 15, 16 and 17
+ * EPEL 5 and 6
 
 == Announcing
 - Announce on website
