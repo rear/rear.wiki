@@ -2,6 +2,7 @@ In order to have a well-documented release process, please add the necessary ste
 
 == Preparation
 This all becomes part of +make dist+ target !
+
 - Make version branch of master branch
 - Make version/date modifications (rear, rear.spec)
   * 'please include exact files to modify'
