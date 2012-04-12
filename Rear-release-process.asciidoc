@@ -1,0 +1,30 @@
+In order to have a well-documented release process, please add the necessary steps to the list:
+
+== Preparation
+This all becomes part of +make dist+ target !
+- Make version branch of master branch
+- Make version/date modifications (rear, rear.spec)
+  * 'please include exact files to modify'
+- Test packaging configuration (RPM, DEB, ...)
+  * 'validate (via the mkvendorrpm workflow) RPM files'
+- Commit changes to version branch
+- Tag version branch
+- Create tarball with svn2tar script
+
+== Distribution
+- (Add new tar-ball to Sourceforge)
+- Add new tar-ball to Github downloads at: https://github.com/rear/rear/downloads
+- (Gratien) Start the Fedora packaging (pre-requisite is official tar-ball at Sourceforge):
+  * Fedora 15, 16 and 17
+  * EPEL 5 and 6
+- (Schlomo) Update Rear project at the openSUSE Build Service home:sschapiro/ReaR
+  * All RPM/DEB distros
+  * Push into openSUSE Factory
+  * Push into openSUSE Tumbleweed
+  * Push into openSUSE Update Repos (?)
+
+== Announcement
+- Announce on website at: http://rear.github.com/
+- Announce to announce/users mailing-list
+- Announce to Freecode at: http://freecode.com/projects/rear
+- Announce to Google+ at: https://plus.google.com/u/0/b/100515362141948679328/
