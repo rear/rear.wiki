@@ -5,7 +5,9 @@ This all becomes part of +make dist+ target !
 
 - Make version branch of master branch
 - Make version/date modifications (rear, rear.spec)
-  * 'please include exact files to modify'
+  * usr/share/rear/lib/rear.spec
+  * usr/share/rear/lib/spec/Fedora/rear.sourcespec
+  * usr/share/rear/lib/spec/SUSE_LINUX/rear.sourcespec
 - Test packaging configuration (RPM, DEB, ...)
   * 'validate (via the mkvendorrpm workflow) RPM files'
 - Commit changes to version branch
