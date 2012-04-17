@@ -9,15 +9,19 @@ This all becomes part of +make release+ target !
   * git: git tag -a rear-1.13.0 -m "rear release 1.13.0"
   * git: git push --tags upstream master
 - Make version/date modifications (rear, rear.spec)
-  * 'usr/bin/rear ??'
+  * 'usr/bin/rear ??' (no updates required - I think)
   * usr/share/rear/lib/rear.spec
   * usr/share/rear/lib/spec/Fedora/rear.sourcespec
   * usr/share/rear/lib/spec/SUSE_LINUX/rear.sourcespec
 - Test packaging configuration (RPM, DEB, ...)
-  * 'validate (via the mkvendorrpm workflow) RPM files'
-- Commit changes to version branch
+  * projects/rear/rear/usr/share/rear/contrib/mkvendorrpm
+  * rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm
+  * rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm
+  * mock build + koji builds (for fedora)
+- Commit changes to version branch (if any)
 - Tag version branch
 - Create tarball with svn2tar script
+  * used the ~/RPM/SOURCES/rear-1.13.0.tar.gz (build by rpmbuild)
 
 == Distribution
 This all becomes part of +make dist+ target !
