@@ -1,13 +1,15 @@
 In order to have a well-documented release process, please add the necessary steps to the list:
 
 == Preparation
-This all becomes part of +make dist+ target !
+This all becomes part of +make release+ target !
 
 - Make version branch of master branch
-  * SVN: svn copy trunk releases/1.13.0
-  * SVN: svn commit releases/1.13.0 -m "tag release 1.13.0"
+  * (SVN: svn copy trunk releases/1.13.0)
+  * (SVN: svn commit releases/1.13.0 -m "tag release 1.13.0")
   * git: git tag -a rear-1.13.0 -m "rear release 1.13.0"
+  * git: git push --tags upstream master
 - Make version/date modifications (rear, rear.spec)
+  * 'usr/bin/rear ??'
   * usr/share/rear/lib/rear.spec
   * usr/share/rear/lib/spec/Fedora/rear.sourcespec
   * usr/share/rear/lib/spec/SUSE_LINUX/rear.sourcespec
@@ -18,9 +20,12 @@ This all becomes part of +make dist+ target !
 - Create tarball with svn2tar script
 
 == Distribution
+This all becomes part of +make dist+ target !
+
 - (Add new tar-ball to Sourceforge)
 - Add new tar-ball to Github downloads at: https://github.com/rear/rear/downloads
-- (Gratien) Start the Fedora packaging (pre-requisite is official tar-ball at Sourceforge):
+- (Gratien) Start the Fedora packaging
+  * pre-requisite is official tar-ball at Sourceforge ('can we move the pre-requisite to Github too ?')
   * Fedora 15, 16 and 17
   * EPEL 5 and 6
 - (Schlomo) Update Rear project at the openSUSE Build Service home:sschapiro/ReaR
