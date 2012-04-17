@@ -5,7 +5,8 @@ This all becomes part of +make dist+ target !
 
 - Make version branch of master branch
   * SVN: svn copy trunk releases/1.13.0
-  * SVN: svn commit releases/1.13.0 -m 'tag release 1.13.0'
+  * SVN: svn commit releases/1.13.0 -m "tag release 1.13.0"
+  * git: git tag -a rear-1.13.0 -m "rear release 1.13.0"
 - Make version/date modifications (rear, rear.spec)
   * usr/share/rear/lib/rear.spec
   * usr/share/rear/lib/spec/Fedora/rear.sourcespec
