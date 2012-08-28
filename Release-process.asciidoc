@@ -28,9 +28,10 @@ This all becomes part of +make dist+ target !
 - (Add new tar-ball to Sourceforge)
 - Add new tar-ball to Github downloads at: https://github.com/rear/rear/downloads
 - (Gratien) Start the Fedora packaging
-  * pre-requisite is official tar-ball at Sourceforge ('can we move the pre-requisite to Github too ?')
+  * pre-requisite is official tar-ball at Github
   * Fedora 15, 16 and 17
   * EPEL 5 and 6
+- (Dag) Update package in RPMforge for EL4, EL5 and EL6
 - (Schlomo) Update Rear project at the openSUSE Build Service home:sschapiro/ReaR
   * Push into openSUSE Factory
   * Push into openSUSE Tumbleweed
