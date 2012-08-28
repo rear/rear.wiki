@@ -1,7 +1,12 @@
 In order to have a well-documented release process, please add any necessary steps to the list:
 
+== Testing
+- Create new test matrix in wiki at: https://github.com/rear/rear/wiki
+- Update milestone planning at: https://github.com/rear/rear/issues/milestones
+- Announce freeze period and ask for community testing on rear-users@lists.relax-and-recover.org
+
 == Preparation
-This all becomes part of +make release+ target !
+This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
 - Finalize commits/versions
   * Update the ChangeLog file (when we have one)
@@ -13,13 +18,12 @@ This all becomes part of +make release+ target !
   * +rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm+
   * +rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm+
   * mock build + koji builds (for fedora)
-- Commit changes to version branch (if any)
+- Commit above changes to version branch (if any)
 - Tag version in master branch
   * +git tag -a rear-1.14 -m "Rear release 1.14"+
   * +git push --tags upstream master+
 - Create tarball and OBS builds
-  * +make dist OFFICIAL=1+
-  * +make obs OFFICIAL=1+
+  * +make dist obs OFFICIAL=1+
 
 == Distribution
 This all becomes part of +make dist+ target !
