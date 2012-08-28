@@ -1,4 +1,4 @@
-In order to have a well-documented release process, please add the necessary steps to the list:
+In order to have a well-documented release process, please add any necessary steps to the list:
 
 == Preparation
 This all becomes part of +make release+ target !
@@ -8,19 +8,18 @@ This all becomes part of +make release+ target !
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
 - Test packaging configuration (RPM, DEB, ...)
-  * `make rpm OFFICIAL=1`
-  * `make deb OFFICIAL=1`
-  * projects/rear/rear/usr/share/rear/contrib/mkvendorrpm
-  * rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm
-  * rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm
+  * +make rpm OFFICIAL=1+
+  * +make deb OFFICIAL=1+
+  * +rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm+
+  * +rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm+
   * mock build + koji builds (for fedora)
 - Commit changes to version branch (if any)
 - Tag version in master branch
-  * git: git tag -a rear-1.14 -m "Rear release 1.14"
-  * git: git push --tags upstream master
+  * +git tag -a rear-1.14 -m "Rear release 1.14"+
+  * +git push --tags upstream master+
 - Create tarball and OBS builds
-  * `make dist OFFICIAL=1`
-  * `make obs OFFICIAL=1`
+  * +make dist OFFICIAL=1+
+  * +make obs OFFICIAL=1+
 
 == Distribution
 This all becomes part of +make dist+ target !
