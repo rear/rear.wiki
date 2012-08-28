@@ -3,25 +3,24 @@ In order to have a well-documented release process, please add the necessary ste
 == Preparation
 This all becomes part of +make release+ target !
 
-- Make version branch of master branch
-  * (SVN: svn copy trunk releases/1.13.0)
-  * (SVN: svn commit releases/1.13.0 -m "tag release 1.13.0")
-  * git: git tag -a rear-1.13.0 -m "rear release 1.13.0"
-  * git: git push --tags upstream master
-- Make version/date modifications (rear, rear.spec)
-  * 'usr/bin/rear ??' (no updates required - I think)
-  * usr/share/rear/lib/rear.spec
-  * usr/share/rear/lib/spec/Fedora/rear.sourcespec
-  * usr/share/rear/lib/spec/SUSE_LINUX/rear.sourcespec
+- Finalize commits/versions
+  * Update the ChangeLog file (when we have one)
+  * usr/sbin/rear '(modify VERSION = )'
+  * packaging/rpm/rear.spec '(modify Version:)'
 - Test packaging configuration (RPM, DEB, ...)
+  * `make rpm OFFICIAL=1`
+  * `make deb OFFICIAL=1`
   * projects/rear/rear/usr/share/rear/contrib/mkvendorrpm
   * rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm
   * rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm
   * mock build + koji builds (for fedora)
 - Commit changes to version branch (if any)
-- Tag version branch
-- Create tarball with svn2tar script
-  * used the ~/RPM/SOURCES/rear-1.13.0.tar.gz (build by rpmbuild)
+- Tag version in master branch
+  * git: git tag -a rear-1.14 -m "Rear release 1.14"
+  * git: git push --tags upstream master
+- Create tarball and OBS builds
+  * `make dist OFFICIAL=1`
+  * `make obs OFFICIAL=1`
 
 == Distribution
 This all becomes part of +make dist+ target !
@@ -33,13 +32,12 @@ This all becomes part of +make dist+ target !
   * Fedora 15, 16 and 17
   * EPEL 5 and 6
 - (Schlomo) Update Rear project at the openSUSE Build Service home:sschapiro/ReaR
-  * All RPM/DEB distros
   * Push into openSUSE Factory
   * Push into openSUSE Tumbleweed
   * Push into openSUSE Update Repos (?)
 
-== Announcement
-- Announce on website at: http://rear.github.com/
-- Announce to announce/users mailing-list
-- Announce to Freecode at: http://freecode.com/projects/rear
-- Announce to Google+ at: https://plus.google.com/u/0/b/100515362141948679328/
+== Announcement channels
+- Website at: http://relax-and-recover.org/
+- Mailing lists: rear-announce@lists.relax-and-recover.org and rear-users@lists.relax-and-recover.org
+- Freecode at: http://freecode.com/projects/rear
+- Google+ at: https://plus.google.com/u/0/b/100515362141948679328/
