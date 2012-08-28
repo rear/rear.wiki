@@ -12,6 +12,6 @@ Format: version-architecture : sha-1 OUTPUT/BACKUP
 
 ## Red Hat Enterprise Linux ##
 
-## Suse Enterprise Linux ##
+## Suse Linux Enterprise Server ##
 
 ## Ubuntu ##
