@@ -1,4 +1,4 @@
-This page documents the testing performed before the Rear 1.13 release.
+This page documents the testing performed just before the Relax-and-Recover v1.13.0 release.
 
 Format: version-architecture : sha-1 OUTPUT/BACKUP
 
