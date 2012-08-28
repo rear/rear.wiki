@@ -22,26 +22,23 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 - Tag version in master branch
   * +git tag -a rear-1.14 -m "Rear release 1.14"+
   * +git push --tags upstream master+
-- Create tarball and OBS builds
-  * +make dist obs OFFICIAL=1+
+- Create tarball
+  * +make dist OFFICIAL=1+
 
 == Distribution
-This all becomes part of +make dist+ target !
 
-- (Add new tar-ball to Sourceforge)
 - Add new tar-ball to Github downloads at: https://github.com/rear/rear/downloads
-- (Gratien) Start the Fedora packaging
-  * pre-requisite is official tar-ball at Github
-  * Fedora 15, 16 and 17
-  * EPEL 5 and 6
+- Add new tar-ball to Sourceforge '(People may still look for it there)'
 - (Dag) Update package in RPMforge for EL4, EL5 and EL6
+- (Gratien) Start the Fedora and EPEL packaging
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear)
-  * Push into openSUSE Factory
-  * Push into openSUSE Tumbleweed
-  * Push into openSUSE Update Repos (?)
+  * +make dist obs OFFICIAL=1+
+  * Push into openSUSE Factory (?)
+  * Push into openSUSE Tumbleweed (?)
 
 == Announcement channels
 - Website at: http://relax-and-recover.org/
 - Mailing lists: rear-announce@lists.relax-and-recover.org and rear-users@lists.relax-and-recover.org
 - Freecode at: http://freecode.com/projects/rear
 - Google+ at: https://plus.google.com/u/0/b/100515362141948679328/
+- Linux Weekly News at: lwn@lwn.net
