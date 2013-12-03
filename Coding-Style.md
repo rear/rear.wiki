@@ -1,0 +1,33 @@
+![Draft](http://openclipart.org/image/200px/svg_to_png/172044/Merlin2525_Draft_Business_Stamp_1.png)
+
+# Why
+
+ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to read the ReaR code and subsequently to contribute fixes and enhancements. Here is a collection of coding hints that should help us to get a more consistent code base.
+
+# Code must be easy to read
+
+* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks
+* Variables and functions must have names that explain what they do, even if it makes them a bit longer
+* Use functions to structure longer programs into code blocks that can be understood independantly
+* **TODO** Use `set -eu` to die from unset variables and unhandled errors
+
+# Text Layout
+
+* Indentation with 4 blanks, not tabs
+* Block level statements in same line: `if something ; then`
+
+# Variables
+
+* Curly braces only where really needed: `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`
+* All variables that are used in more than a single script must be all-caps: `$FOO` instead of `$foo` or `$Foo`. 
+* Variables that serve only locally can be lowercased and should be marked with `local`
+
+# Functions
+
+* Use the `function` keyword to define a function
+* Function names are lower case, words separated by underline (`_`)
+
+# test, [, [[, ((
+
+* Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else
+* `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
