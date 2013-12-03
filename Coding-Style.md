@@ -20,7 +20,7 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 
 * Curly braces only where really needed: `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`
 * All variables that are used in more than a single script must be all-caps: `$FOO` instead of `$foo` or `$Foo`. 
-* Variables that serve only locally can be lowercased and should be marked with `local`
+* Variables that are used only locally can be lowercased and should be marked with `local`
 
 # Functions
 
