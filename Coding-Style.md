@@ -10,7 +10,7 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 * Variables and functions must have names that explain what they do, even if it makes them a bit longer
 * Use functions to structure longer programs into code blocks that can be understood independantly
 * **TODO** Use `set -eu` to die from unset variables and unhandled errors
-* Use `$( command )` instead of ``` command ```
+* Use `$( command )` instead of 'command'
 
 # Text Layout
 
