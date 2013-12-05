@@ -6,7 +6,7 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 
 # Code must be easy to read
 
-* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks<br>
+* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
   Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
 * Variables and functions must have names that explain what they do, even if it makes them a bit longer
 * Use functions to structure longer programs into code blocks that can be understood independantly
