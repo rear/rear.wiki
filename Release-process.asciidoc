@@ -10,6 +10,7 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
 - Finalize commits/versions
   * Update the ChangeLog file (when we have one)
+  * cp (rear-webpages)/documentation/release-notes-1-xx.md doc/rear-release-notes.txt
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
 - Test packaging configuration (RPM, DEB, ...)
@@ -17,19 +18,18 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * +make deb OFFICIAL=1+
   * +rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm+
   * +rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm+
-  * mock build + koji builds (for fedora)
+  * mock build + koji builds (for fedora); or use the fedora release procedures with +git+
 - Commit above changes to version branch (if any)
 - Tag version in master branch
   * +git tag -a rear-1.14 -m "Rear release 1.14"+
 - Create OBS build
   * +make obs OFFICIAL=1+
 - If everything looks OK
-  * +git push --tags upstream master+
+  * +git push --tags upstream master+  (did not work anymore)
 
 == Distribution
 
-- Add new tar-ball to Github downloads at: https://github.com/rear/rear/downloads
-- Add new tar-ball to Sourceforge '(People may still look for it there)'
+- Add new tar-ball to Sourceforge
 - (Dag) Update package in RPMforge for EL4, EL5 and EL6
 - (Gratien) Start the Fedora and EPEL packaging
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear)
