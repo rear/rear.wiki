@@ -23,16 +23,17 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 - Commit above changes to version branch (if any)
 - Tag version in master branch
   * +git tag -a rear-1.14 -m "Rear release 1.14"+
+  * +git tag -a 1.14 -m "Rear release 1.14"+
 - Create OBS build
   * +make obs OFFICIAL=1+
 - If everything looks OK
-  * +git push --tags upstream master+  (did not work anymore)
+  * +git push --tags+
 
 == Distribution
 
 - Add new tar-ball to Sourceforge
 - (Dag) Update package in RPMforge for EL4, EL5 and EL6
-- (Gratien) Start the Fedora and EPEL packaging
+- (Gratien) Start the Fedora and EPEL (EL5, EL6, EL7) packaging
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear)
   * Push into openSUSE Factory (?)
   * Push into openSUSE Tumbleweed (?)
