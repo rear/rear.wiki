@@ -14,6 +14,8 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * edit/update rear.8.txt man page with new version nr and go over it to modify what is needed
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
+  * packaging/debian/rear.dsc '(modify Version:)'
+  * packaging/debian/changelog '(add changelog entries)'
 - Test packaging configuration (RPM, DEB, ...)
   * +make rpm OFFICIAL=1+
   * +make deb OFFICIAL=1+
