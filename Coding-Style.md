@@ -34,5 +34,8 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 * Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
 
-See also [Shell Style Guide](http://google-styleguide.googlecode.com/svn/trunk/shell.xml)
+See also:
+
+[Shell Style Guide](http://google-styleguide.googlecode.com/svn/trunk/shell.xml)
+
 [Filenames and Pathnames in Shell: How to do it Correctly](http://www.dwheeler.com/essays/filenames-in-shell.html)
