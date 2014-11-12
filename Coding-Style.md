@@ -35,3 +35,4 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
 
 See also [Shell Style Guide](http://google-styleguide.googlecode.com/svn/trunk/shell.xml)
+[Filenames and Pathnames in Shell: How to do it Correctly](http://www.dwheeler.com/essays/filenames-in-shell.html)
