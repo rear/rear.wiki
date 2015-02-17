@@ -10,6 +10,7 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
 - Finalize commits/versions
   * Update the ChangeLog file (when we have one)
+  * use +git log --oneline+ to find all modifications since last release. Add to release notes 
   * cp (rear-webpages)/documentation/release-notes-1-xx.md doc/rear-release-notes.txt
   * edit/update rear.8.txt man page with new version nr and go over it to modify what is needed
   * usr/sbin/rear '(modify VERSION = )'
