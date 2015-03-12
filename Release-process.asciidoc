@@ -11,7 +11,7 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 - Finalize commits/versions
   * Update the ChangeLog file (when we have one)
   * use +git log --oneline+ to find all modifications since last release. Add to release notes 
-  * cp (rear-webpages)/documentation/release-notes-1-xx.md doc/rear-release-notes.txt
+  * w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-1-xx >doc/rear-release-notes.txt
   * edit/update rear.8.txt man page with new version nr and go over it to modify what is needed
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
@@ -20,13 +20,13 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 - Test packaging configuration (RPM, DEB, ...)
   * +make rpm OFFICIAL=1+
   * +make deb OFFICIAL=1+
-  * +rpmlint -vi ~/RPM/RPMS/noarch/rear-1.13.0-1.fc16.noarch.rpm+
-  * +rpmlint -vi ~/RPM/SRPMS/rear-1.13.0-1.fc16.src.rpm+
+  * +rpmlint -vi ~/RPM/RPMS/noarch/rear-1.xx.0-1.fc16.noarch.rpm+
+  * +rpmlint -vi ~/RPM/SRPMS/rear-1.xx.0-1.fc16.src.rpm+
   * mock build + koji builds (for fedora); or use the fedora release procedures with +git+
 - Commit above changes to version branch (if any)
 - Tag version in master branch
-  * +git tag -a rear-1.14 -m "Rear release 1.14"+
-  * +git tag -a 1.14 -m "Rear release 1.14"+
+  * +git tag -a rear-1.xx -m "Rear release 1.xx"+
+  * +git tag -a 1.xx -m "Rear release 1.xx"+
 - Create OBS build
   * +make obs OFFICIAL=1+
 - If everything looks OK
