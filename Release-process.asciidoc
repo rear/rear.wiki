@@ -17,6 +17,9 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * packaging/rpm/rear.spec '(modify Version:)'
   * packaging/debian/rear.dsc '(modify Version:)'
   * packaging/debian/changelog '(add changelog entries)'
+- Tag version in master branch
+  * +git tag -a rear-1.xx -m "Rear release 1.xx"+
+  * +git tag -a 1.xx -m "Rear release 1.xx"+
 - Test packaging configuration (RPM, DEB, ...)
   * +make rpm OFFICIAL=1+
   * +make deb OFFICIAL=1+
@@ -24,9 +27,7 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * +rpmlint -vi ~/RPM/SRPMS/rear-1.xx.0-1.fc16.src.rpm+
   * mock build + koji builds (for fedora); or use the fedora release procedures with +git+
 - Commit above changes to version branch (if any)
-- Tag version in master branch
-  * +git tag -a rear-1.xx -m "Rear release 1.xx"+
-  * +git tag -a 1.xx -m "Rear release 1.xx"+
+
 - Create OBS build
   * +make obs OFFICIAL=1+
 - If everything looks OK
