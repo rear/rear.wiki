@@ -32,6 +32,11 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * +make obs OFFICIAL=1+
 - If everything looks OK
   * +git push --tags+
+- If you need afterwards some fixes to be applied you can remove the tags as follow:
+  * +git tag -d 1.xx+
+  * +git tag -d rear-1.xx+
+  * +git push origin :refs/tags/1.xx+
+  * +git push origin :refs/tags/rear-1.xx+
 
 == Distribution
 
