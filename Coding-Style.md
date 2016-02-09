@@ -33,6 +33,7 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 
 * Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
+* Instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then` instead
 
 See also:
 
