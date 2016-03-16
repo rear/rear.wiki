@@ -12,7 +12,7 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * Update the ChangeLog file (when we have one), or the release notes on the rear web pages
   * use +git log --oneline+ to find all modifications since last release. Add to release notes 
   * w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-1-xx >doc/rear-release-notes.txt
-  * edit/update rear.8.txt man page with new version nr and go over it to modify what is needed
+  * edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
   * packaging/debian/rear.dsc '(modify Version:)'
