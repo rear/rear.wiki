@@ -2,7 +2,7 @@
 
 # Why
 
-ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to read the ReaR code and subsequently to contribute fixes and enhancements. Here is a collection of coding hints that should help us to get a more consistent code base.
+Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to read the Relax-and-Recover code and subsequently to contribute fixes and enhancements. Here is a collection of coding hints that should help us to get a more consistent code base.
 
 # Code must be easy to read
 
@@ -33,7 +33,12 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 
 * Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
-* Instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then` instead
+
+# Relax-and-Recover functions
+
+Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again.
+
+* `is_true` and `is_false`: See lib/global-functions.sh how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then` instead
 
 See also:
 
