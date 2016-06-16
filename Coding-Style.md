@@ -38,9 +38,9 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again.
 
-* `is_true` and `is_false`: See lib/global-functions.sh how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then` instead
+* `is_true` and `is_false`: See lib/global-functions.sh how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then`
 
-See also:
+# See also
 
 [Shell Style Guide](https://google.github.io/styleguide/shell.xml)
 
