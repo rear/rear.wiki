@@ -36,7 +36,7 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 # Relax-and-Recover functions
 
-Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again.
+Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again. The Relax-and-Recover functions are implemented in various lib/*-functions.sh files.
 
 * `is_true` and `is_false`: See lib/global-functions.sh how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then`
 
