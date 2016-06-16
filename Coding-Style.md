@@ -29,16 +29,20 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 * Use the `function` keyword to define a function.
 * Function names are lower case, words separated by underline (`_`).
 
-# test, [, [[, ((
-
-* Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else.
-* `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
-
 # Relax-and-Recover functions
 
 Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again. The Relax-and-Recover functions are implemented in various [lib/*-functions.sh files] ( https://github.com/rear/rear/tree/master/usr/share/rear/lib).
 
 * `is_true` and `is_false`: See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then`.
+
+# test, [, [[, ((
+
+* Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else.
+* `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
+
+# paired parenthesis
+
+* Use paired parenthesis for `case` patterns as in `case WORD in (PATTERN) COMMANDS ;; esac` so that editor commands (like '%' in `vi`) that check for matching opening and closing parenthesis work everywhere in the code.
 
 # See also
 
