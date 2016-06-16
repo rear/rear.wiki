@@ -8,12 +8,15 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 * Variables and functions must have names that explain what they do, even if it makes them a bit longer.
 * Use functions to structure longer programs into code blocks that can be understood independently.
-* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks. Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
+* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
+ Exceptions are simple do-or-die statements like<br>
+ `some-command || Error "error message"`<br>
+ and only if it aids readability compared to a full if-then-else clause.
 * Use `$( command )` instead of backticks `` `command` ``.
 * Use spaces when possible to aid readability like<br>
- `pipe_output=( $( command1 option1 | command2 option2 ) )`<br>
+ `output=( $( command1 option1 | command2 option2 ) )`<br>
  instead of<br>
- `pipe_output=($(command1 option1|command2 option2))`.
+ `output=($(command1 option1|command2 option2))`.
 
 # Code should be easy to understand
 
@@ -32,12 +35,15 @@ By default bash proceeds with the next command when something failed. Do not let
 # Text Layout
 
 * Indentation with 4 blanks, not tabs.
-* Block level statements in same line: `if something ; then`
+* Block level statements in same line:<br>
+ `if something ; then`
 
 # Variables
 
-* Curly braces only where really needed: `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`.
-* All variables that are used in more than a single script must be all-caps: `$FOO` instead of `$foo` or `$Foo`. 
+* Curly braces only where really needed:<br>
+ `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`.
+* All variables that are used in more than a single script must be all-caps:<br>
+ `$FOO` instead of `$foo` or `$Foo`. 
 * Variables that are used only locally can be lowercased and should be marked with `local`.
 
 # Functions
@@ -49,7 +55,12 @@ By default bash proceeds with the next command when something failed. Do not let
 
 Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again. The Relax-and-Recover functions are implemented in various [lib/*-functions.sh files] ( https://github.com/rear/rear/tree/master/usr/share/rear/lib).
 
-* `is_true` and `is_false`: See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then`.
+* `is_true` and `is_false`:<br>
+ See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them.<br>
+ For example instead of using<br>
+ `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then`<br>
+ use<br>
+ `if ! is_true "$USE_CFG2HTML" ; then`.
 
 # test, [, [[, ((
 
@@ -58,7 +69,9 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 
 # paired parenthesis
 
-* Use paired parenthesis for `case` patterns as in `case WORD in (PATTERN) COMMANDS ;; esac` so that editor commands (like '%' in `vi`) that check for matching opening and closing parenthesis work everywhere in the code.
+* Use paired parenthesis for `case` patterns as in<br>
+ `case WORD in (PATTERN) COMMANDS ;; esac`<br>
+ so that editor commands (like '%' in `vi`) that check for matching opening and closing parenthesis work everywhere in the code.
 
 # See also
 
