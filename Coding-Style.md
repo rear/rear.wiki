@@ -37,6 +37,6 @@ ReaR is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 
 
 See also:
 
-[Shell Style Guide](http://google-styleguide.googlecode.com/svn/trunk/shell.xml)
+[Shell Style Guide](https://google.github.io/styleguide/shell.xml)
 
 [Filenames and Pathnames in Shell: How to do it Correctly](http://www.dwheeler.com/essays/filenames-in-shell.html)
