@@ -26,7 +26,7 @@ Do not only tell **what** the code does (i.e. the implementation details) but al
 
 # Code should be fail-safe
 
-By default bash proceeds with the next command when something failed. Do not let your code bildly proceed in case of errors.
+By default bash proceeds with the next command when something failed. Do not let your code blindly proceed in case of errors because that could make it hard to find the root cause of a failure when it errors out somewhere later at a unrelated place with a weird error message which could lead to false fixes that cure only a particular symptom but not the root cause.
 
 * At least test mandatory conditions before proceeding. If a mandatory condition is not fulfilled abort with `Error "meaningful error message"`, see 'Relax-and-Recover functions' below.
 * Preferably in new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with<br>
