@@ -2,7 +2,7 @@
 
 # Why
 
-Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to read the Relax-and-Recover code and subsequently to contribute fixes and enhancements. Here is a collection of coding hints that should help us to get a more consistent code base.
+Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements. Here is a collection of coding hints that should help us to get a more consistent code base.
 
 # Code must be easy to read
 
@@ -29,7 +29,9 @@ Do not only tell **what** the code does (i.e. the implementation details) but al
 By default bash proceeds with the next command when something failed. Do not let your code bildly proceed in case of errors.
 
 * At least test mandatory conditions before proceeding. If a mandatory condition is not fulfilled abort with `Error "meaningful error message"`, see 'Relax-and-Recover functions' below.
-* Preferably in new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with `apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"`, see [usr/sbin/rear] (https://github.com/rear/rear/blob/master/usr/sbin/rear).
+* Preferably in new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with<br>
+ `apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"`<br>
+ see [usr/sbin/rear] (https://github.com/rear/rear/blob/master/usr/sbin/rear).
 * **TODO** Use `set -eu` and `set -o pipefail` also in existing scripts, see [make rear working with ''set -ue -o pipefail"] (https://github.com/rear/rear/issues/700).
 
 # Text Layout
