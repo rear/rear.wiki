@@ -8,37 +8,37 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
   Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
-* Variables and functions must have names that explain what they do, even if it makes them a bit longer
-* Use functions to structure longer programs into code blocks that can be understood independantly
+* Variables and functions must have names that explain what they do, even if it makes them a bit longer.
+* Use functions to structure longer programs into code blocks that can be understood independantly.
 * **TODO** Use `set -eu` to die from unset variables and unhandled errors
-* Use `$( command )` instead of backticks `` `command` ``
+* Use `$( command )` instead of backticks `` `command` ``.
 
 # Text Layout
 
-* Indentation with 4 blanks, not tabs
+* Indentation with 4 blanks, not tabs.
 * Block level statements in same line: `if something ; then`
 
 # Variables
 
-* Curly braces only where really needed: `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`
+* Curly braces only where really needed: `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`.
 * All variables that are used in more than a single script must be all-caps: `$FOO` instead of `$foo` or `$Foo`. 
-* Variables that are used only locally can be lowercased and should be marked with `local`
+* Variables that are used only locally can be lowercased and should be marked with `local`.
 
 # Functions
 
-* Use the `function` keyword to define a function
-* Function names are lower case, words separated by underline (`_`)
+* Use the `function` keyword to define a function.
+* Function names are lower case, words separated by underline (`_`).
 
 # test, [, [[, ((
 
-* Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else
+* Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else.
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
 
 # Relax-and-Recover functions
 
 Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again. The Relax-and-Recover functions are implemented in various [lib/*-functions.sh files] ( https://github.com/rear/rear/tree/master/usr/share/rear/lib).
 
-* `is_true` and `is_false`: See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then`
+* `is_true` and `is_false`: See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them. For example instead of using `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then` use `if ! is_true "$USE_CFG2HTML" ; then`.
 
 # See also
 
