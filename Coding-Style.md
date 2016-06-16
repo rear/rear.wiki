@@ -10,8 +10,15 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
   Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
 * Variables and functions must have names that explain what they do, even if it makes them a bit longer.
 * Use functions to structure longer programs into code blocks that can be understood independantly.
-* **TODO** Use `set -eu` to die from unset variables and unhandled errors
 * Use `$( command )` instead of backticks `` `command` ``.
+* Use spaces when possible to aid readability like `pipe_output=( $( command1 option1 | command2 option2 ) )` instead of `pipe_output=($(command1 option1|command2 option2))`.
+
+# Code should be fail-safe
+
+By default bash proceeds with the next command when something failed. Do not let your code bildly proceed in case of errors. At least test mandatory conditions before proceeding.
+
+* In new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with `apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"`, see [usr/sbin/rear] (https://github.com/rear/rear/blob/master/usr/sbin/rear).
+* **TODO** Use `set -eu` and `set -o pipefail` also in existing scripts, see [make rear working with ''set -ue -o pipefail"] (https://github.com/rear/rear/issues/700).
 
 # Text Layout
 
