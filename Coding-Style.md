@@ -6,12 +6,17 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 # Code must be easy to read
 
-* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
-  Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
 * Variables and functions must have names that explain what they do, even if it makes them a bit longer.
 * Use functions to structure longer programs into code blocks that can be understood independently.
+* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks. Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
 * Use `$( command )` instead of backticks `` `command` ``.
 * Use spaces when possible to aid readability like `pipe_output=( $( command1 option1 | command2 option2 ) )` instead of `pipe_output=($(command1 option1|command2 option2))`.
+
+# Code should be easy to understand (i.e. code should be well maintainable)
+
+Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**). See [the reasoning behind this section] (https://github.com/rear/rear/pull/816).
+
+* Provide meaningful comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance it as needed.
 
 # Code should be fail-safe
 
