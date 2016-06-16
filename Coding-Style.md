@@ -12,9 +12,9 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 * Use `$( command )` instead of backticks `` `command` ``.
 * Use spaces when possible to aid readability like `pipe_output=( $( command1 option1 | command2 option2 ) )` instead of `pipe_output=($(command1 option1|command2 option2))`.
 
-# Code should be easy to understand (i.e. code should be well maintainable)
+# Code should be easy to understand
 
-Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**). See [the reasoning behind this section] (https://github.com/rear/rear/pull/816).
+Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**) to make the code maintainable. See [the reasoning behind this section] (https://github.com/rear/rear/pull/816).
 
 * Provide meaningful comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance it as needed.
 
