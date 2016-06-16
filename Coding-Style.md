@@ -42,6 +42,6 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 
 # See also
 
-[Shell Style Guide](https://google.github.io/styleguide/shell.xml)
+[Google Shell Style Guide](https://google.github.io/styleguide/shell.xml)
 
 [Filenames and Pathnames in Shell: How to do it Correctly](http://www.dwheeler.com/essays/filenames-in-shell.html)
