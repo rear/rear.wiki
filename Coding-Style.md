@@ -10,7 +10,10 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 * Use functions to structure longer programs into code blocks that can be understood independently.
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks. Exceptions are simple do-or-die statements like `some-command || die failed to do something` and only if it aids readability compared to a full if-then-else clause.
 * Use `$( command )` instead of backticks `` `command` ``.
-* Use spaces when possible to aid readability like `pipe_output=( $( command1 option1 | command2 option2 ) )` instead of `pipe_output=($(command1 option1|command2 option2))`.
+* Use spaces when possible to aid readability like<br>
+ `pipe_output=( $( command1 option1 | command2 option2 ) )`<br>
+ instead of<br>
+ `pipe_output=($(command1 option1|command2 option2))`.
 
 # Code should be easy to understand
 
