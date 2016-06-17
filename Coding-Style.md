@@ -24,10 +24,11 @@ Do not only tell **what** the code does (i.e. the implementation details) but al
 
 * Provide meaningful comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance it as needed.
 
-# Code should be fail-safe
+# Try to care about possible errors
 
-By default bash proceeds with the next command when something failed. Do not let your code blindly proceed in case of errors because that could make it hard to find the root cause of a failure when it errors out somewhere later at a unrelated place with a weird error message which could lead to false fixes that cure only a particular symptom but not the root cause.
+By default bash proceeds with the next command when something failed. Do not let your code blindly proceed in case of errors because that could make it hard to find the root cause of a failure when it errors out somewhere later at an unrelated place with a weird error message which could lead to false fixes that cure only a particular symptom but not the root cause.
 
+* In case of errors better abort than to blindly proceed.
 * At least test mandatory conditions before proceeding. If a mandatory condition is not fulfilled abort with `Error "meaningful error message"`, see 'Relax-and-Recover functions' below.
 * Preferably in new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with<br>
  `apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"`<br>
