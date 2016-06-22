@@ -23,6 +23,7 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**) to make the code maintainable. See [the reasoning behind this section] (https://github.com/rear/rear/pull/816).
 
 * Provide meaningful comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance it as needed.
+* If there is a GitHub issue or another URL available for a particular piece of code provide a comment with the GitHub issue or any other URL that tells about the reasoning behind current implementation details.
 
 # Try to care about possible errors
 
