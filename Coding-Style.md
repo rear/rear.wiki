@@ -6,7 +6,7 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 # Code must be easy to read
 
-* Variables and functions must have names that explain what they do, even if it makes them a bit longer.
+* Variables and functions must have names that explain what they do, even if it makes them longer. Avoid too short names, in particular do not use one-letter-names (like a variable named `i` - just try to 'grep' for it over the whole code to find where code is that is related to `i`). In general names should consist of two parts, a generic part plus a specific part to make them meaningful. For example `dev` is basically meaningless because there are so many different kind of device-like thingies. Use names like `boot_dev` or even  better `boot_partition_device_node` to make it unambiguous what that thingy actually is about. Use different names for different things so that others can easily 'grep' over the whole code for it and get a correct overview what actually belongs to that particular thingy.
 * Use functions to structure longer programs into code blocks that can be understood independently.
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
  Exceptions are simple do-or-die statements like<br>
@@ -75,7 +75,7 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 
 * Use paired parenthesis for `case` patterns as in<br>
  `case WORD in (PATTERN) COMMANDS ;; esac`<br>
- so that editor commands (like '%' in `vi`) that check for matching opening and closing parenthesis work everywhere in the code.
+ so that editor commands (like '%' in 'vi') that check for matching opening and closing parenthesis work everywhere in the code.
 
 # See also
 
