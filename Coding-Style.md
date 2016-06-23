@@ -6,7 +6,7 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 # Make yourself understood
 
-Make yourself understood to enable others to fix and enhance your code properly as needed.
+Make yourself understood to enable others to fix and enhance your code properly as needed. From this overall idea the following coding hints are derived:
 
 # Code must be easy to read
 
