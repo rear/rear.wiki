@@ -47,6 +47,18 @@ One same Relax-and-Recover code must work on various different systems. On older
 * Provide explanatory comments that tell what a dirty hack does together with a GitHub issue or any other URL that tell about the reasoning behind the dirty hack to enable others to properly adapt or clean up a dirty hack at any time later when the reason for it had changed or gone away.
 * Try as good as you can to foresee possible errors or failures of a dirty hack and error out with meaningful error messages if things go wrong to enable others to understand the reason behind a failure.
 
+For example a dirty hack like the following is perfectly acceptable:
+<pre>
+# FIXME: Dirty hack to make it work
+# on "FUBAR Linux version 666"
+# where COMMAND sometimes inexplicably fails
+# but always works after at most 3 attempts
+# see http://example.org/issue12345
+# Retries should have no bad effect on other systems
+# where the first run of COMMAND works.
+COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
+</pre>
+
 # Text Layout
 
 * Indentation with 4 blanks, not tabs.
