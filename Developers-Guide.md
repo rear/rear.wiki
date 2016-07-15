@@ -12,7 +12,7 @@ and assumptions how Relax-and-Recover is meant to work.
 
 We want to make it easier for everybody to understand the basic ideas
 behind how Relax-and-Recover is meant to work and subsequently
-to contribute code in a more consistent way.
+to contribute code that works in compliance with those ideas.
 
 Don't be afraid to contribute to Relax-and-Recover
 even if your contribution is not yet in full compliance
