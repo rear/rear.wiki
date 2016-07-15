@@ -14,6 +14,11 @@ We want to make it easier for everybody to understand the basic ideas
 behind how Relax-and-Recover is meant to work and subsequently
 to contribute code that works in compliance with those ideas.
 
+In contrast to our [Coding Style](https://github.com/rear/rear/wiki/Coding-Style) guidelines that mainly describe what the preferred textual form
+should be when writing Relax-and-Recover code, this Developers Guide
+is primarily meant to describe what the preferred behaviour is that
+the code should implement to achieve a consistent user experience.
+
 Don't be afraid to contribute to Relax-and-Recover
 even if your contribution is not yet in full compliance
 with the way how Relax-and-Recover is meant to work.
