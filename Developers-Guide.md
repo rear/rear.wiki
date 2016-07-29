@@ -23,3 +23,17 @@ Don't be afraid to contribute to Relax-and-Recover
 even if your contribution is not yet in full compliance
 with the way how Relax-and-Recover is meant to work.
 This is an ongoing step by step process.
+
+The text below is currently (as of this writing July 2016) only meant as a preliminary proposal subject to further discussion:
+
+# The user's ultimate expectation: "rear recover" works
+
+On the one hand the user would expect that after "rear mkbackup" had succeeded "rear recover" will also succeed.
+
+# The developer's impossible task: "rear recover" works
+
+On the other hand it is in practice impossible to ensure that after "rear mkbackup" had succeeded "rear recover" will also succeed.
+
+# Goal: Reasonable compromise between ultimate expectation and feasibility
+
+The way out of the contradiction between the user's ultimate expectation and what the developer can provide in practice with reasonable effort within finite (limited) time is a compromise between ultimate expectation and feasibility.
