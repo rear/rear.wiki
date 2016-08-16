@@ -6,7 +6,14 @@ Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bash
 
 # Make yourself understood
 
-Make yourself understood to enable others to fix and enhance your code properly as needed. From this overall idea the following coding hints are derived:
+Make yourself understood to enable others to fix and enhance your code properly as needed. From this overall idea the following coding hints are derived.
+
+For the fun of it an extreme example what coding style should be avoided:
+<pre>
+#!/bin/bash
+for i in `seq 1 2 $((2*$1-1))`;do ((j+=i))&&echo $j;done
+</pre>
+Try to find out what that code is about - it does a useful thing.
 
 # Code must be easy to read
 
@@ -24,10 +31,28 @@ Make yourself understood to enable others to fix and enhance your code properly 
 
 # Code should be easy to understand
 
-Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**) to make the code maintainable. See [the reasoning behind this section] (https://github.com/rear/rear/pull/816).
+Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**) to make the code maintainable.
 
 * Provide meaningful comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance it as needed.
 * If there is a GitHub issue or another URL available for a particular piece of code provide a comment with the GitHub issue or any other URL that tells about the reasoning behind current implementation details.
+
+Here the initial example so that one can understand what it is about:
+<pre>
+#!/bin/bash
+# output the first N square numbers
+# by summing up the first N odd numbers 1 3 ... 2*N-1
+# where each nth partial sum is the nth square number
+# see https://en.wikipedia.org/wiki/Square_number#Properties
+N=$1
+if ! [[ $N =~ ^[0-9]+$ ]] ; then
+    echo "Input must be non-negative integer." 1>&2
+    exit 1
+fi
+square_number=0
+for odd_number in $( seq 1 2 $(( 2 * N - 1 )) ) ; do
+    (( square_number += odd_number )) && echo $square_number
+done
+</pre>
 
 # Try to care about possible errors
 
