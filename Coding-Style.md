@@ -11,7 +11,7 @@ Make yourself understood to enable others to fix and enhance your code properly 
 For the fun of it an extreme example what coding style should be avoided:
 <pre>
 #!/bin/bash
-for i in `seq 1 2 $((2*$1-1))`;do ((j+=i))&&echo $j;done
+for i in `seq 1 2 $((2*$1-1))`;do echo $((j+=i));done
 </pre>
 Try to find out what that code is about - it does a useful thing.
 
