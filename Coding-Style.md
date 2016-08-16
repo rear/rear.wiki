@@ -43,6 +43,8 @@ Here the initial example so that one can understand what it is about:
 # by summing up the first N odd numbers 1 3 ... 2*N-1
 # where each nth partial sum is the nth square number
 # see https://en.wikipedia.org/wiki/Square_number#Properties
+# this way it is a little bit faster for big N compared to
+# calculating each square number on its own via multiplication
 N=$1
 if ! [[ $N =~ ^[0-9]+$ ]] ; then
     echo "Input must be non-negative integer." 1>&2
