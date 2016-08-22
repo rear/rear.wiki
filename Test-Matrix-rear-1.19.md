@@ -31,3 +31,22 @@ Comment:     Modified /usr/share/rear/finalize/Linux-i386/22_install_grub2.sh, g
 ---
 >         grub_prefix=/$grub_name
 ````
+
+## Hardware
+
+### PowerVM (IBM Power Virtualization)
+* PowerVM RHEL7.2 ppc64 (with multipathing SAN boot device) NETFS/ISO + grub2 menu
+* PowerVM RHEL7.2 ppc64le (with multipathing SAN boot device) NETFS/ISO + grub2 menu
+* PowerVM RHEL6.7 ppc64 (with multipathing SAN boot device) NETFS/ISO + grub2 menu
+* PowerVM ubuntu16.04 ppc64le (with multipathing SAN boot device) NETFS/ISO + grub2 menu
+* PowerVM sles11sp3 ppc64 (with multipathing SAN boot device) NETFS/ISO + grub2 menu
+
+### PowerKVM (KVM Virtualization for POWER)
+* PowerKVM RHEL7.2 ppc64 NETFS/ISO + grub2 menu
+* PowerKVM RHEL7.2 ppc64le NETFS/ISO + grub2 menu
+* PowerKVM RHEL6.7 ppc64 NETFS/ISO + grub2 menu
+* PowerKVM ubuntu16.04 ppc64le NETFS/ISO + grub2 menu
+* PowerKVM sles11sp3 ppc64 NETFS/ISO + grub2 menu
+
+### PowerNV (POWER Non-Virtualized aka BareMetal)
+* PowerNV RHEL7.2 ppc64le NETFS/ISO + grub2 menu
