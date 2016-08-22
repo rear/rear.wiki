@@ -1,4 +1,4 @@
-# Test Matrix: rear-18
+# Test Matrix: rear-1.18
 
 The purpose is to sum up all tests performed for the new release of rear-1.18 (hopefully in February 2016)
 
@@ -19,3 +19,6 @@ The purpose is to sum up all tests performed for the new release of rear-1.18 (h
 ## Debian
 
 ## Ubuntu
+
+## Gentoo
+
