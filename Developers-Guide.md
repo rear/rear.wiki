@@ -39,3 +39,11 @@ On the other hand it is in practice impossible to ensure that after "rear mkback
 The way out of the contradiction between the user's ultimate expectation and what the developer can provide in practice with reasonable effort within finite (limited) time is a compromise between ultimate expectation and feasibility.
 
 Specific guidelines about that compromise are subject to further discussion...
+
+# GitHub branches of rear
+
+We have currently 2 main branches:
+* dev
+* master
+
+All commits will be done against the dev branch and only when we are satisfied with the results then we will merge it into the master branch as well. For details see our [development page](http://relax-and-recover.org/development/).
