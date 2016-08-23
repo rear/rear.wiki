@@ -1,7 +1,10 @@
 # Test Matrix: rear-1.19
 
-The purpose is to sum up all tests performed for the new release of rear-1.19 (hopefully in September/October 2016)
+The purpose is to sum up all tests performed of the new release of rear-1.19 (hopefully somewhere in September/October 2016).
 
+The goal is **not** to release before all test validations were performed on all below mentioned GNU/Linux distributions for the _BACKUP=NETFS_ scheme (more are desired, but not mandatory).
+
+Therefore, as we do not have the hardware available to test everything we do need your help! Please when you have successfully tested rear (latest github version) send us your validation reports (use the command **rear validate**).
 ***
 
 ## RHEL related architectures
@@ -32,7 +35,9 @@ Comment:     Modified /usr/share/rear/finalize/Linux-i386/22_install_grub2.sh, g
 >         grub_prefix=/$grub_name
 ````
 
-## Hardware
+## Hardware Vendors
+
+We have received confirmation of the following list of successful tests executed by IBM, France with the latest rear version (available on GitHub):
 
 ### PowerVM (IBM Power Virtualization)
 * PowerVM RHEL7.2 ppc64 (with multipathing SAN boot device) NETFS/ISO + grub2 menu
