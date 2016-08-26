@@ -26,16 +26,25 @@ Try to find out what that code is about - it does a useful thing.
 # Code must be easy to read
 
 * Variables and functions must have names that explain what they do, even if it makes them longer. Avoid too short names, in particular do not use one-letter-names (like a variable named `i` - just try to 'grep' for it over the whole code to find code that is related to `i`). In general names should consist of two parts, a generic part plus a specific part to make them meaningful. For example `dev` is basically meaningless because there are so many different kind of device-like thingies. Use names like `boot_dev` or even  better `boot_partition` versus `bootloader_install_device` to make it unambiguous what that thingy actually is about. Use different names for different things so that others can 'grep' over the whole code and get a correct overview what actually belongs to a particular name.
+* Introduce intermediate variables with meaningful names to tell what is going on.<br>
+ For example instead of running commands with obfuscated arguments like<br>
+ `rm -f $( ls ... | sed ... | grep ... | awk ... )`<br>
+ which looks scaring (what the heck gets deleted here?) better use<br>
+ `scratchpad_dirs="..."`<br>
+ `scratchpad_files=$( ls $scratchpad_dirs | sed ... | grep ... )`<br>
+ `obsolete_scratchpad_files=$( echo $scratchpad_files | awk ... )`<br>
+ `rm -f $obsolete_scratchpad_files`<br>
+ that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
 * Use functions to structure longer programs into code blocks that can be understood independently.
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
  Exceptions are simple do-or-die statements like<br>
- `some-command || Error "error message"`<br>
+ `COMMAND || Error "meaningful error message"`<br>
  and only if it aids readability compared to a full if-then-else clause.
-* Use `$( command )` instead of backticks `` `command` ``.
+* Use `$( COMMAND )` instead of backticks `` `COMMAND` ``
 * Use spaces when possible to aid readability like<br>
- `output=( $( command1 option1 | command2 option2 ) )`<br>
+ `output=( $( COMMAND1 OPTION1 | COMMAND2 OPTION2 ) )`<br>
  instead of<br>
- `output=($(command1 option1|command2 option2))`.
+ `output=($(COMMAND1 OPTION1|COMMAND2 OPTION2))`
 
 # Code should be easy to understand
 
@@ -98,7 +107,7 @@ COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
 
 * Indentation with 4 blanks, not tabs.
 * Block level statements in same line:<br>
- `if something ; then`
+ `if CONDITION ; then`
 
 # Variables
 
@@ -120,9 +129,9 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 * `is_true` and `is_false`:<br>
  See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them.<br>
  For example instead of using<br>
- `if [[ ! "$USE_CFG2HTML" =~ ^[yY1] ]]; then`<br>
+ `if [[ ! "$FOO" =~ ^[yY1] ]]; then`<br>
  use<br>
- `if ! is_true "$USE_CFG2HTML" ; then`.
+ `if ! is_true "$FOO" ; then`
 
 # test, [, [[, ((
 
