@@ -29,11 +29,13 @@ Try to find out what that code is about - it does a useful thing.
 * Introduce intermediate variables with meaningful names to tell what is going on.<br>
  For example instead of running commands with obfuscated arguments like<br>
  `rm -f $( ls ... | sed ... | grep ... | awk ... )`<br>
- which looks scaring (what the heck gets deleted here?) better use<br>
- `foo_dirs="..."`<br>
- `foo_files=$( ls $foo_dirs | sed ... | grep ... )`<br>
- `obsolete_foo_files=$( echo $foo_files | awk ... )`<br>
- `rm -f $obsolete_foo_files`<br>
+ which looks scaring (what the heck gets deleted here?) better use
+ <pre>
+ foo_dirs="..."
+ foo_files=$( ls $foo_dirs | sed ... | grep ... )
+ obsolete_foo_files=$( echo $foo_files | awk ... )
+ rm -f $obsolete_foo_files
+ </pre>
  that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
 * Use functions to structure longer programs into code blocks that can be understood independently.
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
