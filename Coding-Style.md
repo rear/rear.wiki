@@ -2,7 +2,13 @@
 
 # Why
 
-Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements. Here is a collection of coding hints that should help to get a more consistent code base. Don't be afraid to contribute to Relax-and-Recover even if your contribution does not fully match all this coding hints. Currently large parts of the Relax-and-Recover code are not yet in compliance with this coding hints. This is an ongoing step by step process. Nevertheless try to understand the idea behind this coding hints so that you know how to break them properly (i.e. "learn the rules so you know how to break them properly"). The overall idea behind this coding hints is:
+Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
+
+Here is a collection of coding hints that should help to get a more consistent code base.
+
+Don't be afraid to contribute to Relax-and-Recover even if your contribution does not fully match all this coding hints. Currently large parts of the Relax-and-Recover code are not yet in compliance with this coding hints. This is an ongoing step by step process. Nevertheless try to understand the idea behind this coding hints so that you know how to break them properly (i.e. "learn the rules so you know how to break them properly").
+
+The overall idea behind this coding hints is:
 
 # Make yourself understood
 
