@@ -12,7 +12,9 @@ The overall idea behind this coding hints is:
 
 # Make yourself understood
 
-Make yourself understood to enable others to fix and enhance your code properly as needed. From this overall idea the following coding hints are derived.
+Make yourself understood to enable others to fix and enhance your code properly as needed.
+
+From this overall idea the following coding hints are derived.
 
 For the fun of it an extreme example what coding style should be avoided:
 <pre>
