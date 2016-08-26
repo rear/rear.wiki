@@ -30,10 +30,10 @@ Try to find out what that code is about - it does a useful thing.
  For example instead of running commands with obfuscated arguments like<br>
  `rm -f $( ls ... | sed ... | grep ... | awk ... )`<br>
  which looks scaring (what the heck gets deleted here?) better use<br>
- `scratchpad_dirs="..."`<br>
- `scratchpad_files=$( ls $scratchpad_dirs | sed ... | grep ... )`<br>
- `obsolete_scratchpad_files=$( echo $scratchpad_files | awk ... )`<br>
- `rm -f $obsolete_scratchpad_files`<br>
+ `foo_dirs="..."`<br>
+ `foo_files=$( ls $foo_dirs | sed ... | grep ... )`<br>
+ `obsolete_foo_files=$( echo $foo_files | awk ... )`<br>
+ `rm -f $obsolete_foo_files`<br>
  that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
 * Use functions to structure longer programs into code blocks that can be understood independently.
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
