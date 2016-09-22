@@ -1,4 +1,3 @@
-![Draft](http://openclipart.org/image/200px/svg_to_png/172044/Merlin2525_Draft_Business_Stamp_1.png)
 
 # Why
 
