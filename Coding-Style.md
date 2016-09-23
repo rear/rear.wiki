@@ -73,6 +73,7 @@ for odd_number in $( seq 1 2 $(( 2 * N - 1 )) ) ; do
     (( square_number += odd_number )) && echo $square_number
 done
 </pre>
+Now the intent behind is clear and now others can easily decide if that code is really the best way to do it and easily improve it if needed.
 
 # Try to care about possible errors
 
