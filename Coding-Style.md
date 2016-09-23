@@ -119,7 +119,8 @@ COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
  `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`.
 * All variables that are used in more than a single script must be all-caps:<br>
  `$FOO` instead of `$foo` or `$Foo`. 
-* Variables that are used only locally can be lowercased and should be marked with `local`.
+* Variables that are used only locally should be lowercased and should be marked with `local` like:<br>
+ `local $foo="default_value"`
 
 # Functions
 
@@ -133,7 +134,7 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 * `is_true` and `is_false`:<br>
  See [lib/global-functions.sh] (https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them.<br>
  For example instead of using<br>
- `if [[ ! "$FOO" =~ ^[yY1] ]]; then`<br>
+ `if [[ ! "$FOO" =~ ^[yY1] ]] ; then`<br>
  use<br>
  `if ! is_true "$FOO" ; then`
 
