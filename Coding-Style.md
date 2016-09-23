@@ -143,7 +143,7 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 * Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else.
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
 
-# paired parenthesis
+# Paired parenthesis
 
 * Use paired parenthesis for `case` patterns as in<br>
  `case WORD in (PATTERN) COMMANDS ;; esac`<br>
