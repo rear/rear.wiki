@@ -151,6 +151,10 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 
 # See also
 
+[Relax-and-Recover Development] (http://relax-and-recover.org/development/)
+
+[How to contribute to Relax-and-Recover] (https://en.opensuse.org/SDB:Disaster_Recovery#How_to_contribute_to_Relax-and-Recover_.28rear.29)
+
 [Google Shell Style Guide](https://google.github.io/styleguide/shell.xml)
 
 [Filenames and Pathnames in Shell: How to do it Correctly](http://www.dwheeler.com/essays/filenames-in-shell.html)
