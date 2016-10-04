@@ -1,7 +1,7 @@
 
 # Why
 
-Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) >= 3, a language that can be used in many styles. We want to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
+Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) (at least bash version 3 is needed), a language that can be used in many styles. We want to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
 
 Here is a collection of coding hints that should help to get a more consistent code base.
 
@@ -93,7 +93,7 @@ apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"
 Implement adaptions and enhancements in a backward compatible way so that your changes do not cause regressions for others.
 
 * One same Relax-and-Recover code must work on various different systems. On older systems as well as on newest systems and on various different Linux distributions.
-* Preferably use simple generic functionality that works on any Linux system. Better too simple code than oversophisticated (possibly fragile) constructs.
+* Preferably use simple generic functionality that works on any Linux system. Better very simple code than oversophisticated (possibly fragile) constructs. In particular avoid special bash version 4 features (Relax-and-Recover code should also work with bash version 3).
 * When there are incompatible differences on different systems 	distinction of cases with separated code is needed because it is more important that the Relax-and-Recover code works everywhere than having generic code that sometimes fails.
 
 # Dirty hacks welcome
