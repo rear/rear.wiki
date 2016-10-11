@@ -12,8 +12,8 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
   * Update the ChangeLog file (when we have one), or the release notes on the rear web pages
   * use +git log --format="* %s : %b %n" --topo-order+ to find all modifications since last release. Add to release notes 
   * +export LC_ALL=POSIX+
-    +export LANG=POSIX+
-    +w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-1-19 | iconv -f UTF-8 -t ASCII//TRANSLIT | sed -e 's/^      ? /      - /' > doc/rear-release-notes.txt+
+  *  +export LANG=POSIX+
+  *  +w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-1-19 | iconv -f UTF-8 -t ASCII//TRANSLIT | sed -e 's/^      ? /      - /' > doc/rear-release-notes.txt+
 
   * edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
   * usr/sbin/rear '(modify VERSION = )'
