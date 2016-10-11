@@ -30,10 +30,12 @@ git tag -a rear-1.xx -m "Rear release 1.xx"
 git tag -a 1.xx -m "Rear release 1.xx"
 ----
 - Test packaging configuration (RPM, DEB, ...)
-  * +make rpm OFFICIAL=1+
-  * +make deb OFFICIAL=1+
-  * +rpmlint -vi ~/RPM/RPMS/noarch/rear-1.xx.0-1.fc16.noarch.rpm+
-  * +rpmlint -vi ~/RPM/SRPMS/rear-1.xx.0-1.fc16.src.rpm+
+----
+make rpm OFFICIAL=1
+make deb OFFICIAL=1
+rpmlint -vi ~/RPM/RPMS/noarch/rear-1.xx.0-1.*.rpm
+rpmlint -vi ~/RPM/SRPMS/rear-1.xx.0-1.*.src.rpm
+----
   * bodhi builds (fedora-update); or use the fedora release procedures with +git+
 - Commit above changes to version branch (if any)
 
@@ -42,11 +44,12 @@ git tag -a 1.xx -m "Rear release 1.xx"
 - If everything looks OK
   * +git push --tags+
 - If you need afterwards some fixes to be applied you can remove the tags as follow:
-  * +git tag -d 1.xx+
-  * +git tag -d rear-1.xx+
-  * +git push origin :refs/tags/1.xx+
-  * +git push origin :refs/tags/rear-1.xx+
-
+----
+git tag -d 1.xx
+git tag -d rear-1.xx
+git push origin :refs/tags/1.xx
+git push origin :refs/tags/rear-1.xx
+----
 == Distribution
 
 - Add new (official) tar-ball to Sourceforge, and make this version the default download version (via the info button)
