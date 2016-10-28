@@ -116,6 +116,14 @@ For example a dirty hack like the following is perfectly acceptable:
 COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
 </pre>
 
+# Caracter Encoding
+
+Use only traditional (7-bit) ASCII charactes. In particular do not use UTF-8 encoded multi-byte characters.
+
+* Non-ASCII characters in scripts may cause arbitrary unexpected failures on systems that do not support other locales than POSIX/C. During "rear recover" only the POSIX/C locale works (the ReaR rescue/recovery system has no support for non-ASCII locales) and /usr/sbin/rear sets the C locale so that non-ASCII characters are invalid in scripts. Have in mind that basically all files in ReaR are scripts. E.g. also /usr/share/rear/conf/default.conf and /etc/rear/local.conf are sourced (and executed) as scripts.
+* English documentation texts do not need non-ASCII characters. Using non-ASCII characters in documentation texts makes it needlessly hard to display the documentation correctly for any user on any system. When non-ASCII characters are used but the user does not have the exact right matching locale set arbitrary nonsense can happen, cf.
+https://en.opensuse.org/SDB:Plain_Text_versus_Locale
+
 # Text Layout
 
 * Indentation with 4 blanks, not tabs.
