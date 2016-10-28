@@ -116,7 +116,7 @@ For example a dirty hack like the following is perfectly acceptable:
 COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
 </pre>
 
-# Caracter Encoding
+# Character Encoding
 
 Use only traditional (7-bit) ASCII charactes. In particular do not use UTF-8 encoded multi-byte characters.
 
