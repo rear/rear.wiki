@@ -121,14 +121,26 @@ COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
 Use only traditional (7-bit) ASCII charactes. In particular do not use UTF-8 encoded multi-byte characters.
 
 * Non-ASCII characters in scripts may cause arbitrary unexpected failures on systems that do not support other locales than POSIX/C. During "rear recover" only the POSIX/C locale works (the ReaR rescue/recovery system has no support for non-ASCII locales) and /usr/sbin/rear sets the C locale so that non-ASCII characters are invalid in scripts. Have in mind that basically all files in ReaR are scripts. E.g. also /usr/share/rear/conf/default.conf and /etc/rear/local.conf are sourced (and executed) as scripts.
-* English documentation texts do not need non-ASCII characters. Using non-ASCII characters in documentation texts makes it needlessly hard to display the documentation correctly for any user on any system. When non-ASCII characters are used but the user does not have the exact right matching locale set arbitrary nonsense can happen, cf.
+* English documentation texts do not need non-ASCII characters. Using non-ASCII characters in documentation texts makes it needlessly hard to display the documentation correctly for any user on any system. When non-ASCII characters are used but the user does not have the exact right matching locale set on his system arbitrary nonsense can happen, cf.
 https://en.opensuse.org/SDB:Plain_Text_versus_Locale
 
 # Text layout
 
-* Indentation with 4 blanks, not tabs.
-* Block level statements in same line:<br>
- `if CONDITION ; then`
+* Indentation with 4 blanks, no tabs.
+* Block level statements in same line.
+
+Example:
+<pre>
+while CONDITION1 ; do
+    COMMAND1
+    if CONDITION2 ; then
+        COMMAND2
+    else
+        COMMAND3
+    fi
+    COMMAND4
+done
+</pre>
 
 # Variables
 
@@ -162,9 +174,22 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 
 # Paired parenthesis
 
-* Use paired parenthesis for `case` patterns as in<br>
- `case WORD in (PATTERN) COMMANDS ;; esac`<br>
- so that editor commands (like '%' in 'vi') that check for matching opening and closing parenthesis work everywhere in the code.
+* Use paired parenthesis for `case` patterns so that editor commands (like '%' in 'vi') that check for matching opening and closing parenthesis work everywhere in the code.
+
+Example:
+<pre>
+case WORD in
+    (PATTERN1)
+        COMMAND1
+        ;;
+    (PATTERN2)
+        COMMAND2
+        ;;
+    (*)
+        COMMAND3
+        ;;
+esac
+</pre>
 
 # See also
 
