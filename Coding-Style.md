@@ -88,7 +88,7 @@ apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"
  see [usr/sbin/rear] (https://github.com/rear/rear/blob/master/usr/sbin/rear).
 * **TODO** Use `set -eu` and `set -o pipefail` also in existing scripts, see [make rear working with ''set -ue -o pipefail"] (https://github.com/rear/rear/issues/700).
 
-# Maintain Backward Compatibility
+# Maintain backward compatibility
 
 Implement adaptions and enhancements in a backward compatible way so that your changes do not cause regressions for others.
 
@@ -116,7 +116,7 @@ For example a dirty hack like the following is perfectly acceptable:
 COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
 </pre>
 
-# Character Encoding
+# Character encoding
 
 Use only traditional (7-bit) ASCII charactes. In particular do not use UTF-8 encoded multi-byte characters.
 
@@ -124,7 +124,7 @@ Use only traditional (7-bit) ASCII charactes. In particular do not use UTF-8 enc
 * English documentation texts do not need non-ASCII characters. Using non-ASCII characters in documentation texts makes it needlessly hard to display the documentation correctly for any user on any system. When non-ASCII characters are used but the user does not have the exact right matching locale set arbitrary nonsense can happen, cf.
 https://en.opensuse.org/SDB:Plain_Text_versus_Locale
 
-# Text Layout
+# Text layout
 
 * Indentation with 4 blanks, not tabs.
 * Block level statements in same line:<br>
