@@ -16,6 +16,7 @@ git log --format="* %s : %b %n" --topo-order
 git log --format="%ae %ad%n%s :%n%b%n" --graph | fmt -78 -t | less
 ----
 to find all modifications since last release.
+
   * Convert the release notes from the ReaR web pages into a simple text file:
 ----
 export LC_ALL=POSIX
