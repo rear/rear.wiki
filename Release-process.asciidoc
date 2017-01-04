@@ -10,7 +10,12 @@ This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
 - Finalize commits/versions
   * Update the ChangeLog file (when we have one), or the release notes on the rear web pages
-  * use +git log --format="* %s : %b %n" --topo-order+ to find all modifications since last release. Add to release notes 
+  * To compile the information for the release notes use the following commands:
+----
+git log --format="* %s : %b %n" --topo-order
+git log --format="%ae %ad%n%s :%n%b%n" --graph | fmt -78 -t | less
+----
+to find all modifications since last release.
   * Convert the release notes from the ReaR web pages into a simple text file:
 ----
 export LC_ALL=POSIX
