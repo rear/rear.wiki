@@ -21,7 +21,7 @@ to find all modifications since last release.
 ----
 export LC_ALL=POSIX
 export LANG=POSIX
-w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-1-xx | iconv -f UTF-8 -t ASCII//TRANSLIT | sed -e 's/^      ? /      - /' > doc/rear-release-notes.txt
+w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-2-xx | iconv -f UTF-8 -t ASCII//TRANSLIT | sed -e 's/^      ? /      - /' > doc/rear-release-notes.txt
 ----
 
 
