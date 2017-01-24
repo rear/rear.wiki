@@ -191,6 +191,45 @@ case WORD in
 esac
 </pre>
 
+# Return early, return often
+
+* All scripts in usr/share/rear/ are sourced by the main script usr/sbin/rear so that you can return early if the actual work of a script is not needed and you may also return as soon as all needed work is done.
+
+Example:
+<pre>
+this_script_name="$( basename ${BASH_SOURCE[0]} )"
+# Check if this script needs to be run:
+if ! CONDITION1 ; then
+    Log "Skipping '$this_script_name' - not needed because ..."
+    return
+fi
+# Do the actual work:
+if CONDITION2 ; then
+    # Do all what needs to be done in case of CONDITION2:
+    ...
+    return
+fi
+# Do all what needs to be done in the default case:
+...
+</pre>
+Usually this way it is easier to understand what the script actually does compared to nested conditions like
+<pre>
+this_script_name="$( basename ${BASH_SOURCE[0]} )"
+# Check if this script needs to be run:
+if CONDITION1 ; then
+    # Do the actual work:
+    if CONDITION2 ; then
+        # Do all what needs to be done in case of CONDITION2:
+        ...
+    else
+        # Do all what needs to be done in the default case:
+        ...
+    fi
+else
+    Log "Skipping '$this_script_name' - not needed because ..."
+fi
+</pre>
+
 # See also
 
 [Relax-and-Recover Development] (http://relax-and-recover.org/development/)
