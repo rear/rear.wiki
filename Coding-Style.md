@@ -28,14 +28,11 @@ Try to find out what that code is about - it does a useful thing.
 * Introduce intermediate variables with meaningful names to tell what is going on.<br>
  For example instead of running commands with obfuscated arguments like<br>
  `rm -f $( ls ... | sed ... | grep ... | awk ... )`<br>
- which looks scaring (what the heck gets deleted here?) better use
- <pre>
+ which looks scaring (what the heck gets deleted here?) better use <pre>
  foo_dirs="..."
  foo_files=$( ls $foo_dirs | sed ... | grep ... )
  obsolete_foo_files=$( echo $foo_files | awk ... )
- rm -f $obsolete_foo_files
- </pre>
- that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
+ rm -f $obsolete_foo_files </pre> that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
 * Use functions to structure longer programs into code blocks that can be understood independently.
 * Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
  Exceptions are simple do-or-die statements like<br>
@@ -81,11 +78,9 @@ By default bash proceeds with the next command when something failed. Do not let
 
 * In case of errors better abort than to blindly proceed.
 * At least test mandatory conditions before proceeding. If a mandatory condition is not fulfilled abort with `Error "meaningful error message"`, see 'Relax-and-Recover functions' below.
-* Preferably in new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with
-<pre>
-apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"
-</pre>
- see [usr/sbin/rear] (https://github.com/rear/rear/blob/master/usr/sbin/rear).
+* Preferably in new scripts use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the Relax-and-Recover default bash flags and options with <pre>
+ apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"
+ </pre> see [usr/sbin/rear] (https://github.com/rear/rear/blob/master/usr/sbin/rear).
 * **TODO** Use `set -eu` and `set -o pipefail` also in existing scripts, see [make rear working with ''set -ue -o pipefail"] (https://github.com/rear/rear/issues/700).
 
 # Maintain backward compatibility
@@ -174,7 +169,7 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 
 # Paired parenthesis
 
-* Use paired parenthesis for `case` patterns so that editor commands (like '%' in 'vi') that check for matching opening and closing parenthesis work everywhere in the code.
+Use paired parenthesis for `case` patterns so that editor commands (like '%' in 'vi') that check for matching opening and closing parenthesis work everywhere in the code.
 
 Example:
 <pre>
@@ -193,7 +188,7 @@ esac
 
 # Return early, return often
 
-* All scripts in usr/share/rear/ are sourced by the main script usr/sbin/rear so that you can return early if the actual work of a script is not needed and you may also return as soon as all needed work is done.
+All scripts in usr/share/rear/ are sourced by the main script usr/sbin/rear so that you can return early if the actual work of a script is not needed and you may also return as soon as all needed work is done.
 
 Example:
 <pre>
