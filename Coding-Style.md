@@ -1,7 +1,7 @@
 
 # Why
 
-Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) (at least bash version 3 is needed), a language that can be used in many styles. We want to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
+Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) (at least bash version 3 is needed), a language that can be used in various styles. We like to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
 
 Here is a collection of coding hints that should help to get a more consistent code base.
 
@@ -34,15 +34,18 @@ Try to find out what that code is about - it does a useful thing.
  obsolete_foo_files=$( echo $foo_files | awk ... )
  rm -f $obsolete_foo_files </pre> that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
 * Use functions to structure longer programs into code blocks that can be understood independently.
-* Don't use `||` and `&&` one-liners, write proper if-then-else-fi blocks.<br>
+* Avoid `||` and `&&` one-liners. Prefer proper if-then-else-fi blocks.<br>
  Exceptions are simple do-or-die statements like<br>
  `COMMAND || Error "meaningful error message"`<br>
- and only if it aids readability compared to a full if-then-else clause.
+ and only if it aids readability compared to a full if-then-else-fi clause.
 * Use `$( COMMAND )` instead of backticks `` `COMMAND` ``
 * Use spaces when possible to aid readability like<br>
  `output=( $( COMMAND1 OPTION1 | COMMAND2 OPTION2 ) )`<br>
- instead of<br>
- `output=($(COMMAND1 OPTION1|COMMAND2 OPTION2))`
+ instead of  `output=($(COMMAND1 OPTION1|COMMAND2 OPTION2))`<br>
+ In particular avoid bash arithmetic evaluation and expansion<br>
+ without spaces as in `result=$(((foo-bar)*baz))`<br>
+ but prefer readability over compression when possible<br>
+ `result=$(( ( foo - bar ) * baz ))`
 
 # Code should be easy to understand
 
