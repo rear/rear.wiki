@@ -159,7 +159,7 @@ done
 Use the available Relax-and-Recover functions when possible instead of re-implementing basic functionality again and again. The Relax-and-Recover functions are implemented in various [lib/*-functions.sh files]( https://github.com/rear/rear/tree/master/usr/share/rear/lib).
 
 * `is_true` and `is_false`:<br>
- See [lib/global-functions.sh](https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh) how to use them.<br>
+ See [lib/global-functions.sh](https://raw.githubusercontent.com/rear/rear/master/usr/share/rear/lib/global-functions.sh) how to use them.<br>
  For example instead of using<br>
  `if [[ ! "$FOO" =~ ^[yY1] ]] ; then`<br>
  use<br>
