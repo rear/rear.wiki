@@ -147,7 +147,7 @@ done
 * All variables that are used in more than a single script must be all-caps:<br>
  `$FOO` instead of `$foo` or `$Foo`. 
 * Variables that are used only locally should be lowercased and should be marked with `local` like:<br>
- `local $foo="default_value"`
+ `local foo="default_value"`
 
 # Functions
 
