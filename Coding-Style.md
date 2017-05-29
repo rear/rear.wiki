@@ -166,7 +166,7 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
  `if ! is_true "$FOO" ; then`<br>
  Note that `! is_true` is not the same as `is_false`. Read the documentation how to use those functions.
 * `mathlib_calculate`:<br>
- For mathematical calculations use mathlib_calculate() unless strict integer calculation is required, see [lib/global-functions.sh](https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh#L393) how to use it.<br>
+ For mathematical calculations use mathlib_calculate() unless strict integer calculation is required, see [lib/global-functions.sh](https://github.com/rear/rear/blob/master/usr/share/rear/lib/global-functions.sh#L399) how to use it.<br>
  For example instead of using bash arithmetic<br>
  `result=$(( 2**32 * 2**32 ))`<br>
  that fails because numbers get too big for bash use<br>
