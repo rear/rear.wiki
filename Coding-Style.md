@@ -235,6 +235,16 @@ else
 fi
 </pre>
 
+# What to do with stdout and stderr
+
+While usr/sbin/rear is running stdout appears on the user's terminal wherefrom usr/sbin/rear was launched and stderr goes into ReaR's log file.
+
+The output on the user's terminal is neither meant for logging nor for debugging. Unless usr/sbin/rear was launched with '-v' or '-d' or '-D' there should be no output on the user's terminal. When usr/sbin/rear was launched with '-v' or '-d' or '-D' the output on the user's terminal is only meant as generic high-level information what is going on while usr/sbin/rear is running. To display such information use `LogPrint "meaningful message"` which also logs the message in ReaR's log file (to error out use `Error "meaningful error message"`).
+
+All what could be useful for later debugging in case of issues must appear in ReaR's log file. In particular any verbose command stdout output must not appear on the user's terminal but redirected into ReaR's log file.
+
+When usr/sbin/rear was launched with '-v' the variables `v="-v"` and `verbose="--verbose"` are set so that commands that support `-v` or `--verbose` should usually be called like `command $v ... 1>&2` or `command $verbose ... 1>&2` to get verbose command stdout output redirected into ReaR's log file to be useful for later debugging.
+
 # See also
 
 [Relax-and-Recover Development] (http://relax-and-recover.org/development/)
