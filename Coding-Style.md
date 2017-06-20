@@ -247,7 +247,11 @@ When usr/sbin/rear was launched with '-v' the variables `v="-v"` and `verbose="-
 
 Careful with tools that may (sometimes) prompt for user input!
 
-Some tools prompt for user input like an explicit user confirmation response ('yes' or 'y') under this or that special circumstances. When stdout output is redirected into ReaR's log file those tool's prompt becomes invisible for the user and the tool waits endlessly for user input. Usually one can specify a 'force' option so that the tool does not prompt for user input. In general it should be possible to run ReaR unattended.
+Some tools prompt for user input like an explicit user confirmation response ('yes' or 'y') under this or that special circumstances. When stdout output is redirected into ReaR's log file those tool's prompt becomes invisible for the user and the tool waits endlessly for user input. Usually one can specify a 'force' option so that the tool does not prompt for user input like
+<pre>
+command $verbose --force ... 1>&2
+</pre>
+In general it should be possible to run ReaR unattended.
 
 # See also
 
