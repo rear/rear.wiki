@@ -245,6 +245,10 @@ All what could be useful for later debugging in case of issues must appear in Re
 
 When usr/sbin/rear was launched with '-v' the variables `v="-v"` and `verbose="--verbose"` are set so that commands that support `-v` or `--verbose` should usually be called like `command $v ... 1>&2` or `command $verbose ... 1>&2` to get verbose command stdout output redirected into ReaR's log file to be useful for later debugging.
 
+Careful with tools that may (sometimes) prompt for user input!
+
+Some tools prompt for user input like an explicit user confirmation response ('yes' or 'y') under this or that special circumstances. When stdout output is redirected into ReaR's log file those tool's prompt becomes invisible for the user and the tool waits endlessly for user input. Usually one can specify a 'force' option so that the tool does not prompt for user input. In general it should be possible to run ReaR unattended.
+
 # See also
 
 [Relax-and-Recover Development] (http://relax-and-recover.org/development/)
