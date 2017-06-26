@@ -237,20 +237,24 @@ fi
 
 # What to do with stdout and stderr
 
-While usr/sbin/rear is running stdout appears on the user's terminal wherefrom usr/sbin/rear was launched and stderr goes into ReaR's log file.
+While usr/sbin/rear is running both stdout and stderr are redirected
+into ReaR's log file, cf. https://github.com/rear/rear/issues/885
+
+The original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched are saved as fd6, fd7, and fd8 respectively, cf. https://github.com/rear/rear/pull/1391#issuecomment-311040948
+
+To let messages appear on the user's terminal wherefrom usr/sbin/rear was launched either use fd7 or fd8 directly or better use ReaR's intended functions for user input and user output in usr/share/rear/lib/_input-output-functions.sh
 
 The output on the user's terminal is neither meant for logging nor for debugging. Unless usr/sbin/rear was launched with '-v' or '-d' or '-D' there should be no output on the user's terminal. When usr/sbin/rear was launched with '-v' or '-d' or '-D' the output on the user's terminal is only meant as generic high-level information what is going on while usr/sbin/rear is running. To display such information use `LogPrint "meaningful message"` which also logs the message in ReaR's log file (to error out use `Error "meaningful error message"`).
 
 All what could be useful for later debugging in case of issues must appear in ReaR's log file. In particular any verbose command stdout output must not appear on the user's terminal but redirected into ReaR's log file.
 
-When usr/sbin/rear was launched with '-v' the variables `v="-v"` and `verbose="--verbose"` are set so that commands that support `-v` or `--verbose` should usually be called like `command $v ... 1>&2` or `command $verbose ... 1>&2` to get verbose command stdout output redirected into ReaR's log file to be useful for later debugging.
-
 Careful with tools that may (sometimes) prompt for user input!
 
-Some tools prompt for user input like an explicit user confirmation response ('yes' or 'y') under this or that special circumstances. When stdout output is redirected into ReaR's log file those tool's prompt becomes invisible for the user and the tool waits endlessly for user input. Usually one can specify a 'force' option so that the tool does not prompt for user input like
+Some tools prompt for user input like an explicit user confirmation response ('yes' or 'y') under this or that special circumstances. When stdout output is redirected into ReaR's log file those tool's prompt becomes invisible for the user and the tool waits endlessly for user input. Usually one can specify a 'force' option so that the tool does not prompt for user input. Otherwise one must call the tool with the original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched fd6, fd7, and fd8 as needed like
 <pre>
-command $verbose --force ... 1>&2
+command ... 0<&6 1>&7 2>&8
 </pre>
+
 In general it should be possible to run ReaR unattended.
 
 # See also
