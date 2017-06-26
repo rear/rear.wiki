@@ -242,7 +242,7 @@ into ReaR's log file, cf. https://github.com/rear/rear/issues/885
 
 The original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched are saved as fd6, fd7, and fd8 respectively, cf. https://github.com/rear/rear/pull/1391#issuecomment-311040948
 
-To let messages appear on the user's terminal wherefrom usr/sbin/rear was launched either use fd7 or fd8 directly or better use ReaR's intended functions for user input and user output in usr/share/rear/lib/_input-output-functions.sh
+To let messages appear on the user's terminal and to get user input from the user's keyboard wherefrom usr/sbin/rear was launched either use fd6 (for stdin) and fd7 or fd8 (for stdout or stderr) directly or better use ReaR's intended functions for user input and user output in usr/share/rear/lib/_input-output-functions.sh like LogPrint, LogPrintError, LogUserOutput, and UserInput.
 
 The output on the user's terminal is neither meant for logging nor for debugging. Unless usr/sbin/rear was launched with '-v' or '-d' or '-D' there should be no output on the user's terminal. When usr/sbin/rear was launched with '-v' or '-d' or '-D' the output on the user's terminal is only meant as generic high-level information what is going on while usr/sbin/rear is running. To display such information use `LogPrint "meaningful message"` which also logs the message in ReaR's log file (to error out use `Error "meaningful error message"`).
 
