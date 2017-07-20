@@ -28,7 +28,6 @@ w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-2-xx
   * edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
-  * packaging/debian/rear.dsc '(modify Version:)'
   * packaging/debian/changelog '(add changelog entries)'
 - Tag version in master branch:
 ----
