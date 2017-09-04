@@ -252,7 +252,7 @@ Careful with tools that may (sometimes) prompt for user input!
 
 Some tools prompt for user input like an explicit user confirmation response ('yes' or 'y') under this or that special circumstances. When stdout output is redirected into ReaR's log file those tool's prompt becomes invisible for the user and the tool waits endlessly for user input. Usually one can specify a 'force' option so that the tool does not prompt for user input. Otherwise one must call the tool with the original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched fd6, fd7, and fd8 as needed like
 <pre>
-command ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
+COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
 </pre>
 
 In general it should be possible to run ReaR unattended.
