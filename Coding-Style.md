@@ -198,7 +198,7 @@ esac
 
 # Return early, return often
 
-All scripts in usr/share/rear/ are sourced by the main script usr/sbin/rear so that you can return early if the actual work of a script is not needed and you may also return as soon as all needed work is done.
+All scripts in usr/share/rear/ are sourced via the Source() function so that you can return early if the actual work of a script is not needed and you may also return as soon as all needed work is done.
 
 Example:
 <pre>
