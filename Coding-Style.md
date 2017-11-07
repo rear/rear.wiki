@@ -128,7 +128,8 @@ that reads (excerpt):
 <pre>
 Setting LANG to en_US.UTF-8 is a horrible idea for scripts
 ...
-collating order and ctypes get in the way as it's not ASCII compatible
+collating order and ctypes get in the way
+as it's not ASCII compatible
 </pre>
 
 # Text layout
