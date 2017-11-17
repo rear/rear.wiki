@@ -162,7 +162,7 @@ done
 # Functions
 
 * Use the `function` keyword to define a function.
-* Function names are lower case, words separated by underline (`_`).
+* Function names should be lower case, words separated by underline (`_`).
 
 # Relax-and-Recover functions
 
