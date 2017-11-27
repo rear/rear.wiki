@@ -113,7 +113,18 @@ For example a dirty hack like the following is perfectly acceptable:
 # where the first run of COMMAND works.
 COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
 </pre>
-
+Another perfectly acceptable dirty hack is to try several commands with same intent like:
+<pre>
+# FIXME: Dirty hack to make it work
+# both on older and newer systems where
+# COMMAND1 is provided only on newer systems
+# so that COMMAND2 is called as fallback for
+# older systems that do not provide COMMAND1
+# see http://example.org/issue6789
+# COMMAND2 has no bad effect on newer systems
+# that provide only COMMAND1 but not COMMAND2.
+COMMAND1 || COMMAND2 || Error "Neither COMMAND1 nor COMMAND2 worked."
+</pre>
 # Character encoding
 
 Use only traditional (7-bit) ASCII charactes. In particular do not use UTF-8 encoded multi-byte characters.
