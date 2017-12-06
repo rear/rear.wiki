@@ -256,7 +256,7 @@ else
 fi
 </pre>
 
-# What to do with stdout and stderr
+# What to do with stdin, stdout, and stderr
 
 While usr/sbin/rear is running both stdout and stderr are redirected
 into ReaR's log file, cf. https://github.com/rear/rear/issues/885
@@ -276,7 +276,31 @@ Some tools prompt for user input like an explicit user confirmation response ('y
 COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
 </pre>
 
-In general it should be possible to run ReaR unattended.
+# In general it should be possible to run ReaR unattended
+
+For user dialogs that are implemented in ReaR via the UserInput function the user can predefine automated input values, see the USER_INPUT variables description in [usr/share/rear/conf/default.conf](https://raw.githubusercontent.com/rear/rear/master/usr/share/rear/conf/default.conf)
+
+For tools that prompt for an explicit user confirmation response ('yes' or 'y') under this or that special circumstances it should be possible to run ReaR with redirected stdin for example to the output of /usr/bin/yes like
+<pre>
+exec 0&lt; &lt;( yes )
+</pre>
+or even with input speed throttling and 'y'/'yes' toggling like
+<pre>
+exec 0&lt; &lt;( while true ; do echo 'y' ; sleep 1 ; echo 'yes' ; sleep 1 ; done )
+</pre>
+
+Accordingly tools that must run interactively (like an interactive backup restore program that cannot run automated) must be called with the original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched
+<pre>
+COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
+</pre>
+This way no COMMAND output is in ReaR's log file but it is more important that things work well for the user than having everything in the log and it is still possible to have have something meaningful in the log like
+<pre>
+if COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
+    Log "COMMAND finished with zero exit code"
+else
+    Log "COMMAND finished with non-zero exit code $?"
+fi
+</pre>
 
 # See also
 
