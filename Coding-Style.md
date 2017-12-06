@@ -276,7 +276,7 @@ Some tools prompt for user input like an explicit user confirmation response ('y
 COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
 </pre>
 
-# In general it should be possible to run ReaR unattended
+# It should be possible to run ReaR unattended
 
 For user dialogs that are implemented in ReaR via the UserInput function the user can predefine automated input values, see the USER_INPUT variables description in [usr/share/rear/conf/default.conf](https://raw.githubusercontent.com/rear/rear/master/usr/share/rear/conf/default.conf)
 
