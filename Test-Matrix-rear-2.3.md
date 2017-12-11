@@ -12,7 +12,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## openSUSE Leap
 
-* openSUSE Leap 42.2 with BACKUP=NETFS, BACKUP_URL=usb:///dev/disk/by-label/REAR-000, USB_SUFFIX="mybackup", and OUTPUT=USB similar as in http://relax-and-recover.org/documentation/getting-started on real x86_64 hardware with UEFI (without secure boot) and a single SATA 930 GiB harddisk and networking via DHCP with the openSUSE Leap 42.2 default btrfs structure
+* openSUSE Leap 42.2 with BACKUP=NETFS, BACKUP_URL=usb:///dev/disk/by-label/REAR-000, USB_SUFFIX="mybackup", and OUTPUT=USB similar as in http://relax-and-recover.org/documentation/getting-started on real x86_64 hardware with UEFI (without secure boot) and a single SATA 930 GiB harddisk and networking via DHCP where the system is on a single ext4 partition plus one ext4 partition for /home
 
 ## SLES 12
 
