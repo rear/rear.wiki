@@ -198,9 +198,9 @@ Use the available Relax-and-Recover functions when possible instead of re-implem
 * Use `[[` where it is required (e.g. for pattern matching or complex conditionals) and `[` or `test` everywhere else.
 * `((` is the preferred way for numeric comparison, variables don't need to be prefixed with `$` there.
 
-# Paired parenthesis
+# Paired parentheses
 
-Use paired parenthesis for `case` patterns so that editor commands (like '%' in 'vi') that check for matching opening and closing parenthesis work everywhere in the code.
+Use paired parentheses for `case` patterns so that editor commands (like '%' in 'vi') that check for matching opening and closing parentheses work everywhere in the code.
 
 Example:
 <pre>
