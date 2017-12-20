@@ -62,7 +62,7 @@ git push origin :refs/tags/rear-2.xx
 ----
 git commit --allow-empty -m 'ReaR 2.x release'
 ----
-- Create a new 'stable' branch in Git
+- Create a new 'stable' branch in Git: +git branch rear-2.x+
 
 == Distribution
 
