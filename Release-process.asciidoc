@@ -55,6 +55,9 @@ git tag -d rear-2.xx
 git push origin :refs/tags/2.xx
 git push origin :refs/tags/rear-2.xx
 ----
+
+- Create a new 'stable' branch in Git
+
 == Distribution
 
 - Add new (official) tar-ball to Sourceforge, and make this version the default download version (via the info button)
