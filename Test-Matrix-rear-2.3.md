@@ -31,6 +31,24 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## Arch ppc64/ppc64le (IBM POWER)
 
+### RHEL 6 (ppc64)
+#### KVM on Power
+* RHEL 6 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
+#### PowerVM
+* RHEL 6 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64 LPAR with NPIV multipathed LUN (boot on SAN).  
+#### Migration (restore to a dissimilar HW)
+* RHEL 6 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+
+### RHEL 7 (ppc64/ppc64le)
+#### KVM on Power
+* RHEL 7 with BACKUP=NETFS and OUTPUT=ISO on a KVM/QEMU virtual ppc64le machine.
+* RHEL 7 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
+* RHEL 7 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64 machine.
+#### PowerVM
+* RHEL 7 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN). 
+#### Migration (restore to a dissimilar HW)
+RHEL 7 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+
 ### SLES 11 (ppc64)
 #### KVM on Power
 * SLES11 SP4 with BACKUP=NETFS and OUTPUT=ISO on a KVM/QEMU virtual ppc64 machine.
@@ -52,24 +70,6 @@ We will fill up this page with tests we have done (and we accept input and feedb
 #### Migration (restore to a dissimilar HW)
 * SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
 * SLES12 SP2 with BACKUP=TSM and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
-
-### RHEL 6 (ppc64)
-#### KVM on Power
-* RHEL 6 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
-#### PowerVM
-* RHEL 6 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64 LPAR with NPIV multipathed LUN (boot on SAN).  
-#### Migration (restore to a dissimilar HW)
-* RHEL 6 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
-
-### RHEL 7 (ppc64/ppc64le)
-#### KVM on Power
-* RHEL 7 with BACKUP=NETFS and OUTPUT=ISO on a KVM/QEMU virtual ppc64le machine.
-* RHEL 7 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
-* RHEL 7 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64 machine.
-#### PowerVM
-* RHEL 7 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN). 
-#### Migration (restore to a dissimilar HW)
-RHEL 7 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
 
 ### Unbuntu 16.04 (ppc64le)
 #### KVM on Power
