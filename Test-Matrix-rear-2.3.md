@@ -48,7 +48,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN).
  
 #### Migration (restore to a dissimilar HW)
-RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
 
 ### SLES 11 (ppc64)
 #### KVM on Power
