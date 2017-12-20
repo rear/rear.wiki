@@ -31,8 +31,8 @@ w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-2-xx
   * packaging/debian/changelog '(add changelog entries)'
 - Tag version in master branch:
 ----
-git tag -a rear-2.xx -m "Rear release 2.xx"
-git tag -a 2.xx -m "Rear release 2.xx"
+git tag -s -a rear-2.xx -m "Rear release 2.xx"
+git tag -s -a 2.xx -m "Rear release 2.xx"
 ----
 - Test packaging configuration (RPM, DEB, ...)
 ----
