@@ -62,11 +62,11 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ### SLES 12 (ppc64le)
 #### KVM on Power
-* SLES12 SP2 with BACKUP=NETFS and OUTPUT=ISO on a KVM/QEMU virtual ppc64le machine.  
-* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.  
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=ISO with the SLES 12 default btrfs structure on a KVM/QEMU virtual ppc64le machine .  
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE with the SLES 12 default btrfs structure on a KVM/QEMU virtual ppc64le machine.  
 #### PowerVM
-* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN.  
-* SLES12 SP2 with BACKUP=TSM and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN).  
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE with the SLES 12 default btrfs structure on a PowerVM ppc64le LPAR with NPIV multipathed LUN.  
+* SLES12 SP2 with BACKUP=TSM and OUTPUT=PXE with the SLES 12 default btrfs structure on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN).  
 *Also compatible with SLES12 for Hana*
 #### Migration (restore to a dissimilar HW)
 * SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
