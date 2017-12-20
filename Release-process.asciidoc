@@ -58,7 +58,10 @@ git tag -d rear-2.xx
 git push origin :refs/tags/2.xx
 git push origin :refs/tags/rear-2.xx
 ----
-
+- Mark in master branch where the release happened:
+----
+git commit --allow-empty -m 'ReaR 2.x release'
+----
 - Create a new 'stable' branch in Git
 
 == Distribution
