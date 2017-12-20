@@ -82,4 +82,4 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 # ReaR Automated Testing project
 
-See https://github.com/gdha/rear-automated-testing for more details. Get involved and run tests. Feedback is welcome to full up this Wiki page.
+See https://github.com/gdha/rear-automated-testing for more details. Get involved and run tests. Feedback is welcome to fill up this Wiki page.
