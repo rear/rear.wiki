@@ -1,5 +1,8 @@
 In order to have a well-documented release process, please add any necessary steps to the list:
 
+== Pre-Requisites
+- Make sure to use GnuPG key signing with GitHub- https://help.github.com/articles/signing-commits-with-gpg/
+
 == Testing
 - Create new test matrix in wiki at: https://github.com/rear/rear/wiki
 - Update milestone planning at: https://github.com/rear/rear/issues/milestones
