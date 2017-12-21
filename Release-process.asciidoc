@@ -60,9 +60,9 @@ git push origin :refs/tags/rear-2.xx
 ----
 - Mark in master branch where the release happened:
 ----
-git commit --allow-empty -m 'ReaR 2.x release'
+git commit -S --allow-empty -m 'ReaR 2.x release'
 ----
-- Create a new 'stable' branch in Git: +git branch rear-2.x+
+- Create a new 'stable' branch in Git - use the 'Code' -> 'Switch branch' field
 
 == Distribution
 
@@ -77,6 +77,4 @@ git commit --allow-empty -m 'ReaR 2.x release'
 == Announcement channels
 - Website at: http://relax-and-recover.org/
 - Mailing lists: rear-announce@lists.relax-and-recover.org and rear-users@lists.relax-and-recover.org
-- Freecode at: http://freecode.com/projects/rear
 - Google+ at: https://plus.google.com/u/0/b/100515362141948679328/
-- Linux Weekly News at: lwn@lwn.net
