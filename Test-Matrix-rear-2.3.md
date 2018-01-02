@@ -11,6 +11,8 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 * CentOS 7 with BACKUP=NETFS and OUTPUT=PXE : test results at https://gist.github.com/70fb86b227618733e9decde039c89f58
 
+* CentOS 7 with BACKUP=DUPLICITY (using the `duply` wrapper) and OUTPUT=PXE : test results at https://gist.github.com/17b481690c7eaaba11165aeb010aa4cf
+
 ### openSUSE Leap
 
 * openSUSE Leap 42.2 with BACKUP=NETFS, BACKUP_URL=usb:///dev/disk/by-label/REAR-000, USB_SUFFIX="mybackup", and OUTPUT=USB similar as in http://relax-and-recover.org/documentation/getting-started on real x86_64 hardware with UEFI (without secure boot) and a single SATA 930 GiB harddisk and networking via DHCP where the system is on a single ext4 partition plus one ext4 partition for /home
