@@ -1,0 +1,8 @@
+# Test Matrix rear 2.4
+
+We will fill up this page with tests we have done (and we accept input and feedback from the ReaR community).
+
+## Arch x86
+### CentOS 7
+
+* CentOS 7 with BACKUP=DUPLICITY (using the `duply` wrapper) and OUTPUT=PXE : test results at https://gist.github.com/17b481690c7eaaba11165aeb010aa4cf
