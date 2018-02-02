@@ -9,7 +9,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 * CentOS 7 with BACKUP=BAREOS and OUTPUT=ISO (biosdevnames auto-detection was successful) : test results at https://gist.github.com/206d14ff39eef8f9aebc82f2ae647e32
 
-* CentOS 7 with BACKUP=NETFS and OUTPUT=PXE : test results at https://gist.github.com/70fb86b227618733e9decde039c89f58
+* CentOS 7 with BACKUP=NETFS and OUTPUT=PXE : test results at https://gist.github.com/a907ea08b9544e331aaaa7c420aeb150
 
 ### openSUSE Leap
 
