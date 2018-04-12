@@ -13,3 +13,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 * Leap 42.3 with BACKUP=NETS and output=PXE : test results at https://gist.github.com/6d8b2a1efe56a6ff85ac989911a3f590
 * Leap 42.3 with BACKUP=BAREOS and OUTPUT=PXE : test results at https://gist.github.com/f5e9785fb6a6372760e8e18128bdca92
+
+### SLES 11 SP4
+
+* SLES 11 SP4 with BACKUP=BAREOS and OUTPUT=ISO : test results at https://gist.github.com/1b315d355242ae10b76c542af2176b8d
