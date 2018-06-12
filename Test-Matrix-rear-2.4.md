@@ -33,3 +33,4 @@ We will fill up this page with tests we have done (and we accept input and feedb
 ### SLES 15
 
 * SLES 15 RC2 with ext4 filesystem on a virtual KVM/QEMU machine with a single 20GiB virtual harddisk with BACKUP=NETFS and OUTPUT=ISO
+* SLES 15 GMC with ext4 filesystem on a virtual KVM/QEMU machine with a single 20GiB virtual harddisk with BACKUP=NETFS and OUTPUT=ISO
