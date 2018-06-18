@@ -81,6 +81,8 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * SLES12 SP2 with BACKUP=TSM and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
 
 ### Unbuntu 16.04 (ppc64le)
+#### BareMetal (PowerNV)
+* Ubuntu 16.04.04 with BACKUP=NETFS and OUTPUT=PXE
 #### KVM on Power
 * Ubuntu 16.04.3 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
 #### PowerVM
