@@ -92,7 +92,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ### ReaR 2.4 on Power support Matrix:
 
-Power \ OS|RHEL6 | RHEL7 | SLES11 | SLES12 | Ubuntu  
+Power \ OS|RHEL6 | RHEL7 | SLES11 | SLES12 | Ubuntu16.04  
 ---|:---:|:---:|:---:|:---:|:---:
 BareMetal| | Yes |||Yes
 KVM Guest | Yes | Yes | Yes | Yes | Yes |
