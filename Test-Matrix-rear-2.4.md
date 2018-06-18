@@ -34,3 +34,56 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 * SLES 15 RC2 with ext4 filesystem on a virtual KVM/QEMU machine with a single 20GiB virtual harddisk with BACKUP=NETFS and OUTPUT=ISO
 * SLES 15 GMC with ext4 filesystem on a virtual KVM/QEMU machine with a single 20GiB virtual harddisk with BACKUP=NETFS and OUTPUT=ISO
+
+## Arch ppc64/ppc64le (IBM POWER)
+
+### RHEL 6 (ppc64)
+#### KVM on Power
+* RHEL 6.8 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
+#### PowerVM
+* RHEL 6.8 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64 LPAR with NPIV multipathed LUN (boot on SAN).  
+#### Migration (restore to a dissimilar HW)
+* RHEL 6.8 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+
+### RHEL 7 (ppc64/ppc64le)
+#### BareMetal (PowerNV)
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE, linux sw RAID1 + LVM on internal disk.
+#### KVM on Power
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=ISO on a KVM/QEMU virtual ppc64le machine.
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64 machine.
+#### PowerVM
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN).
+ 
+#### Migration (restore to a dissimilar HW)
+* RHEL 7.4 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+
+### SLES 11 (ppc64)
+#### KVM on Power
+* SLES11 SP4 with BACKUP=NETFS and OUTPUT=ISO on a KVM/QEMU virtual ppc64 machine.
+* SLES11 SP4 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64 machine.
+#### PowerVM
+* SLES11 SP4 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64 LPAR with NPIV multipathed LUN (boot on SAN).  
+*Also compatible with SLES11 for Hana*
+#### Migration (restore to a dissimilar HW)
+* SLES11 SP4 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+
+### SLES 12 (ppc64le)
+#### KVM on Power
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=ISO with the SLES 12 default btrfs structure on a KVM/QEMU virtual ppc64le machine .  
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE with the SLES 12 default btrfs structure on a KVM/QEMU virtual ppc64le machine.  
+#### PowerVM
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE with the SLES 12 default btrfs structure on a PowerVM ppc64le LPAR with NPIV multipathed LUN.  
+* SLES12 SP2 with BACKUP=TSM and OUTPUT=PXE with the SLES 12 default btrfs structure on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN).  
+*Also compatible with SLES12 for Hana*
+#### Migration (restore to a dissimilar HW)
+* SLES12 SP2 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+* SLES12 SP2 with BACKUP=TSM and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed)
+
+### Unbuntu 16.04 (ppc64le)
+#### KVM on Power
+* Ubuntu 16.04.3 with BACKUP=NETFS and OUTPUT=PXE on a KVM/QEMU virtual ppc64le machine.
+#### PowerVM
+* Ubuntu 16.04.3 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN). 
+#### Migration (restore to a dissimilar HW)
+* Ubuntu 16.04.3 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed) 
