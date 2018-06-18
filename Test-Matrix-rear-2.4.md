@@ -89,3 +89,12 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * Ubuntu 16.04.3 with BACKUP=NETFS and OUTPUT=PXE on a PowerVM ppc64le LPAR with NPIV multipathed LUN (boot on SAN). 
 #### Migration (restore to a dissimilar HW)
 * Ubuntu 16.04.3 with BACKUP=NETFS and OUTPUT=PXE, from KVM (virtual disk) => PowerVM (SAN multipathed) 
+
+### ReaR 2.4 on Power support Matrix:
+
+Power \ OS|RHEL6 | RHEL7 | SLES11 | SLES12 | Ubuntu  
+---|:---:|:---:|:---:|:---:|:---:
+BareMetal| | Yes |||Yes
+KVM Guest | Yes | Yes | Yes | Yes | Yes |
+PowerVM LPAR | Yes | Yes | Yes | Yes | Yes |
+Migration | Yes | Yes | Yes | Yes | Yes |
