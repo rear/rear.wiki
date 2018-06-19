@@ -71,7 +71,9 @@ git commit -S --allow-empty -m 'ReaR 2.x release'
   https://sourceforge.net/projects/rear/files/rear/
 - (Gratien) Start the Fedora packaging (EPEL is obsolete as rear has its own track inside RedHat)
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear)
+  * Review the supported Linux distributions
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear:Snapshot)
+  * Review the supported Linux distributions
   * Push into openSUSE Factory
   * Push into openSUSE Tumbleweed
 
