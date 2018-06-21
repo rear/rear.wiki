@@ -313,3 +313,5 @@ fi
 [Filenames and Pathnames in Shell: How to do it Correctly](http://www.dwheeler.com/essays/filenames-in-shell.html)
 
 [Bash scripting quirks & safety tips](http://jvns.ca/blog/2017/03/26/bash-quirks/?utm_source=cronweekly.com)
+
+[pure bash bible](https://github.com/dylanaraps/pure-bash-bible)
