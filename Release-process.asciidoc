@@ -41,9 +41,12 @@ git tag -s -a 2.xx -m "Rear release 2.xx"
 ----
 make rpm OFFICIAL=1
 make deb OFFICIAL=1
-make dist OFFICIAL=1  (for the tar-ball to be used to upload to SourceForge and Fedora)
+
 rpmlint -vi dist/rear-2.x-1.*.rpm
 rpmlint -vi dist/rear-2.x-1.*.src.rpm
+
+make dist OFFICIAL=1  (for the tar-ball to be used to upload to SourceForge and Fedora)
+
 ----
   * bodhi builds (fedora-update); or use the fedora release procedures with +git+
 - Commit above changes to version branch (if any)
