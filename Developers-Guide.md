@@ -42,8 +42,9 @@ Specific guidelines about that compromise are subject to further discussion...
 
 # GitHub branches of rear
 
-We have currently 2 main branches:
-* dev
+We have currently some branches:
 * master
+* rear-2.3
+* rear-2.4
 
-All commits will be done against the dev branch and only when we are satisfied with the results then we will merge it into the master branch as well. For details see our [development page](http://relax-and-recover.org/development/).
+All commits will be done against the master branch and only when we are satisfied with the results then we will make a release branch. For details see our [development page](http://relax-and-recover.org/development/).
