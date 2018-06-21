@@ -304,9 +304,9 @@ fi
 
 # See also
 
-[Relax-and-Recover Development] (http://relax-and-recover.org/development/)
+[Relax-and-Recover Development](http://relax-and-recover.org/development/)
 
-[How to contribute to Relax-and-Recover] (https://en.opensuse.org/SDB:Disaster_Recovery#How_to_contribute_to_Relax-and-Recover_.28rear.29)
+[How to contribute to Relax-and-Recover](https://en.opensuse.org/SDB:Disaster_Recovery#How_to_contribute_to_Relax-and-Recover_.28rear.29)
 
 [Google Shell Style Guide](https://google.github.io/styleguide/shell.xml)
 
