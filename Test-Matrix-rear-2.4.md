@@ -3,7 +3,7 @@
 We will fill up this page with tests we have done (and we accept input and feedback from the ReaR community).
 
 ## Arch x86
-### Fedora28
+### Fedora28 (using rear-2.4+ date 12 December 2018)
 
 * Fedora28 with BACKUP=NETFS (using `tar`) and OUTPUT=PXE : test results at https://gist.github.com/d03251478980839148229ac7e164211a
 
