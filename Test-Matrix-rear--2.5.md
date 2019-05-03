@@ -15,3 +15,10 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * boot method: PXE
 * test results: https://gist.github.com/b37878f3dc327da9351878f7bf3a1d4f
 
+### Ubuntu 16.04
+* Relax-and-Recover 2.4-git.0.300a8d6.unknown / 2019-05-02 candidate
+* External backup with Bareos 18.2.5 (30 January 2019)
+* boot method: ISO
+* test results: https://gist.github.com/04531eb14ade1df0c8c69c4355adb8c9
+
+
