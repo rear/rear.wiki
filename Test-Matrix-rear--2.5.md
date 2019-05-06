@@ -25,7 +25,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * Relax-and-Recover 2.4-git.0.3930248.unknown / 2019-05-03 candidate
 * External backup with Bareos 16.2.4 (01 July 2016)
 * boot method: ISO
-* test results: https://gist.github.com/53c25a668b7e7449770d6f5911ab2441
+* test results: https://gist.github.com/520e2075cfc6b602ba3fbcb85c87e155
 
 
 
