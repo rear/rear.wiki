@@ -27,5 +27,12 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * boot method: ISO
 * test results: https://gist.github.com/520e2075cfc6b602ba3fbcb85c87e155
 
+### CentOS 7.6
+* Relax-and-Recover 2.4-git.0.82c0fed.unknown / 2019-05-06 candidate
+* Internal backup with tar
+* boot method: PXE
+* test results: https://gist.github.com/d3ead4b4c9c93b350b68c6237f8d2e28
+
+
 
 
