@@ -72,7 +72,8 @@ git commit -S --allow-empty -m 'ReaR 2.x release'
 
 - Add new (official) tar-ball to Sourceforge, and make this version the default download version (via the info button)
   https://sourceforge.net/projects/rear/files/rear/
-- (Gratien) Start the Fedora packaging (EPEL is obsolete as rear has its own track inside RedHat)
+- (Gratien) Start the Fedora packaging (new process to follow - WiP)
+- EPEL is obsolete as rear has its own track inside RedHat
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear)
   * Review the supported Linux distributions
 - Update Rear project at the OpenSUSE Build Service (Archiving:Backup:Rear:Snapshot)
@@ -83,4 +84,3 @@ git commit -S --allow-empty -m 'ReaR 2.x release'
 == Announcement channels
 - Website at: http://relax-and-recover.org/
 - Mailing lists: rear-announce@lists.relax-and-recover.org and rear-users@lists.relax-and-recover.org
-- Google+ at: https://plus.google.com/u/0/b/100515362141948679328/
