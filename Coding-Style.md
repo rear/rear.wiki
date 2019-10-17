@@ -223,7 +223,7 @@ All scripts in usr/share/rear/ are sourced via the Source() function so that you
 
 Example:
 <pre>
-this_script_name="$( basename ${BASH_SOURCE[0]} )"
+local this_script_name="$( basename ${BASH_SOURCE[0]} )"
 # Check if this script needs to be run:
 if ! CONDITION1 ; then
     Log "Skipping '$this_script_name' - not needed because ..."
@@ -240,7 +240,7 @@ fi
 </pre>
 Usually this way it is easier to understand what the script actually does compared to nested conditions like
 <pre>
-this_script_name="$( basename ${BASH_SOURCE[0]} )"
+local this_script_name="$( basename ${BASH_SOURCE[0]} )"
 # Check if this script needs to be run:
 if CONDITION1 ; then
     # Do the actual work:
