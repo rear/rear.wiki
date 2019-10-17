@@ -75,7 +75,7 @@ done
 </pre>
 Now the intent behind is clear and now others can easily decide if that code is really the best way to do it and easily improve it if needed.
 
-# Try to care about possible errors
+# Try hard to care about possible errors
 
 By default bash proceeds with the next command when something failed. Do not let your code blindly proceed in case of errors because that could make it hard to find the root cause of a failure when it errors out somewhere later at an unrelated place with a weird error message which could lead to false fixes that cure only a particular symptom but not the root cause.
 
