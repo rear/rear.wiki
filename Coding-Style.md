@@ -77,7 +77,7 @@ Now the intent behind is clear and now others can easily decide if that code is 
 
 # Try hard to care about possible errors
 
-By default bash proceeds with the next command when something failed. Do not let your code blindly proceed in case of errors because that could make it hard for others to find the root cause of a failure when it errors out somewhere later at an unrelated place with a weird error message which could lead to false fixes that cure only a particular symptom but not the root cause.
+By default bash proceeds with the next command when something failed. Do not let your code blindly proceed in case of errors because that could make it hard for others to find out that the root cause of a failure is in your code when it errors out somewhere later at an unrelated place with a weird error message which could lead to false fixes that cure only a particular symptom but not the root cause.
 
 * In case of errors better abort than to blindly proceed.
 * At least test mandatory conditions before proceeding. If a mandatory condition is not fulfilled abort with `Error "meaningful error message"`, see 'Relax-and-Recover functions' below.
