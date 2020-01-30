@@ -169,13 +169,29 @@ done
  `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`.
 * All variables that are used in more than a single script must be all-caps:<br>
  `$FOO` instead of `$foo` or `$Foo`. 
-* Variables that are used only locally should be lowercased and should be marked with `local` like:<br>
+* Variables that are used only locally should be lowercased and must be marked with `local` like:<br>
  `local foo="default_value"`
 
 # Functions
 
 * Use the `function` keyword to define a function.
 * Function names should be lower case, words separated by underline (`_`).
+* In general local variables in functions must be marked with `local` to avoid that a variable with same name that may exist outside of the function (e.g. a variable in a script) could get set to an unintended new value by the function.
+
+Example:
+<pre>
+function install_grub2 () {
+    local bootloader_install_device="$1"
+    if ! test "$bootloader_install_device" ; then
+        BugError "install_grub2() called without bootloader_install_device argument"
+    fi
+    if ! test -b "$bootloader_install_device" ; then
+        Error "Cannot install GRUB2 in '$bootloader_install_device' (no block device)"
+    fi
+    Debug "Installing GRUB2 in '$bootloader_install_device'"
+    ...
+}
+</pre>
 
 # Relax-and-Recover functions
 
