@@ -254,18 +254,24 @@ for file in "${FILES[@]}" ; do
     fi
 done
 </pre>
-hangs up in `grep SOMETHING` (cf. above) if the FILES array contains an empty or blank element so more fail-safe code could be something like
+hangs up in `grep SOMETHING` (cf. above) if the FILES array contains an empty or blank element so in this case proper quoting results fail-safe code
 <pre>
 for file in "${FILES[@]}" ; do
-    # Ensure $file is a single non empty and non blank word
-    # (no quoting because test " " returns zero exit code):
-    test $file || continue
-    if grep -q SOMETHING $file ; then
+    if grep -q SOMETHING "$file" ; then
         ...
     fi
 done
 </pre>
-provided there are no file names that contain blank characters.
+while in other cases one must explicitly test the value like
+<pre>
+for user in "${USERS[@]}" ; do
+    # Ensure $user is a single non empty and non blank word
+    # (no quoting because test " " returns zero exit code):
+    test $user || continue
+    echo $user >>valid_users
+done
+</pre>
+when empty or blank lines are wrong in the valid_users file.
 
 # Return early, return often
 
