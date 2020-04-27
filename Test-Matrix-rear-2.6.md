@@ -1,0 +1,13 @@
+# Test Matrix rear 2.6
+
+We will fill up this page with tests we have done (and we accept input and feedback from the ReaR community).
+
+## Arch x86
+### Ubuntu 18.04
+
+### CentOS 8
+
+* Relax-and-Recover 2.5-git.3899.a575f8a.master / 2020-04-22
+* Internal backup with BACKUP=NETFS (using tar)
+* boot method: PXE
+* test results: https://gist.github.com/95bb816a60ffc880ab2503c4f96a7ca5
