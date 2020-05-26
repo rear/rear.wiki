@@ -11,3 +11,11 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * Internal backup with BACKUP=NETFS (using tar)
 * boot method: PXE
 * test results: https://gist.github.com/95bb816a60ffc880ab2503c4f96a7ca5
+
+### CentOS 7
+
+* CentOS 7.5
+* Relax-and-Recover 2.5-git.0.071efe2.unknown / 2020-05-25
+* Internal backup with BACKUP=NETFS (using tar)
+* boot method: PXE
+* test results: https://gist.github.com/d17c7cfff9da7c17539b904daf09175e
