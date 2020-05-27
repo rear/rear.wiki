@@ -3,6 +3,7 @@
 We will fill up this page with tests we have done (and we accept input and feedback from the ReaR community).
 
 ## Arch x86
+
 ### Ubuntu 18.04
 
 ### CentOS 8
@@ -37,4 +38,28 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * test results: https://gist.github.com/6d94e68d7548a915425b8ffd720dfed3
 
 ***
+
+### SLES 11
+
+* ReaR GitHub master 07bc30524f7591ea87388b01262b5ae1e88433dc dated 2020-05-27
+* KVM/QEMU virtual machine (2GiB RAM, single 12GiB virtual disk, single eth0 with DHCP)
+* Disk layout `lsblk -io NAME,KNAME,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME   KNAME FSTYPE    SIZE MOUNTPOINT
+sda    sda              12G 
+|-sda1 sda1  swap        2G [SWAP]
+`-sda2 sda2  ext3       10G /
+sr0    sr0   iso9660   3.2G 
+```
+* etc/rear/local.conf
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+MODULES=( 'loaded_modules' )
+```
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
 
