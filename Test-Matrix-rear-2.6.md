@@ -39,10 +39,10 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ***
 
-### SLES 11
+### SLES 11 SP 4
 
 * ReaR GitHub master 07bc30524f7591ea87388b01262b5ae1e88433dc dated 2020-05-27
-* KVM/QEMU virtual machine (2GiB RAM, single 12GiB virtual disk, single eth0 with DHCP)
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 12GiB virtual disk, single eth0 with DHCP)
 * Disk layout `lsblk -io NAME,KNAME,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME   KNAME FSTYPE    SIZE MOUNTPOINT
