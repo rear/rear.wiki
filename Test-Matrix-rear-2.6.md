@@ -51,7 +51,7 @@ sda               12G
 `-sda2 ext3       10G /
 sr0    iso9660   3.2G 
 ```
-* etc/rear/local.conf
+* etc/rear/local.conf (based on template conf/examples/SLE11-ext3-example.conf)
 ```
 OUTPUT=ISO
 BACKUP=NETFS
@@ -100,7 +100,7 @@ TARGET                    SOURCE
 ├─/opt                    /dev/sda2[/@/opt]
 └─/var/lib/mailman        /dev/sda2[/@/var/lib/mailman]
 ```
-* etc/rear/local.conf
+* etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 OUTPUT=ISO
 BACKUP=NETFS
