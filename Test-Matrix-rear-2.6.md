@@ -42,14 +42,14 @@ We will fill up this page with tests we have done (and we accept input and feedb
 ### SLES 11 SP 4
 
 * ReaR GitHub master 07bc30524f7591ea87388b01262b5ae1e88433dc dated 2020-05-27
-* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 12GiB virtual disk, single eth0 with DHCP)
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 12GiB virtual disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME   FSTYPE    SIZE MOUNTPOINT
 sda               12G 
 |-sda1 swap        2G [SWAP]
 `-sda2 ext3       10G /
-sr0    iso9660   3.2G 
+sr0    iso9660
 ```
 * etc/rear/local.conf (based on template conf/examples/SLE11-ext3-example.conf)
 ```
@@ -65,14 +65,14 @@ USE_DHCLIENT="yes"
 ### SLES 12 SP 5 with default btrfs structure
 
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
-* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 20GiB virtual disk, single eth0 with DHCP)
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 20GiB virtual disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME        TYPE FSTYPE   SIZE MOUNTPOINT
 /dev/sda    disk           20G 
 |-/dev/sda1 part swap       2G [SWAP]
 `-/dev/sda2 part btrfs     18G /
-/dev/sr0    rom  iso9660  3.8G 
+/dev/sr0    rom  iso9660
 ```
 * btrfs structure `findmnt -t btrfs -o TARGET,SOURCE`
 ```
@@ -116,3 +116,46 @@ USE_DHCLIENT="yes"
 ```
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
 
+### SLES 15 SP 1 with default btrfs structure
+
+* ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 20GiB virtual disk, CDROM, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME        TYPE FSTYPE   SIZE MOUNTPOINT
+/dev/sda    disk           20G 
+|-/dev/sda1 part            8M 
+|-/dev/sda2 part btrfs     18G /
+`-/dev/sda3 part swap       2G [SWAP]
+/dev/sr0    rom  iso9660
+```
+* btrfs structure `findmnt -t btrfs -o TARGET,SOURCE`
+```
+TARGET                   SOURCE
+/                        /dev/sda2[/@/.snapshots/1/snapshot]
+├─/var                   /dev/sda2[/@/var]
+├─/root                  /dev/sda2[/@/root]
+├─/boot/grub2/x86_64-efi /dev/sda2[/@/boot/grub2/x86_64-efi]
+├─/tmp                   /dev/sda2[/@/tmp]
+├─/opt                   /dev/sda2[/@/opt]
+├─/usr/local             /dev/sda2[/@/usr/local]
+├─/.snapshots            /dev/sda2[/@/.snapshots]
+├─/home                  /dev/sda2[/@/home]
+├─/boot/grub2/i386-pc    /dev/sda2[/@/boot/grub2/i386-pc]
+└─/srv                   /dev/sda2[/@/srv]
+```
+* etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /tmp /root /var /boot/grub2/x86_64-efi /opt /srv /usr/local /home /boot/grub2/i386-pc )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+```
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
