@@ -59,7 +59,60 @@ BACKUP_OPTIONS="nfsvers=3,nolock"
 BACKUP_URL=nfs://192.168.122.1/nfs
 SSH_ROOT_PASSWORD="rear"
 USE_DHCLIENT="yes"
-MODULES=( 'loaded_modules' )
+```
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
+### SLES 12 SP 5 with default btrfs structure
+
+* ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 20GiB virtual disk, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,KNAME,PKNAME,TRAN,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME        KNAME     PKNAME   TRAN TYPE FSTYPE   SIZE MOUNTPOINT
+/dev/sda    /dev/sda           ata  disk           20G 
+|-/dev/sda1 /dev/sda1 /dev/sda      part swap       2G [SWAP]
+`-/dev/sda2 /dev/sda2 /dev/sda      part btrfs     18G /
+/dev/sr0    /dev/sr0           ata  rom  iso9660  3.8G 
+```
+* btrfs structure `findmnt -t btrfs -o TARGET,SOURCE`
+```
+TARGET                    SOURCE
+/                         /dev/sda2[/@/.snapshots/1/snapshot]
+├─/var/lib/libvirt/images /dev/sda2[/@/var/lib/libvirt/images]
+├─/var/lib/pgsql          /dev/sda2[/@/var/lib/pgsql]
+├─/boot/grub2/x86_64-efi  /dev/sda2[/@/boot/grub2/x86_64-efi]
+├─/var/opt                /dev/sda2[/@/var/opt]
+├─/var/lib/machines       /dev/sda2[/@/var/lib/machines]
+├─/var/tmp                /dev/sda2[/@/var/tmp]
+├─/var/cache              /dev/sda2[/@/var/cache]
+├─/var/lib/mariadb        /dev/sda2[/@/var/lib/mariadb]
+├─/boot/grub2/i386-pc     /dev/sda2[/@/boot/grub2/i386-pc]
+├─/var/crash              /dev/sda2[/@/var/crash]
+├─/tmp                    /dev/sda2[/@/tmp]
+├─/home                   /dev/sda2[/@/home]
+├─/var/lib/mysql          /dev/sda2[/@/var/lib/mysql]
+├─/var/lib/named          /dev/sda2[/@/var/lib/named]
+├─/var/log                /dev/sda2[/@/var/log]
+├─/srv                    /dev/sda2[/@/srv]
+├─/.snapshots             /dev/sda2[/@/.snapshots]
+├─/usr/local              /dev/sda2[/@/usr/local]
+├─/var/spool              /dev/sda2[/@/var/spool]
+├─/opt                    /dev/sda2[/@/opt]
+└─/var/lib/mailman        /dev/sda2[/@/var/lib/mailman]
+```
+* etc/rear/local.conf
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /var/lib/libvirt/images /boot/grub2/x86_64-efi /var/lib/pgsql /var/opt /var/tmp /tmp /boot/grub2/i386-pc /var/cache /home /var/lib/mysql /var/lib/mariadb /var/lib/named /srv /var/log /usr/local /var/lib/machines /var/spool /opt /var/lib/mailman )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
 ```
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
 
