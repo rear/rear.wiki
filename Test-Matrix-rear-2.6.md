@@ -42,7 +42,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 ### SLES 11 SP 4
 
 * ReaR GitHub master 07bc30524f7591ea87388b01262b5ae1e88433dc dated 2020-05-27
-* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 12GiB virtual disk, CDROM, single eth0 with DHCP)
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 12GiB disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME   FSTYPE    SIZE MOUNTPOINT
@@ -65,7 +65,7 @@ USE_DHCLIENT="yes"
 ### SLES 12 SP 5 with default btrfs structure
 
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
-* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 20GiB virtual disk, CDROM, single eth0 with DHCP)
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME        TYPE FSTYPE   SIZE MOUNTPOINT
@@ -119,7 +119,7 @@ USE_DHCLIENT="yes"
 ### SLES 15 SP 1 with default btrfs structure
 
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
-* KVM/QEMU virtual machine (BIOS, 2GiB RAM, single 20GiB virtual disk, CDROM, single eth0 with DHCP)
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME        TYPE FSTYPE   SIZE MOUNTPOINT
