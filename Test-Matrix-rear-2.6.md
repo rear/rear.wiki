@@ -4,7 +4,13 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## Arch x86
 
-### Ubuntu 18.04
+## Ubuntu
+
+### Ubuntu 18.04 LTS
+
+### Ubuntu 20.04 LTS
+
+## CentOS
 
 ### CentOS 8
 
@@ -38,6 +44,8 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * test results: https://gist.github.com/6d94e68d7548a915425b8ffd720dfed3
 
 ***
+
+## SLES
 
 ### SLES 11 SP 4
 
