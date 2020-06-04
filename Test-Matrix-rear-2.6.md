@@ -126,6 +126,8 @@ USE_DHCLIENT="yes"
 
 ### SLES 15 SP 1 with default btrfs structure
 
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk, cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
+
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
 * KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
@@ -169,6 +171,8 @@ USE_DHCLIENT="yes"
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
 
 ### SLES 15 SP 1 with default LVM and btrfs structure
+
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects to add LVM support via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
 
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
 * KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
