@@ -137,20 +137,20 @@ NAME        TYPE FSTYPE   SIZE MOUNTPOINT
 `-/dev/sda3 part swap       2G [SWAP]
 /dev/sr0    rom  iso9660
 ```
-* btrfs structure `findmnt -t btrfs -o TARGET,SOURCE`
+* btrfs structure `findmnt -a -t btrfs -o TARGET,SOURCE`
 ```
 TARGET                   SOURCE
 /                        /dev/sda2[/@/.snapshots/1/snapshot]
-├─/var                   /dev/sda2[/@/var]
-├─/root                  /dev/sda2[/@/root]
-├─/boot/grub2/x86_64-efi /dev/sda2[/@/boot/grub2/x86_64-efi]
-├─/tmp                   /dev/sda2[/@/tmp]
-├─/opt                   /dev/sda2[/@/opt]
-├─/usr/local             /dev/sda2[/@/usr/local]
-├─/.snapshots            /dev/sda2[/@/.snapshots]
-├─/home                  /dev/sda2[/@/home]
-├─/boot/grub2/i386-pc    /dev/sda2[/@/boot/grub2/i386-pc]
-└─/srv                   /dev/sda2[/@/srv]
+|-/var                   /dev/sda2[/@/var]
+|-/root                  /dev/sda2[/@/root]
+|-/boot/grub2/x86_64-efi /dev/sda2[/@/boot/grub2/x86_64-efi]
+|-/tmp                   /dev/sda2[/@/tmp]
+|-/opt                   /dev/sda2[/@/opt]
+|-/usr/local             /dev/sda2[/@/usr/local]
+|-/.snapshots            /dev/sda2[/@/.snapshots]
+|-/home                  /dev/sda2[/@/home]
+|-/boot/grub2/i386-pc    /dev/sda2[/@/boot/grub2/i386-pc]
+`-/srv                   /dev/sda2[/@/srv]
 ```
 * etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
@@ -167,3 +167,50 @@ SSH_ROOT_PASSWORD="rear"
 USE_DHCLIENT="yes"
 ```
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
+### SLES 15 SP 1 with default LVM and btrfs structure
+
+* ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,KNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME                        KNAME     TYPE FSTYPE       SIZE MOUNTPOINT
+/dev/sda                    /dev/sda  disk               20G 
+|-/dev/sda1                 /dev/sda1 part                8M 
+`-/dev/sda2                 /dev/sda2 part LVM2_member   20G 
+  |-/dev/mapper/system-swap /dev/dm-0 lvm  swap           2G [SWAP]
+  |-/dev/mapper/system-root /dev/dm-1 lvm  btrfs       12.6G /
+  `-/dev/mapper/system-home /dev/dm-2 lvm  xfs          5.4G /home
+/dev/sr0                    /dev/sr0  rom  iso9660
+```
+* filesystems structure `findmnt -a -t btrfs,xfs -o TARGET,SOURCE,FSTYPE`
+```
+TARGET                   SOURCE                                            FSTYPE
+/                        /dev/mapper/system-root[/@/.snapshots/1/snapshot] btrfs
+|-/tmp                   /dev/mapper/system-root[/@/tmp]                   btrfs
+|-/srv                   /dev/mapper/system-root[/@/srv]                   btrfs
+|-/var                   /dev/mapper/system-root[/@/var]                   btrfs
+|-/root                  /dev/mapper/system-root[/@/root]                  btrfs
+|-/boot/grub2/x86_64-efi /dev/mapper/system-root[/@/boot/grub2/x86_64-efi] btrfs
+|-/.snapshots            /dev/mapper/system-root[/@/.snapshots]            btrfs
+|-/usr/local             /dev/mapper/system-root[/@/usr/local]             btrfs
+|-/boot/grub2/i386-pc    /dev/mapper/system-root[/@/boot/grub2/i386-pc]    btrfs
+|-/opt                   /dev/mapper/system-root[/@/opt]                   btrfs
+`-/home                  /dev/mapper/system-home                           xfs
+```
+* etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /tmp /root /var /boot/grub2/i386-pc /srv /opt /boot/grub2/x86_64-efi /usr/local )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+```
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
