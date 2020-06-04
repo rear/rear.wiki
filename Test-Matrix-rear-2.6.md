@@ -6,7 +6,35 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## Ubuntu
 
-### Ubuntu 18.04 LTS
+### Ubuntu 18.04.4 LTS (Desktop)
+
+* ReaR GitHub master 7281059 of 2020-05-29
+* rear mkopalpba, rear mkrescue on x86_64 bare metal
+* 3 SSDs, two of them (sda, sdb) using a mirrored Btrfs configuration on TCG-Opal 2 hardware-encrypted drives
+* `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
+```
+sda                        238,5G
+|-sda1         vfat           93M /boot/efi
+|-sda2         btrfs       223,1G /volumes/01
+`-sda3         swap         15,3G [SWAP]
+sdb                        238,5G
+|-sdb1         vfat           93M
+|-sdb2         btrfs       223,1G
+`-sdb3         swap         15,3G
+sdc                        119,2G
+`-sdc1         crypto_LUKS 119,2G
+`-Foxtrot-02 btrfs       119,2G /volumes/02
+```
+* `etc/rear/local.conf`
+```
+SSH_ROOT_PASSWORD='***'
+BACKUP=INTERNAL
+OUTPUT=RAWDISK
+BTRFS_SUBVOLUME_GENERIC_SETUP="true"
+SECURE_BOOT_BOOTLOADER="/boot/efi/EFI/ubuntu/shimx64.efi"
+OUTPUT_URL="file:///mnt/reserve/Transfer.nobackup/ReaR-Testing/Output"
+```
+* rear recover on VirtualBox VM: Recreating disk layout, skipping TCG Opal-2 SED setup (unavailable in emulation), skipping sdb mirror. Complete restore of /boot/efi and / (using internal unpublished backup software).
 
 ### Ubuntu 20.04 LTS
 
