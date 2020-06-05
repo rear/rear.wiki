@@ -119,6 +119,8 @@ USE_DHCLIENT="yes"
 
 ### SLES 12 SP 5 with default btrfs structure
 
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk, cf. the "partition setup proposed" part in the SLES 12 SP 5 "Installation Quick Start" documentation at https://documentation.suse.com/sles/12-SP5/html/SLES-all/art-sle-installquick.html
+
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
 * KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
 * Disk layout `lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
@@ -129,7 +131,7 @@ NAME        TYPE FSTYPE   SIZE MOUNTPOINT
 `-/dev/sda2 part btrfs     18G /
 /dev/sr0    rom  iso9660
 ```
-* btrfs structure `findmnt -t btrfs -o TARGET,SOURCE`
+* btrfs structure `findmnt -a -t btrfs -o TARGET,SOURCE`
 ```
 TARGET                    SOURCE
 /                         /dev/sda2[/@/.snapshots/1/snapshot]
@@ -165,6 +167,63 @@ REQUIRED_PROGS+=( snapper chattr )
 PROGS+=( lsattr )
 COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
 BACKUP_PROG_INCLUDE=( /var/lib/libvirt/images /boot/grub2/x86_64-efi /var/lib/pgsql /var/opt /var/tmp /tmp /boot/grub2/i386-pc /var/cache /home /var/lib/mysql /var/lib/mariadb /var/lib/named /srv /var/log /usr/local /var/lib/machines /var/spool /opt /var/lib/mailman )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+```
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
+### SLES 12 SP 5 with default LVM and btrfs structure
+
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects on the "Suggested Partitioning" screen "Edit Proposal Settings" and then the "LVM-based Proposal", cf. the "partition setup proposed" part in the SLES 12 SP 5 "Installation Quick Start" documentation at https://documentation.suse.com/sles/12-SP5/html/SLES-all/art-sle-installquick.html
+
+* ReaR GitHub master 0ea61df57be40833127a30736b9e3f9c5f0cc5a8 dated 2020-06-04
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,KNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME                        KNAME     TYPE FSTYPE       SIZE MOUNTPOINT
+/dev/sda                    /dev/sda  disk               20G 
+`-/dev/sda1                 /dev/sda1 part LVM2_member   20G 
+  |-/dev/mapper/system-swap /dev/dm-0 lvm  swap           2G [SWAP]
+  `-/dev/mapper/system-root /dev/dm-1 lvm  btrfs         18G /
+/dev/sr0                    /dev/sr0  rom  iso9660
+```
+* btrfs structure `findmnt -a -t btrfs -o TARGET,SOURCE`
+```
+TARGET                    SOURCE
+/                         /dev/mapper/system-root[/@/.snapshots/1/snapshot]
+|-/tmp                    /dev/mapper/system-root[/@/tmp]
+|-/srv                    /dev/mapper/system-root[/@/srv]
+|-/boot/grub2/x86_64-efi  /dev/mapper/system-root[/@/boot/grub2/x86_64-efi]
+|-/var/lib/machines       /dev/mapper/system-root[/@/var/lib/machines]
+|-/var/cache              /dev/mapper/system-root[/@/var/cache]
+|-/opt                    /dev/mapper/system-root[/@/opt]
+|-/home                   /dev/mapper/system-root[/@/home]
+|-/var/log                /dev/mapper/system-root[/@/var/log]
+|-/.snapshots             /dev/mapper/system-root[/@/.snapshots]
+|-/var/crash              /dev/mapper/system-root[/@/var/crash]
+|-/var/lib/mailman        /dev/mapper/system-root[/@/var/lib/mailman]
+|-/var/lib/pgsql          /dev/mapper/system-root[/@/var/lib/pgsql]
+|-/var/lib/mariadb        /dev/mapper/system-root[/@/var/lib/mariadb]
+|-/var/lib/named          /dev/mapper/system-root[/@/var/lib/named]
+|-/var/tmp                /dev/mapper/system-root[/@/var/tmp]
+|-/var/lib/mysql          /dev/mapper/system-root[/@/var/lib/mysql]
+|-/var/spool              /dev/mapper/system-root[/@/var/spool]
+|-/usr/local              /dev/mapper/system-root[/@/usr/local]
+|-/var/lib/libvirt/images /dev/mapper/system-root[/@/var/lib/libvirt/images]
+|-/var/opt                /dev/mapper/system-root[/@/var/opt]
+`-/boot/grub2/i386-pc     /dev/mapper/system-root[/@/boot/grub2/i386-pc]
+```
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /tmp /srv /boot/grub2/x86_64-efi /var/lib/machines /home /var/cache /var/log /var/lib/pgsql /var/lib/mailman /var/lib/mariadb /var/lib/named /var/lib/mysql /var/lib/libvirt/images /opt /var/tmp /var/spool /boot/grub2/i386-pc /usr/local /var/opt )
 POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
 SSH_ROOT_PASSWORD="rear"
 USE_DHCLIENT="yes"
