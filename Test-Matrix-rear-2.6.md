@@ -9,7 +9,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 ### Ubuntu 18.04.4 LTS (Desktop)
 
 * ReaR GitHub master 7281059 of 2020-05-29
-* rear mkopalpba, rear mkrescue on x86_64 bare metal
+* `rear mkopalpba`, `rear mkrescue` on x86_64 bare metal
 * 3 SSDs, two of them (sda, sdb) using a mirrored Btrfs configuration on TCG-Opal 2 hardware-encrypted drives
 * `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
 ```
@@ -34,9 +34,28 @@ BTRFS_SUBVOLUME_GENERIC_SETUP="true"
 SECURE_BOOT_BOOTLOADER="/boot/efi/EFI/ubuntu/shimx64.efi"
 OUTPUT_URL="file:///mnt/reserve/Transfer.nobackup/ReaR-Testing/Output"
 ```
-* rear recover on VirtualBox VM: Recreating disk layout, skipping TCG Opal-2 SED setup (unavailable in emulation), skipping sdb mirror. Complete restore of /boot/efi and / (using internal unpublished backup software).
+* `rear recover` on VirtualBox VM: Recreating disk layout, skipping TCG Opal-2 SED setup (unavailable in emulation), skipping sdb mirror. Complete restore of /boot/efi and / (using internal unpublished backup software).
 
-### Ubuntu 20.04 LTS
+### Ubuntu 20.04 LTS (Desktop)
+
+* ReaR GitHub master 7281059 of 2020-05-29
+* `rear mkrescue` on VirtualBox VM (x86_64)
+* `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME   FSTYPE   SIZE MOUNTPOINT
+sda             256G 
+|-sda1 vfat     512M /mnt/local/boot/efi
+`-sda2 ext4   255.5G /mnt/local
+sdb             256G
+```
+* `etc/rear/local.conf`
+```
+SSH_ROOT_PASSWORD='***'
+OUTPUT=RAWDISK
+SECURE_BOOT_BOOTLOADER="/boot/efi/EFI/ubuntu/shimx64.efi"
+OUTPUT_URL="file:///tmp/ReaR-Output"
+```
+* `rear recover` on VirtualBox VM: Recreating disk layout only (as no backup method was used).
 
 ## CentOS
 
@@ -87,7 +106,7 @@ sda               12G
 `-sda2 ext3       10G /
 sr0    iso9660
 ```
-* etc/rear/local.conf (based on template conf/examples/SLE11-ext3-example.conf)
+* `etc/rear/local.conf` (based on template conf/examples/SLE11-ext3-example.conf)
 ```
 OUTPUT=ISO
 BACKUP=NETFS
@@ -114,29 +133,29 @@ NAME        TYPE FSTYPE   SIZE MOUNTPOINT
 ```
 TARGET                    SOURCE
 /                         /dev/sda2[/@/.snapshots/1/snapshot]
-├─/var/lib/libvirt/images /dev/sda2[/@/var/lib/libvirt/images]
-├─/var/lib/pgsql          /dev/sda2[/@/var/lib/pgsql]
-├─/boot/grub2/x86_64-efi  /dev/sda2[/@/boot/grub2/x86_64-efi]
-├─/var/opt                /dev/sda2[/@/var/opt]
-├─/var/lib/machines       /dev/sda2[/@/var/lib/machines]
-├─/var/tmp                /dev/sda2[/@/var/tmp]
-├─/var/cache              /dev/sda2[/@/var/cache]
-├─/var/lib/mariadb        /dev/sda2[/@/var/lib/mariadb]
-├─/boot/grub2/i386-pc     /dev/sda2[/@/boot/grub2/i386-pc]
-├─/var/crash              /dev/sda2[/@/var/crash]
-├─/tmp                    /dev/sda2[/@/tmp]
-├─/home                   /dev/sda2[/@/home]
-├─/var/lib/mysql          /dev/sda2[/@/var/lib/mysql]
-├─/var/lib/named          /dev/sda2[/@/var/lib/named]
-├─/var/log                /dev/sda2[/@/var/log]
-├─/srv                    /dev/sda2[/@/srv]
-├─/.snapshots             /dev/sda2[/@/.snapshots]
-├─/usr/local              /dev/sda2[/@/usr/local]
-├─/var/spool              /dev/sda2[/@/var/spool]
-├─/opt                    /dev/sda2[/@/opt]
-└─/var/lib/mailman        /dev/sda2[/@/var/lib/mailman]
+|-/var/lib/libvirt/images /dev/sda2[/@/var/lib/libvirt/images]
+|-/var/lib/pgsql          /dev/sda2[/@/var/lib/pgsql]
+|-/boot/grub2/x86_64-efi  /dev/sda2[/@/boot/grub2/x86_64-efi]
+|-/var/opt                /dev/sda2[/@/var/opt]
+|-/var/lib/machines       /dev/sda2[/@/var/lib/machines]
+|-/var/tmp                /dev/sda2[/@/var/tmp]
+|-/var/cache              /dev/sda2[/@/var/cache]
+|-/var/lib/mariadb        /dev/sda2[/@/var/lib/mariadb]
+|-/boot/grub2/i386-pc     /dev/sda2[/@/boot/grub2/i386-pc]
+|-/var/crash              /dev/sda2[/@/var/crash]
+|-/tmp                    /dev/sda2[/@/tmp]
+|-/home                   /dev/sda2[/@/home]
+|-/var/lib/mysql          /dev/sda2[/@/var/lib/mysql]
+|-/var/lib/named          /dev/sda2[/@/var/lib/named]
+|-/var/log                /dev/sda2[/@/var/log]
+|-/srv                    /dev/sda2[/@/srv]
+|-/.snapshots             /dev/sda2[/@/.snapshots]
+|-/usr/local              /dev/sda2[/@/usr/local]
+|-/var/spool              /dev/sda2[/@/var/spool]
+|-/opt                    /dev/sda2[/@/opt]
+`-/var/lib/mailman        /dev/sda2[/@/var/lib/mailman]
 ```
-* etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 OUTPUT=ISO
 BACKUP=NETFS
@@ -182,7 +201,7 @@ TARGET                   SOURCE
 |-/boot/grub2/i386-pc    /dev/sda2[/@/boot/grub2/i386-pc]
 `-/srv                   /dev/sda2[/@/srv]
 ```
-* etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 OUTPUT=ISO
 BACKUP=NETFS
@@ -230,7 +249,7 @@ TARGET                   SOURCE                                            FSTYP
 |-/opt                   /dev/mapper/system-root[/@/opt]                   btrfs
 `-/home                  /dev/mapper/system-home                           xfs
 ```
-* etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 OUTPUT=ISO
 BACKUP=NETFS
@@ -245,4 +264,3 @@ SSH_ROOT_PASSWORD="rear"
 USE_DHCLIENT="yes"
 ```
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
-
