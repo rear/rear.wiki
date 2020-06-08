@@ -80,6 +80,39 @@ OUTPUT_URL="file:///tmp/ReaR-Output"
 * Relax-and-Recover 2.5-git.0.071efe2.unknown / 2020-05-25
 * Internal backup with BACKUP=BAREOS (version 17.2.7 (16 Jul 2018))
 * boot method: ISO
+* /etc/rear/local.conf file:
+```
+UTPUT=ISO
+OUTPUT_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP/isos
+OUTPUT_OPTIONS="nfsvers=3,nolock"
+
+BACKUP=BAREOS
+BAREOS_RESTORE_JOB=client-restore
+BAREOS_FILESET=client-fileset
+BAREOS_RECOVERY_MODE="automatic"
+
+PRE_BACKUP_SCRIPT=/usr/local/bin/client-backup-with-bareos
+
+PROGS=( "${PROGS[@]}" showmount mount.nfs umount.nfs )
+MODULES=( "${MODULES[@]}" nfs )
+PRE_RECOVERY_SCRIPT="systemctl start rpcbind.target || rpcbind &"
+
+PXE_CONFIG_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP/pxelinux.cfg
+
+ISO_DEFAULT="automatic"
+ISO_RECOVER_MODE="unattended"
+
+USE_STATIC_NETWORKING=y
+KERNEL_CMDLINE="$KERNEL_CMDLINE net.ifnames=0"
+
+FIRMWARE_FILES=( 'no' )
+
+SSH_ROOT_PASSWORD="vagrant"
+
+TIMESYNC=NTPDATE
+TIMESYNC_SOURCE=0.pool.ntp.org
+TEST_LOG_DIR_URL=nfs://10.0.2.2/export/rear-tests/logs/2020-05-26_15-14-17
+```
 * test results:  https://gist.github.com/b3eb0f20c5e0ba94c36b292323ae63b4
 
 ***
