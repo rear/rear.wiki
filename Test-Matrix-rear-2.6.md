@@ -64,6 +64,31 @@ OUTPUT_URL="file:///tmp/ReaR-Output"
 * Relax-and-Recover 2.5-git.3899.a575f8a.master / 2020-04-22
 * Internal backup with BACKUP=NETFS (using tar)
 * boot method: PXE
+* /etc/rear/local.conf file:
+```
+OUTPUT=PXE
+OUTPUT_PREFIX_PXE=$HOSTNAME
+
+BACKUP=NETFS
+BACKUP_URL=nfs://192.168.33.15/export/nfs
+
+PXE_TFTP_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP
+PXE_CONFIG_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP/pxelinux.cfg
+PXE_CREATE_LINKS="IP"
+
+USE_STATIC_NETWORKING=y
+KERNEL_CMDLINE="$KERNEL_CMDLINE net.ifnames=0"
+
+FIRMWARE_FILES=( 'no' )
+
+SSH_ROOT_PASSWORD="vagrant"
+
+TIMESYNC=NTPDATE
+TIMESYNC_SOURCE=0.pool.ntp.org
+
+USER_INPUT_TIMEOUT=3
+TEST_LOG_DIR_URL=nfs://10.0.2.2/export/rear-tests/logs/2020-04-27_14-01-39
+```
 * test results: https://gist.github.com/95bb816a60ffc880ab2503c4f96a7ca5
 
 ### CentOS 7
