@@ -338,6 +338,65 @@ USE_DHCLIENT="yes"
 ```
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
 
+### SLES 12 SP 5 with default LUKS encrypted LVM and btrfs structure
+
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects on the "Suggested Partitioning" screen "Edit Proposal Settings" and then the "Encrypted LVM-based Proposal", cf. the "partition setup proposed" part in the SLES 12 SP 5 "Installation Quick Start" documentation at https://documentation.suse.com/sles/12-SP5/html/SLES-all/art-sle-installquick.html
+
+* ReaR GitHub master 0ea61df57be40833127a30736b9e3f9c5f0cc5a8 dated 2020-06-04
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,KNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME                                               KNAME     TYPE  FSTYPE       SIZE MOUNTPOINT
+/dev/sda                                           /dev/sda  disk                20G 
+|-/dev/sda1                                        /dev/sda1 part  ext4         399M /boot
+`-/dev/sda2                                        /dev/sda2 part  crypto_LUKS 19.6G 
+  `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2 /dev/dm-0 crypt LVM2_member 19.6G 
+    |-/dev/mapper/system-root                      /dev/dm-1 lvm   btrfs       17.6G /
+    `-/dev/mapper/system-swap                      /dev/dm-2 lvm   swap           2G [SWAP]
+/dev/sr0                                           /dev/sr0  rom   iso9660
+```
+* btrfs structure `findmnt -a -t btrfs -o TARGET,SOURCE`
+```
+TARGET                    SOURCE
+/                         /dev/mapper/system-root[/@/.snapshots/1/snapshot]
+|-/var/lib/mariadb        /dev/mapper/system-root[/@/var/lib/mariadb]
+|-/var/lib/named          /dev/mapper/system-root[/@/var/lib/named]
+|-/var/log                /dev/mapper/system-root[/@/var/log]
+|-/var/lib/pgsql          /dev/mapper/system-root[/@/var/lib/pgsql]
+|-/.snapshots             /dev/mapper/system-root[/@/.snapshots]
+|-/opt                    /dev/mapper/system-root[/@/opt]
+|-/var/lib/mysql          /dev/mapper/system-root[/@/var/lib/mysql]
+|-/usr/local              /dev/mapper/system-root[/@/usr/local]
+|-/var/spool              /dev/mapper/system-root[/@/var/spool]
+|-/home                   /dev/mapper/system-root[/@/home]
+|-/var/cache              /dev/mapper/system-root[/@/var/cache]
+|-/tmp                    /dev/mapper/system-root[/@/tmp]
+|-/var/lib/libvirt/images /dev/mapper/system-root[/@/var/lib/libvirt/images]
+|-/var/lib/mailman        /dev/mapper/system-root[/@/var/lib/mailman]
+|-/var/crash              /dev/mapper/system-root[/@/var/crash]
+|-/var/opt                /dev/mapper/system-root[/@/var/opt]
+|-/var/lib/machines       /dev/mapper/system-root[/@/var/lib/machines]
+|-/var/tmp                /dev/mapper/system-root[/@/var/tmp]
+`-/srv                    /dev/mapper/system-root[/@/srv]
+```
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /var/opt /var/lib/pgsql /var/lib/mariadb /var/lib/mailman /var/lib/libvirt/images /var/lib/mysql /var/lib/named /srv /tmp /var/tmp /home /var/log /var/cache /var/spool /usr/local /opt /var/lib/machines )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+LUKS_CRYPTSETUP_OPTIONS+=" --force-password"
+```
+The additional `cryptsetup` option `--force-password` was needed because of a weak LUKS password that was used only for this test here.
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
 ### SLES 15 SP 1 with default btrfs structure
 
 i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk, cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
