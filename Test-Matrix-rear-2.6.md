@@ -199,6 +199,7 @@ TEST_LOG_DIR_URL=nfs://10.0.2.2/export/rear-tests/logs/2020-05-26_16-07-57
 * test results: https://gist.github.com/6d94e68d7548a915425b8ffd720dfed3
 
 ***
+
 ### Fedora 32
 
 * Relax-and-Recover 2.5-git.0.0ea61df.unknown / 2020-06-04
@@ -231,7 +232,7 @@ SSH_ROOT_PASSWORD="vagrant"
 TIMESYNC=NTPDATE
 TIMESYNC_SOURCE=0.pool.ntp.org
 ```
-* test results: https://gist.github.com/e508bafcc709e10f27e17a3bd915a96f
+* test results: https://gist.github.com/2f452f055ce9c57d1d96852985eb82af
 
 
 ## SLES
