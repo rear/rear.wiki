@@ -199,6 +199,59 @@ TEST_LOG_DIR_URL=nfs://10.0.2.2/export/rear-tests/logs/2020-05-26_16-07-57
 * test results: https://gist.github.com/6d94e68d7548a915425b8ffd720dfed3
 
 ***
+### Fedora 32
+
+* Relax-and-Recover 2.5-git.0.0ea61df.unknown / 2020-06-04
+* VirtualBox VM
+* Disk layout `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME   FSTYPE  SIZE MOUNTPOINT
+sda             32G 
+|-sda1 xfs       1G /boot
+|-sda2 swap    2.1G [SWAP]
+`-sda3 xfs      15G /
+```
+* Internal backup with BACKUP=NETFS (using tar)
+* boot method: ISO
+* /etc/rear/local.conf file
+```
+BACKUP=NETFS
+BACKUP_URL=nfs://10.0.2.2/export/nfs
+BACKUP_INTEGRITY_CHECK=1
+
+# This we need as we use PXE booting, but use a trick to boot the ISO image (with memdisk)
+OUTPUT=PXE
+OUTPUT_PREFIX_PXE=$HOSTNAME
+
+
+PXE_TFTP_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP
+PXE_CONFIG_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP/pxelinux.cfg
+PXE_CREATE_LINKS="IP"
+OUTPUT_PREFIX_PXE=$HOSTNAME
+
+
+# unattended means auto_recover with no questions asked (expert mode)
+# We tend to use this for our automated test environment and we
+# expect that you know what you are doing - if not - hire us 
+
+USE_STATIC_NETWORKING=y
+# Update kernel options to have eth0/eth1 - see https://github.com/gdha/rear-automated-testing/issues/6
+KERNEL_CMDLINE="$KERNEL_CMDLINE net.ifnames=0"
+
+# To reduce the size of the ISO image
+# before 112MB; after 60MB
+FIRMWARE_FILES=( 'no' )
+
+SSH_ROOT_PASSWORD="vagrant"
+
+# To assure the time in the log file is correct
+TIMESYNC=NTPDATE
+TIMESYNC_SOURCE=0.pool.ntp.org
+
+TEST_LOG_DIR_URL=nfs://10.0.2.2/export/rear-tests/logs/2020-06-09_10-19-20
+```
+* test results: https://gist.github.com/e508bafcc709e10f27e17a3bd915a96f
+
 
 ## SLES
 
