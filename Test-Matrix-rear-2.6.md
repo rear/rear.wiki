@@ -480,7 +480,7 @@ USE_DHCLIENT="yes"
 
 ### SLES 15 SP 1 with default LVM and btrfs structure
 
-i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects to "Enable Logical Volume Management (LVM)" via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects "Enable Logical Volume Management (LVM)" via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
 
 * ReaR GitHub master bf37459dcda016e96a0326e4ff354367d393e356 dated 2020-05-29
 * KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
@@ -524,4 +524,56 @@ POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | gre
 SSH_ROOT_PASSWORD="rear"
 USE_DHCLIENT="yes"
 ```
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
+### SLES 15 SP 1 with default LUKS encryption and btrfs structure
+
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects "Enable Disk Encryption" via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
+
+* ReaR GitHub master fb23c5d711af9ee505a9b03ea7324a098f90891d dated 2020-06-09
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,KNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME                                               KNAME     TYPE  FSTYPE       SIZE MOUNTPOINT
+/dev/sda                                           /dev/sda  disk                20G 
+|-/dev/sda1                                        /dev/sda1 part                 8M 
+|-/dev/sda2                                        /dev/sda2 part  crypto_LUKS 12.6G 
+| `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2 /dev/dm-1 crypt btrfs       12.6G /
+|-/dev/sda3                                        /dev/sda3 part  crypto_LUKS  5.4G 
+| `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part3 /dev/dm-2 crypt xfs          5.4G /home
+`-/dev/sda4                                        /dev/sda4 part  crypto_LUKS    2G 
+  `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part4 /dev/dm-0 crypt swap           2G [SWAP]
+/dev/sr0                                           /dev/sr0  rom   iso9660
+```
+* filesystems structure `findmnt -a -t btrfs,xfs -o TARGET,SOURCE,FSTYPE`
+```
+TARGET                   SOURCE                                                                   FSTYPE
+/                        /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/.snapshots/1/snapshot] btrfs
+|-/srv                   /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/srv]                   btrfs
+|-/.snapshots            /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/.snapshots]            btrfs
+|-/root                  /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/root]                  btrfs
+|-/boot/grub2/i386-pc    /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/boot/grub2/i386-pc]    btrfs
+|-/opt                   /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/opt]                   btrfs
+|-/var                   /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/var]                   btrfs
+|-/usr/local             /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/usr/local]             btrfs
+|-/boot/grub2/x86_64-efi /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/boot/grub2/x86_64-efi] btrfs
+|-/tmp                   /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2[/@/tmp]                   btrfs
+`-/home                  /dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part3                           xfs
+```
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /srv /tmp /root /boot/grub2/i386-pc /opt /var /usr/local /boot/grub2/x86_64-efi )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+LUKS_CRYPTSETUP_OPTIONS+=" --force-password"
+```
+The additional `cryptsetup` option `--force-password` was needed because of a weak LUKS password that was used only for this test here.
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
