@@ -34,7 +34,8 @@ BTRFS_SUBVOLUME_GENERIC_SETUP="true"
 SECURE_BOOT_BOOTLOADER="/boot/efi/EFI/ubuntu/shimx64.efi"
 OUTPUT_URL="file:///mnt/reserve/Transfer.nobackup/ReaR-Testing/Output"
 ```
-* `rear recover` on VirtualBox VM: Recreating disk layout, skipping TCG Opal-2 SED setup (unavailable in emulation), skipping sdb mirror. Complete restore of /boot/efi and / (using internal unpublished backup software).
+* `rear recover` on VirtualBox VM: Recreating disk layout, skipping TCG Opal-2 SED setup (unavailable in emulation), skipping sdb mirror. Complete restore of /boot/efi and /
+* `BACKUP=INTERNAL` is used for a custom-made backup method with custom-made scripts in matching ReaR directories like usr/share/rear/restore/INTERNAL usr/share/rear/backup/INTERNAL usr/share/rear/prep/INTERNAL usr/share/rear/build/INTERNAL (which is exactly how ReaR is meant to be adapted and enhanced as needed for a special use case, cf. https://github.com/rear/rear/pull/2353#issuecomment-606656005)
 
 ### Ubuntu 20.04 LTS (Desktop)
 
