@@ -58,6 +58,49 @@ OUTPUT_URL="file:///tmp/ReaR-Output"
 ```
 * `rear recover` on VirtualBox VM: Recreating disk layout only (as no backup method was used).
 
+### Ubuntu 20.04 LTS (Desktop)
+
+* ReaR GitHub master b41b4ad53941046860fc9caf321bb69ca875b28d of 2020-06-16
+* `rear mkopalpba`, `rear mkrescue` on x86_64 bare metal, 3 SSDs, two of them (sda, sdb) using a mirrored Btrfs configuration on TCG-Opal 2 hardware-encrypted drives
+* `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME           FSTYPE        SIZE MOUNTPOINT
+sda                        238,5G
+|-sda1         vfat           93M /boot/efi
+|-sda2         btrfs       223,1G /volumes/01
+`-sda3         swap         15,3G [SWAP]
+sdb                        238,5G
+|-sdb1         vfat           93M
+|-sdb2         btrfs       223,1G
+`-sdb3         swap         15,3G
+sdc                        119,2G
+`-sdc1         crypto_LUKS 119,2G
+  `-Foxtrot-02 btrfs       119,2G /volumes/02
+```
+* `etc/rear/local.conf`
+```
+SSH_ROOT_PASSWORD='***'
+BACKUP=INTERNAL
+OUTPUT=RAWDISK
+BTRFS_SUBVOLUME_GENERIC_SETUP="true"
+SECURE_BOOT_BOOTLOADER="/boot/efi/EFI/ubuntu/shimx64.efi"
+OUTPUT_URL="file:///mnt/reserve/Transfer.nobackup/ReaR-Testing/Output"
+```
+* `rear recover` on x86_64 bare metal:
+1 SSD (TCG-Opal 2 hardware-encrypted drive), 1 HDD with the following block devices
+```
+NAME           FSTYPE        SIZE MOUNTPOINT
+sda                        238,5G
+|-sda1         vfat           93M /boot/efi
+|-sda2         btrfs       223,1G /
+`-sda3         swap         15,3G [SWAP]
+sdb                        931,5G
+`-sdb1         crypto_LUKS 931,5G
+  `-Foxtrot-02 btrfs       931,5G /volumes/02
+```
+* Complete restore where `BACKUP=INTERNAL` is used for a custom-made backup method,
+cf. the above test with Ubuntu 18.04.4 LTS (Desktop).
+
 ## CentOS
 
 ### CentOS 8
