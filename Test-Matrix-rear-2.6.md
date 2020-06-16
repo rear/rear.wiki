@@ -144,8 +144,8 @@ BAREOS_RECOVERY_MODE="automatic"
 
 PRE_BACKUP_SCRIPT=/usr/local/bin/client-backup-with-bareos
 
-PROGS=( "${PROGS[@]}" showmount mount.nfs umount.nfs )
-MODULES=( "${MODULES[@]}" nfs )
+PROGS+=( showmount mount.nfs umount.nfs )
+MODULES+=( nfs )
 PRE_RECOVERY_SCRIPT="systemctl start rpcbind.target || rpcbind &"
 
 PXE_CONFIG_URL=nfs://10.0.2.2/root/.config/VirtualBox/TFTP/pxelinux.cfg
