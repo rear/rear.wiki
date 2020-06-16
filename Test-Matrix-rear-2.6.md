@@ -61,7 +61,8 @@ OUTPUT_URL="file:///tmp/ReaR-Output"
 ### Ubuntu 20.04 LTS (Desktop)
 
 * ReaR GitHub master b41b4ad53941046860fc9caf321bb69ca875b28d of 2020-06-16
-* `rear mkopalpba`, `rear mkrescue` on x86_64 bare metal, 3 SSDs, two of them (sda, sdb) using a mirrored Btrfs configuration on TCG-Opal 2 hardware-encrypted drives
+* `rear mkopalpba`, `rear mkrescue` on x86_64 bare metal
+* 3 SSDs, two of them (sda, sdb) using a mirrored Btrfs configuration on TCG-Opal 2 hardware-encrypted drives
 * `lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT`
 ```
 NAME           FSTYPE        SIZE MOUNTPOINT
@@ -86,8 +87,8 @@ BTRFS_SUBVOLUME_GENERIC_SETUP="true"
 SECURE_BOOT_BOOTLOADER="/boot/efi/EFI/ubuntu/shimx64.efi"
 OUTPUT_URL="file:///mnt/reserve/Transfer.nobackup/ReaR-Testing/Output"
 ```
-* `rear recover` on x86_64 bare metal:
-1 SSD (TCG-Opal 2 hardware-encrypted drive), 1 HDD with the following block devices
+* `rear recover` on x86_64 bare metal
+* 1 SSD (TCG-Opal 2 hardware-encrypted drive), 1 HDD with the following block devices
 ```
 NAME           FSTYPE        SIZE MOUNTPOINT
 sda                        238,5G
