@@ -83,4 +83,5 @@ git commit -S --allow-empty -m 'ReaR 2.x release'
 
 == Announcement channels
 - Website at: http://relax-and-recover.org/
+- Add link on the documentation page of the Release Notes for the new release
 - Mailing lists: rear-announce@lists.relax-and-recover.org and rear-users@lists.relax-and-recover.org
