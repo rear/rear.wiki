@@ -622,3 +622,55 @@ LUKS_CRYPTSETUP_OPTIONS+=" --force-password"
 ```
 The additional `cryptsetup` option `--force-password` was needed because of a weak LUKS password that was used only for this test here.
 * `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
+### SLES 15 SP 1 with default LVM and LUKS encryption and btrfs structure
+
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects selects "Enable Logical Volume Management (LVM)" and "Enable Disk Encryption" via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
+
+* ReaR GitHub master 10e049b76a4e7a19c90d34c65bd9ab8e05dd3083 dated 2020-06-17
+* KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
+* Disk layout `lsblk -ipo NAME,KNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT`
+```
+NAME                                               KNAME     TYPE  FSTYPE       SIZE MOUNTPOINT
+/dev/sda                                           /dev/sda  disk                20G 
+|-/dev/sda1                                        /dev/sda1 part                 8M 
+`-/dev/sda2                                        /dev/sda2 part  crypto_LUKS   20G 
+  `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2 /dev/dm-0 crypt LVM2_member   20G 
+    |-/dev/mapper/system-root                      /dev/dm-1 lvm   btrfs       12.6G /
+    |-/dev/mapper/system-swap                      /dev/dm-2 lvm   swap           2G [SWAP]
+    `-/dev/mapper/system-home                      /dev/dm-3 lvm   xfs          5.4G /home
+/dev/sr0                                           /dev/sr0  rom
+```
+* filesystems structure `findmnt -a -t btrfs,xfs -o TARGET,SOURCE,FSTYPE`
+```
+TARGET                   SOURCE                                            FSTYPE
+/                        /dev/mapper/system-root[/@/.snapshots/1/snapshot] btrfs
+|-/root                  /dev/mapper/system-root[/@/root]                  btrfs
+|-/boot/grub2/x86_64-efi /dev/mapper/system-root[/@/boot/grub2/x86_64-efi] btrfs
+|-/boot/grub2/i386-pc    /dev/mapper/system-root[/@/boot/grub2/i386-pc]    btrfs
+|-/srv                   /dev/mapper/system-root[/@/srv]                   btrfs
+|-/var                   /dev/mapper/system-root[/@/var]                   btrfs
+|-/tmp                   /dev/mapper/system-root[/@/tmp]                   btrfs
+|-/.snapshots            /dev/mapper/system-root[/@/.snapshots]            btrfs
+|-/usr/local             /dev/mapper/system-root[/@/usr/local]             btrfs
+|-/opt                   /dev/mapper/system-root[/@/opt]                   btrfs
+`-/home                  /dev/mapper/system-home                           xfs
+```
+* `etc/rear/local.conf` (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /srv /root /tmp /boot/grub2/x86_64-efi /usr/local /var /boot/grub2/i386-pc /opt )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+LUKS_CRYPTSETUP_OPTIONS+=" --force-password"
+```
+The additional `cryptsetup` option `--force-password` was needed because of a weak LUKS password that was used only for this test here.
+* `rear recover` on second KVM/QEMU virtual machine with same virtual hardware setup
+
