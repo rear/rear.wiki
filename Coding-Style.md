@@ -148,6 +148,7 @@ as it's not ASCII compatible
 # Text layout
 
 * Indentation with 4 blanks, no tabs.
+* No backticks for command substitution, only `$( COMMAND )`
 * Block level statements in same line.
 
 Example:
