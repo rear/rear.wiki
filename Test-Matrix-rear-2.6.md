@@ -23,7 +23,7 @@ sdb                        238,5G
 `-sdb3         swap         15,3G
 sdc                        119,2G
 `-sdc1         crypto_LUKS 119,2G
-`-Foxtrot-02 btrfs       119,2G /volumes/02
+  `-Foxtrot-02 btrfs       119,2G /volumes/02
 ```
 * `etc/rear/local.conf`
 ```
