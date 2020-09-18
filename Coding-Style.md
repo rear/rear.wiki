@@ -240,7 +240,7 @@ esac
 
 # Beware of the emptiness
 
-There is a global `shopt -s nullglob` setting in usr/sbin/rear which means that bash pathname expansion patterns get removed (i.e. they become the empty string) when there is no file or directory that matches. For example when `foo*bar` is used but no file matches, then `foo*bar` is removed.
+There is a global `shopt -s nullglob extglob` setting in usr/sbin/rear where the `nullglob` setting means that bash pathname expansion patterns get removed (i.e. they become the empty string) when there is no file or directory that matches. For example when `foo*bar` is used but no file matches, then `foo*bar` is removed.
 
 Assume `foo*bar` is used but no file matches, then
 
