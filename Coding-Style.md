@@ -172,7 +172,9 @@ done
  `local foo="default_value"`
 * Append to string via `STRING+=" appended words"`<br>
   but prepend via `STRING="prepended words $STRING"`
-* Append to array via `ARRAY+=( appended elements )`<br>
+* Append to array only via `ARRAY+=( appended elements )`<br>
+  because `ARRAY=( "${ARRAY[@]}" appended elements )` is not fail-safe<br>
+  (cf. https://github.com/rear/rear/issues/2220 and https://github.com/rear/rear/issues/2364)<br>
   but prepend via `ARRAY=( prepended elements "${ARRAY[@]}" )`
 
 # Functions
