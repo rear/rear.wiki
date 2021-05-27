@@ -49,10 +49,11 @@ Try to find out what that code is about - it does a useful thing.
 
 # Code must be easy to understand
 
-Do not only tell **what** the code does (i.e. the implementation details) but also explain what the intent behind is (i.e. **why**) to make the code maintainable, in particular to keep special adaptions and enhancements up to date in the future also by others who did not originally make them.
+Do not only tell **what** the code does and **how** it is implemented (i.e. the implementation details) but also explain what the intent behind is (i.e. the **WHY** behind) to make the code maintainable, in particular to keep the code up to date in the future also by others who did not originally implement it.
 
-* Provide comprehensive comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance it as needed at any time later (even if all is totally obvious for you, others who do not know about your particular use case or do not have your particular environment may understand nothing at all about your code).
-* If there is a GitHub issue or another URL available for a particular piece of code provide a comment with the GitHub issue or any other URL that tells about the reasoning behind current implementation details.
+* Provide comprehensive comments that tell what the computer should do and also explain why it should do it so that others understand the intent behind so that they can properly fix issues or adapt and enhance things as needed at any time later (even if all is totally obvious for you, others who do not know about your particular use case or do not have your particular environment may understand nothing at all about your code).
+* When a special way of implementation is used do not only tell what the code does but also explain how it is implemented and why it is implemented in this special way.
+* If there is a GitHub issue or another public accessible URL available for a particular piece of code provide a comment with the GitHub issue or any other URL that tells about the reasoning behind why and what is done and how it is implemented.
 
 Here the initial example so that one can understand what it is about:
 <pre>
