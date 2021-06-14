@@ -26,6 +26,10 @@ export LC_ALL=POSIX
 export LANG=POSIX
 w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-2-xx | iconv -f UTF-8 -t ASCII//TRANSLIT | sed -e 's/^      ? /      - /' > doc/rear-release-notes.txt
 ----
+  * Add the list of contributors which did something for this new release via (in this example the previous release was 2.6):
+----
+git log --format="%aN" $(git merge-base master 2.6)..master | sort -u | sed -e 's/,/, /g'
+----
 
   * review doc/rear-release-notes.txt for broken lines (visual check)
   * edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
