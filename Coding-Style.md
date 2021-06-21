@@ -351,7 +351,20 @@ Some tools prompt for user input like an explicit user confirmation response ('y
 <pre>
 COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
 </pre>
-
+This way no COMMAND output is in ReaR's log file but it is more important that things work well for the user than having everything in the log and it is still possible to have something meaningful in the log like
+<pre>
+if COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
+    Log "COMMAND finished with zero exit code"
+else
+    LogPrintError "COMMAND failed with non-zero exit code $?"
+    LogPrint "Trying FALLBACK_COMMAND instead"
+    if FALLBACK_COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
+        Log "FALLBACK_COMMAND finished with zero exit code"
+    else
+        Error "FALLBACK_COMMAND failed with non-zero exit code $?"
+    fi
+fi
+</pre>
 # It should be possible to run ReaR unattended
 
 For user dialogs that are implemented in ReaR via the UserInput function the user can predefine automated input values, see the USER_INPUT variables description in [usr/share/rear/conf/default.conf](https://raw.githubusercontent.com/rear/rear/master/usr/share/rear/conf/default.conf)
@@ -368,20 +381,6 @@ exec 0&lt; &lt;( while true ; do echo 'y' ; sleep 1 ; echo 'yes' ; sleep 1 ; don
 Accordingly tools that must run interactively (like an interactive backup restore program that cannot run automated) must be called with the original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched
 <pre>
 COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8
-</pre>
-This way no COMMAND output is in ReaR's log file but it is more important that things work well for the user than having everything in the log and it is still possible to have have something meaningful in the log like
-<pre>
-if COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
-    Log "COMMAND finished with zero exit code"
-else
-    LogPrintError "COMMAND failed with non-zero exit code $?"
-    LogPrint "Trying FALLBACK_COMMAND instead"
-    if FALLBACK_COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
-        Log "FALLBACK_COMMAND finished with zero exit code"
-    else
-        Error "FALLBACK_COMMAND failed with non-zero exit code $?"
-    fi
-fi
 </pre>
 
 # See also
