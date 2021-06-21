@@ -114,7 +114,7 @@ For example a dirty hack like the following is perfectly acceptable:
 # see https://github.com/rear/rear/issues/1234567
 # Retries have no bad effect on systems
 # where the first run of COMMAND works.
-COMMAND || COMMAND || COMMAND || Error "COMMAND failed."
+COMMAND || COMMAND || COMMAND || Error "COMMAND failed"
 </pre>
 Another perfectly acceptable dirty hack is to try several commands with same intent like:
 <pre>
@@ -126,7 +126,7 @@ Another perfectly acceptable dirty hack is to try several commands with same int
 # see https://github.com/rear/rear/issues/1234568
 # COMMAND2 has no bad effect on newer systems
 # that provide only COMMAND1 but not COMMAND2.
-COMMAND1 || COMMAND2 || Error "Neither COMMAND1 nor COMMAND2 worked."
+COMMAND1 || COMMAND2 || Error "Neither COMMAND1 nor COMMAND2 worked"
 </pre>
 # Character encoding
 
