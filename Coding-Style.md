@@ -315,6 +315,22 @@ else
     Log "Skipping '$this_script_name' - not needed because ..."
 fi
 </pre>
+Same with checking for mandatory conditions:<br>
+Better error out early
+<pre>
+MANDATORY_CONDITION || Error "MANDATORY_CONDITION not fulfilled"
+# Do the actual work:
+...
+</pre>
+than nested code for the actual work
+<pre>
+if MANDATORY_CONDITION ; then
+    # Do the actual work:
+    ...
+else
+    Error "MANDATORY_CONDITION not fulfilled"
+fi
+</pre>
 
 # What to do with stdin, stdout, and stderr
 
