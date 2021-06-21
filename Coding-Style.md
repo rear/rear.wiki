@@ -169,12 +169,19 @@ done
  `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`.
 * All variables that are used in more than a single script must be all-caps:<br>
  `$FOO` instead of `$foo` or `$Foo`. 
-* Variables that are used only locally should be lowercased and must be marked with `local` like:<br>
- `local foo="default_value"`
 * Append to string via `STRING+=" appended words"`<br>
   but prepend via `STRING="prepended words $STRING"`
 * Append to array via `ARRAY+=( appended elements )`<br>
   but prepend via `ARRAY=( prepended elements "${ARRAY[@]}" )`
+* Variables that are used only locally should be lowercased and must be marked with `local` like:
+<pre>
+local foo="default_value"
+local bar baz
+bar="$( COMMAND1 )"
+baz="$( COMMAND2 )" || Error "COMMAND2 failed"
+</pre>
+Avoid `local bar="$( COMMAND1 )"` because `set -e` will not exit if COMMAND1 exits with a non-zero status.
+Also `local baz="$( COMMAND2 )" || Error "COMMAND2 failed"` will not error out if COMMAND2 failed.
 
 # Functions
 
@@ -283,7 +290,8 @@ All scripts in usr/share/rear/ are sourced from within the Source() function so 
 
 Example:
 <pre>
-local this_script_name="$( basename ${BASH_SOURCE[0]} )"
+local this_script_name
+this_script_name="$( basename ${BASH_SOURCE[0]} )"
 # Check if this script needs to be run:
 if ! CONDITION1 ; then
     Log "Skipping '$this_script_name' - not needed because ..."
@@ -300,7 +308,8 @@ fi
 </pre>
 Usually this way it is easier to understand what the script actually does compared to nested conditions like
 <pre>
-local this_script_name="$( basename ${BASH_SOURCE[0]} )"
+local this_script_name
+this_script_name="$( basename ${BASH_SOURCE[0]} )"
 # Check if this script needs to be run:
 if CONDITION1 ; then
     # Do the actual work:
