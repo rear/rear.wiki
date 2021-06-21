@@ -180,8 +180,9 @@ local bar baz
 bar="$( COMMAND1 )"
 baz="$( COMMAND2 )" || Error "COMMAND2 failed"
 </pre>
-Avoid `local bar="$( COMMAND1 )"` because `set -e` will not exit if COMMAND1 exits with a non-zero status.
-Also `local baz="$( COMMAND2 )" || Error "COMMAND2 failed"` will not error out if COMMAND2 failed.
+Avoid `local bar="$( COMMAND1 )"` because `set -e` will not exit if COMMAND1 exits with a non-zero status.<br>
+Also `local baz="$( COMMAND2 )" || Error "COMMAND2 failed"` will not error out if COMMAND2 failed.<br>
+See https://github.com/koalaman/shellcheck/wiki/SC2155
 
 # Functions
 
