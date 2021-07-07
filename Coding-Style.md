@@ -33,7 +33,7 @@ Try to find out what that code is about - it does a useful thing.
  foo_files=$( ls $foo_dirs | sed ... | grep ... )
  obsolete_foo_files=$( echo $foo_files | awk ... )
  rm -f $obsolete_foo_files </pre> that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
-* Use functions to structure longer programs into code blocks that can be understood independently.
+* Use functions to separate longer programs into parts that can be understood independently provided the function can be understood independent of its caller code (i.e. when the function implements some generic functionality) but do not split up longer programs into artificial parts (i.e. keep together what belongs together).
 * Avoid `||` and `&&` one-liners. Prefer proper if-then-else-fi blocks.<br>
  Exceptions are simple do-or-die statements like<br>
  `COMMAND || Error "meaningful error message"`<br>
