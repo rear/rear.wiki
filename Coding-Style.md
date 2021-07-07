@@ -37,7 +37,7 @@ Try to find out what that code is about - it does a useful thing.
 * Avoid `||` and `&&` one-liners. Prefer proper if-then-else-fi blocks.<br>
  Exceptions are simple do-or-die statements like<br>
  `COMMAND || Error "meaningful error message"`<br>
- and only if it aids readability compared to a full if-then-else-fi clause.
+ and only if it aids readability compared to a if-then-fi clause.
 * Use `$( COMMAND )` instead of backticks `` `COMMAND` ``
 * Use spaces when possible to aid readability like<br>
  `output=( $( COMMAND1 OPTION1 | COMMAND2 OPTION2 ) )`<br>
