@@ -185,6 +185,8 @@ Avoid `local bar="$( COMMAND1 )"` because `set -e` will not exit if COMMAND1 exi
 Also `local baz="$( COMMAND2 )" || Error "COMMAND2 failed"` will not error out if COMMAND2 failed.<br>
 See https://github.com/koalaman/shellcheck/wiki/SC2155
 
+All scripts in usr/share/rear/ are sourced from within the Source() function so you can and should use `local` for local variables in scripts.
+
 # Functions
 
 * Use the `function` keyword to define a function.
