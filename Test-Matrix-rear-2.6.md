@@ -625,7 +625,7 @@ The additional `cryptsetup` option `--force-password` was needed because of a we
 
 ### SLES 15 SP 1 with default LVM and LUKS encryption and btrfs structure
 
-i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects selects "Enable Logical Volume Management (LVM)" and "Enable Disk Encryption" via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
+i.e. the partitioning and filesystems layout that one gets by default from the YaST installer for a single 20 GiB disk when one selects "Enable Logical Volume Management (LVM)" and "Enable Disk Encryption" via the "Guided Setup", cf. the "Suggested Partitioning" section in the SLES 15 SP 1 "Installation Quick Start" documentation at https://documentation.suse.com/sles/15-SP1/html/SLES-all/art-sle-installquick.html
 
 * ReaR GitHub master 10e049b76a4e7a19c90d34c65bd9ab8e05dd3083 dated 2020-06-17
 * KVM/QEMU virtual machine (BIOS, 2GiB RAM, 20GiB disk, CDROM, single eth0 with DHCP)
