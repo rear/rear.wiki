@@ -10,7 +10,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## CentOS
 
-### CentOS 8 (BACKUP=BAROES)
+### CentOS 8 (BACKUP=BAREOS)
 
 * Relax-and-Recover rear-2.6.5-1.el7.x86_64
 * External backup with Bareos 19.2.7-2
