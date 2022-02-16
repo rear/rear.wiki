@@ -8,6 +8,15 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## SLES
 
+## RHEL
+
+### RHEL 9beta (BACKUP=NETFS)
+
+* Relax-and-Recover rear-2.6.8.el9.x86_64
+* Internal backup with tar
+* boot method: ISO
+* Disk layout:
+
 ## CentOS
 
 ### CentOS 8 (BACKUP=BAREOS)
