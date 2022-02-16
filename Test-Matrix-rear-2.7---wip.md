@@ -16,6 +16,24 @@ We will fill up this page with tests we have done (and we accept input and feedb
 * Internal backup with tar
 * boot method: ISO
 * Disk layout:
+```
+NAME          FSTYPE        SIZE MOUNTPOINT
+sda                           8G 
+|-sda1        xfs             1G /boot
+`-sda2        LVM2_member     7G 
+  |-rhel-root xfs           6.2G /
+  `-rhel-swap swap          820M [SWAP]
+```
+* /etc/rear/local.conf:
+```
+BACKUP=NETFS
+BACKUP_URL=nfs://10.0.2.2/export/nfs
+
+FIRMWARE_FILES=( 'no' )
+
+SSH_ROOT_PASSWORD="vagrant"
+```
+* test result: recover went fine, however, we saw an error "Cannot create initrd (found no mkinitrd in the recreated system)"
 
 ## CentOS
 
