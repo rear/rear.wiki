@@ -356,7 +356,7 @@ In non-debug modes (in particular also in verbose mode with '-v')
 stdout and stderr are redirected to a temporary file
 to make stdout and stderr (in particular of failed programs) available
 for the Error function to extract some latest messages
-cf. https://github.com/rear/rear/issues/2623
+cf. https://github.com/rear/rear/pull/2633
 so in non-debug modes stdout and stderr are discarded
 (unless ReaR aborts via its Error function).
 
