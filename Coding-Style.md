@@ -353,12 +353,11 @@ cf. https://github.com/rear/rear/issues/885
 and https://github.com/rear/rear/issues/2416
 
 In non-debug modes (in particular also in verbose mode with '-v')
-stdout and stderr are redirected to a temporary file
+stdout and stderr are discarded unless ReaR aborts via its Error function.
+In non-debug modes stdout and stderr are redirected to a temporary file
 to make stdout and stderr (in particular of failed programs) available
-for the Error function to extract some latest messages
+for the Error function to extract some latest messages and show them in ReaR's log file
 cf. https://github.com/rear/rear/pull/2633
-so in non-debug modes stdout and stderr are discarded
-(unless ReaR aborts via its Error function).
 
 The original stdin, stdout, and stderr file descriptors when usr/sbin/rear was launched are saved as fd6, fd7, and fd8 respectively, cf. https://github.com/rear/rear/pull/1391#issuecomment-311040948
 
