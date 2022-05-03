@@ -1,7 +1,7 @@
 
 # Why
 
-Relax-and-Recover is written in [Bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) (at least bash version 3 is needed), a language that can be used in various styles. We like to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
+[Relax-and-Recover](https://relax-and-recover.org/) is written in [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) (at least bash version 3 is needed), a language that can be used in various styles. We like to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
 
 Here is a collection of coding hints that should help to get a more consistent code base.
 
