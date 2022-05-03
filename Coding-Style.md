@@ -290,7 +290,7 @@ when empty or blank lines are wrong in the valid_users file.
 
 # Return early, return often
 
-All scripts in usr/share/rear/ are sourced from within the Source() function so you can return early if the actual work of a script is not needed and you may also return as soon as all needed work is done.
+The scripts in usr/share/rear/ are read and executed by the bash 'source' builtin command from within ReaR's Source() function so you can 'return' early if the actual work of a script is not needed and you may also 'return' as soon as all needed work is done.
 
 Example:
 <pre>
