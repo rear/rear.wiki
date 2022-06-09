@@ -1,4 +1,4 @@
-# Test Matrix rear 2.7
+# Test Matrix ReaR 2.7
 
 We will fill up this page with tests we have done (and we accept input and feedback from the ReaR community).
 
