@@ -31,14 +31,14 @@ Cf. https://github.com/rear/rear/pull/2827#issuecomment-1163210490
 
 ```
 # lsblk -ipo NAME,KNAME,PKNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT
-NAME                                               KNAME     PKNAME    TYPE  FSTYPE       SIZE MOUNTPOINT
-/dev/sda                                           /dev/sda            disk                15G
-|-/dev/sda1                                        /dev/sda1 /dev/sda  part                 8M
-`-/dev/sda2                                        /dev/sda2 /dev/sda  part  crypto_LUKS   15G
-  `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2 /dev/dm-0 /dev/sda2 crypt LVM2_member   15G
-    |-/dev/mapper/system-rootLV                    /dev/dm-1 /dev/dm-0 lvm   btrfs         12G /
-    |-/dev/mapper/system-swapLV                    /dev/dm-2 /dev/dm-0 lvm   swap           1G [SWAP]
-    `-/dev/mapper/system-homeLV                    /dev/dm-3 /dev/dm-0 lvm   xfs            1G /home
+NAME                                               KNAME     TYPE  FSTYPE     SIZE MOUNTPOINT
+/dev/sda                                           /dev/sda  disk              15G
+|-/dev/sda1                                        /dev/sda1 part               8M
+`-/dev/sda2                                        /dev/sda2 part  crypto_LUKS 15G
+  `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2 /dev/dm-0 crypt LVM2_member 15G
+    |-/dev/mapper/system-rootLV                    /dev/dm-1 lvm   btrfs       12G /
+    |-/dev/mapper/system-swapLV                    /dev/dm-2 lvm   swap         1G [SWAP]
+    `-/dev/mapper/system-homeLV                    /dev/dm-3 lvm   xfs          1G /home
 
 # grep -v '^#' etc/rear/local.conf 
 OUTPUT=ISO
