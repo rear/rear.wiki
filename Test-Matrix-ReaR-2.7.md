@@ -39,8 +39,10 @@ NAME                                               KNAME     TYPE  FSTYPE     SI
     |-/dev/mapper/system-rootLV                    /dev/dm-1 lvm   btrfs       12G /
     |-/dev/mapper/system-swapLV                    /dev/dm-2 lvm   swap         1G [SWAP]
     `-/dev/mapper/system-homeLV                    /dev/dm-3 lvm   xfs          1G /home
+```
 
-# grep -v '^#' etc/rear/local.conf 
+etc/rear/local.conf
+```
 OUTPUT=ISO
 BACKUP=NETFS
 BACKUP_OPTIONS="nfsvers=3,nolock"
