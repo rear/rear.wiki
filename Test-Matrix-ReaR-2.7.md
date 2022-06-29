@@ -27,7 +27,7 @@ Also LUKS_CRYPTSETUP_OPTIONS="--iter-time 200" in local.conf
 was needed for LUKS recovery.
 Cf. https://github.com/rear/rear/pull/2827#issuecomment-1163210490
 
-### SLES15 SP3 with LVM that is LUKS encrypted with btrfs root LV and xfs home LV:
+### SLES15 SP3 with LVM that is LUKS encrypted with btrfs root LV and xfs home LV
 
 ```
 # lsblk -ipo NAME,KNAME,PKNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT
