@@ -12,13 +12,13 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ```
 # lsblk -o NAME,KNAME,FSTYPE,LABEL,SIZE,MOUNTPOINT
-NAME                     KNAME FSTYPE      LABEL  SIZE MOUNTPOINT
-sda                      sda                       15G
-├─sda1                   sda1  ext3               156M /boot
-└─sda2                   sda2  crypto_LUKS       14.9G
-  └─cr_sda2 (dm-0)       dm-0  LVM2_member       14.9G
-    ├─system-root (dm-1) dm-1  ext3                10G /
-    └─system-swap (dm-2) dm-2  swap                 2G [SWAP]
+NAME                     KNAME FSTYPE       SIZE MOUNTPOINT
+sda                      sda                 15G
+├─sda1                   sda1  ext3         156M /boot
+└─sda2                   sda2  crypto_LUKS 14.9G
+  └─cr_sda2 (dm-0)       dm-0  LVM2_member 14.9G
+    ├─system-root (dm-1) dm-1  ext3          10G /
+    └─system-swap (dm-2) dm-2  swap           2G [SWAP]
 ```
 Because cryptsetup 1.1.3 in SLES11 SP4 does not support UUID and some other things
 some manual adaptions in disklayout.conf were needed before "rear recover" was called.
