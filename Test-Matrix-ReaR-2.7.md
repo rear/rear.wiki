@@ -8,6 +8,51 @@ We will fill up this page with tests we have done (and we accept input and feedb
 
 ## SLES
 
+### SLES11 SP4 with LVM that is LUKS encrypted
+
+```
+# lsblk -o NAME,KNAME,FSTYPE,LABEL,SIZE,MOUNTPOINT
+NAME                     KNAME FSTYPE      LABEL  SIZE MOUNTPOINT
+sda                      sda                       15G
+├─sda1                   sda1  ext3               156M /boot
+└─sda2                   sda2  crypto_LUKS       14.9G
+  └─cr_sda2 (dm-0)       dm-0  LVM2_member       14.9G
+    ├─system-root (dm-1) dm-1  ext3                10G /
+    └─system-swap (dm-2) dm-2  swap                 2G [SWAP]
+```
+Because cryptsetup 1.1.3 in SLES11 SP4 does not support UUID and some other things
+some manual adaptions in disklayout.conf were needed before "rear recover" was called.
+Also LUKS_CRYPTSETUP_OPTIONS="--iter-time 200" in local.conf
+(i.e. removal of the '--use-random' default option that is not supported on SLES11)
+was needed for LUKS recovery.
+Cf. https://github.com/rear/rear/pull/2827#issuecomment-1163210490
+
+### SLES15 SP3 with LVM that is LUKS encrypted with btrfs root and xfs home LVs:
+
+```
+# lsblk -ipo NAME,KNAME,PKNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT
+NAME                                               KNAME     PKNAME    TYPE  FSTYPE       SIZE MOUNTPOINT
+/dev/sda                                           /dev/sda            disk                15G
+|-/dev/sda1                                        /dev/sda1 /dev/sda  part                 8M
+`-/dev/sda2                                        /dev/sda2 /dev/sda  part  crypto_LUKS   15G
+  `-/dev/mapper/cr_ata-QEMU_HARDDISK_QM00001-part2 /dev/dm-0 /dev/sda2 crypt LVM2_member   15G
+    |-/dev/mapper/system-rootLV                    /dev/dm-1 /dev/dm-0 lvm   btrfs         12G /
+    |-/dev/mapper/system-swapLV                    /dev/dm-2 /dev/dm-0 lvm   swap           1G [SWAP]
+    `-/dev/mapper/system-homeLV                    /dev/dm-3 /dev/dm-0 lvm   xfs            1G /home
+
+# grep -v '^#' etc/rear/local.conf 
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /boot/grub2/x86_64-efi /boot/grub2/i386-pc /opt /root /srv /usr/local /tmp /var )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+```
+Cf. https://github.com/rear/rear/pull/2827#issuecomment-1164428971
+
 ## RHEL
 
 ### RHEL 9beta (BACKUP=NETFS)
