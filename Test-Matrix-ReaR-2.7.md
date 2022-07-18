@@ -25,8 +25,10 @@ manual adaptions in disklayout.conf were needed before "rear recover" was called
 (i.e. removal of the 'type=...' and 'uuid=...' options of the 'crypt' entry in disklayout.conf).
 Also LUKS_CRYPTSETUP_OPTIONS="--iter-time 200" in local.conf
 (i.e. removal of the '--use-random' default option that is not supported on SLES11)
-was needed for LUKS recovery.
-Cf. https://github.com/rear/rear/pull/2827#issuecomment-1163210490
+was needed for LUKS recovery (cf. https://github.com/rear/rear/pull/2827#issuecomment-1163210490).
+Furthermore wiping disks during "rear recover" before recreating the disk layout
+via DISKS_TO_BE_WIPED cannot work in SLES11 SP4 because 'lsblk' in SLES11 SP4 does not support
+the needed options (e.g. 'lsblk -nlpo KNAME /dev/sda' fails because '-p' is not supported).
 
 ### SLES15 SP3 with LVM that is LUKS encrypted with btrfs root LV and xfs home LV
 
