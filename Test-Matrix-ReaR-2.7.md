@@ -22,8 +22,8 @@ sda                      sda                 15G
 ```
 Because cryptsetup 1.1.3 in SLES11 SP4 does not support 'uuid' and 'type' options
 manual adaptions in disklayout.conf were needed before "rear recover" was called
-(i.e. removal of the 'type=...' and 'uuid=...' options of the 'crypt' entry in disklayout.conf).
-Also LUKS_CRYPTSETUP_OPTIONS="--iter-time 200" in local.conf
+(i.e. removal of the 'type=...' and 'uuid=...' options of the 'crypt' entry in disklayout.conf)
+and also LUKS_CRYPTSETUP_OPTIONS="--iter-time 200" in etc/rear/local.conf
 (i.e. removal of the '--use-random' default option that is not supported on SLES11)
 was needed for LUKS recovery (cf. https://github.com/rear/rear/pull/2827#issuecomment-1163210490).
 Furthermore wiping disks during "rear recover" before recreating the disk layout
