@@ -169,7 +169,6 @@ RAID device /dev/md127 does not exist - trying to determine the parent disks of 
 Adding parent /dev/sda to be wiped (/dev/sda is not write-protected)
 /dev/sdb is a parent of component device /dev/sdb of /dev/md127 that should be wiped
 Adding parent /dev/sdb to be wiped (/dev/sdb is not write-protected)
-UserInput -I WIPE_DISKS_CONFIRMATION needed in /usr/share/rear/layout/recreate/default/120_confirm_wipedisk_disks.sh line 160
 Disks to be wiped: /dev/sda /dev/sdb 
 ...
 Start system layout restoration.
