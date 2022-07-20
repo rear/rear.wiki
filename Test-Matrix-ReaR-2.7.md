@@ -58,7 +58,7 @@ POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | gre
 ```
 Cf. https://github.com/rear/rear/pull/2827#issuecomment-1164428971
 
-### SLES15 SP4 with RAID1 migrated to replacement system with different disk size
+### SLES15 SP4 with RAID1 migrated to replacement systems with smaller and bigger disk size
 
 Original system with 9 GB sda and 10 GB sdb:
 ```
