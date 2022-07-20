@@ -58,6 +58,195 @@ POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | gre
 ```
 Cf. https://github.com/rear/rear/pull/2827#issuecomment-1164428971
 
+### SLES15 SP4 with RAID1 on 9GB sda and 10GB sdb migrated to 8GB sda and 10GB sdb
+
+Original system:
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 9.00GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name  Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                        bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)        swap
+ 3      1.10GiB  8.60GiB  7.50GiB  btrfs
+
+# parted -s /dev/sdb unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 10.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name  Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                        bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)        swap
+ 3      1.10GiB  8.60GiB  7.50GiB  btrfs
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME             TYPE  FSTYPE             SIZE
+/dev/sda         disk  linux_raid_member    9G
+`-/dev/md127     raid1                      9G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              7.5G
+/dev/sdb         disk  linux_raid_member   10G
+`-/dev/md127     raid1                      9G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              7.5G
+/dev/sr0         rom                     1024M
+
+# findmnt -a -t btrfs -o TARGET,SOURCE
+TARGET                   SOURCE
+/                        /dev/md127p3[/@]
+|-/home                  /dev/md127p3[/@/home]
+|-/opt                   /dev/md127p3[/@/opt]
+|-/boot/grub2/x86_64-efi /dev/md127p3[/@/boot/grub2/x86_64-efi]
+|-/srv                   /dev/md127p3[/@/srv]
+|-/boot/grub2/i386-pc    /dev/md127p3[/@/boot/grub2/i386-pc]
+|-/root                  /dev/md127p3[/@/root]
+|-/usr/local             /dev/md127p3[/@/usr/local]
+|-/tmp                   /dev/md127p3[/@/tmp]
+`-/var                   /dev/md127p3[/@/var]
+
+# grep -v '^#' etc/rear/local.conf 
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.122.1/nfs
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /boot/grub2/x86_64-efi /boot/grub2/i386-pc /home /opt /root /tmp /srv /usr/local /var )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD='rear'
+USE_DHCLIENT="yes"
+DISKS_TO_BE_WIPED=''
+GRUB2_INSTALL_DEVICES="/dev/sda /dev/sdb"
+AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE=20
+AUTOINCREASE_DISK_SIZE_THRESHOLD_PERCENTAGE=10
+```
+
+During "rear recover"
+(all migration mode user confirmation dialogs were accepted unaltered):
+```
+RESCUE localhost:~ # rear -D recover
+...
+Comparing disks
+Device sda has size 8589934592 bytes but 9663676416 bytes is expected (needs manual configuration)
+Device sdb has expected (same) size 10737418240 bytes (will be used for 'recover')
+Switching to manual disk layout configuration (GiB sizes rounded down to integer)
+/dev/sda had size 9663676416 (9 GiB) but is now 8589934592 (8 GiB)
+/dev/sdb has same size 10737418240 (10 GiB)
+Could not automap /dev/sda (no disk with same size 9663676416 found)
+Using /dev/sdb (same name and same size 10737418240) for recreating /dev/sdb
+Original disk /dev/sda does not exist (with same size) in the target system
+Using /dev/sda (the only available of the disks) for recreating /dev/sda
+Current disk mapping table (source => target):
+  /dev/sdb => /dev/sdb
+  /dev/sda => /dev/sda
+...
+Trying to automatically resize last partition when disk size changed
+Examining gpt device /dev/md127 to automatically resize its last active partition
+New /dev/md127 is 1073741824 bytes smaller than old device
+Checking /dev/md127p1 if it is the last partition on /dev/md127
+Checking /dev/md127p2 if it is the last partition on /dev/md127
+Checking /dev/md127p3 if it is the last partition on /dev/md127
+Found 'rear-noname' partition /dev/md127p3 as last partition on /dev/md127
+Determining if last partition /dev/md127p3 is resizeable
+Determining new size for last partition /dev/md127p3
+Determining if last partition /dev/md127p3 actually needs to be increased or shrinked
+Last partition /dev/md127p3 must be shrinked by 645922816 bytes to still fit on device
+Shrinking last partition /dev/md127p3 to end of device (new device at most 20% smaller)
+Changed last partition /dev/md127p3 size from 8053063680 to 7407140864 bytes
+...
+Determining disks to be wiped ...
+Disks to be completely overwritten: /dev/md127 
+RAID device /dev/md127 does not exist - trying to determine the parent disks of its component devices
+/dev/sda is a parent of component device /dev/sda of /dev/md127 that should be wiped
+Adding parent /dev/sda to be wiped (/dev/sda is not write-protected)
+/dev/sdb is a parent of component device /dev/sdb of /dev/md127 that should be wiped
+Adding parent /dev/sdb to be wiped (/dev/sdb is not write-protected)
+UserInput -I WIPE_DISKS_CONFIRMATION needed in /usr/share/rear/layout/recreate/default/120_confirm_wipedisk_disks.sh line 160
+Disks to be wiped: /dev/sda /dev/sdb 
+...
+Start system layout restoration.
+Creating software RAID /dev/md127
+Disk '/dev/md127': creating 'gpt' partition table
+Disk '/dev/md127': creating partition number 1 with name ''md127p1''
+Disk '/dev/md127': creating partition number 2 with name ''md127p2''
+Disk '/dev/md127': creating partition number 3 with name ''md127p3''
+Creating filesystem of type btrfs with mount point / on /dev/md127p3.
+Mounting filesystem /
+Creating swap on /dev/md127p2
+Disk layout created.
+...
+Backup restore program 'tar' started ...
+...
+Restoring finished ...
+...
+Installing GRUB2 on /dev/sda (/dev/sda in GRUB2_INSTALL_DEVICES is mapped to /dev/sda in /var/lib/rear/layout/disk_mappings)
+Installing GRUB2 on /dev/sdb (/dev/sdb in GRUB2_INSTALL_DEVICES is mapped to /dev/sdb in /var/lib/rear/layout/disk_mappings)
+...
+Finished 'recover'.
+
+RESCUE localhost:~ # reboot
+```
+
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 8.00GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  8.00GiB  6.90GiB  btrfs           md127p3
+
+# parted -s /dev/sdb unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 10.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  8.00GiB  6.90GiB  btrfs           md127p3
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME             TYPE  FSTYPE             SIZE
+/dev/sda         disk  linux_raid_member    8G
+`-/dev/md127     raid1                      8G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              6.9G
+/dev/sdb         disk  linux_raid_member   10G
+`-/dev/md127     raid1                      8G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              6.9G
+/dev/sr0         rom   iso9660           77.8M
+
+# findmnt -a -t btrfs -o TARGET,SOURCE
+TARGET                   SOURCE
+/                        /dev/md127p3[/@]
+|-/boot/grub2/x86_64-efi /dev/md127p3[/@/boot/grub2/x86_64-efi]
+|-/home                  /dev/md127p3[/@/home]
+|-/opt                   /dev/md127p3[/@/opt]
+|-/boot/grub2/i386-pc    /dev/md127p3[/@/boot/grub2/i386-pc]
+|-/root                  /dev/md127p3[/@/root]
+|-/srv                   /dev/md127p3[/@/srv]
+|-/var                   /dev/md127p3[/@/var]
+|-/tmp                   /dev/md127p3[/@/tmp]
+`-/usr/local             /dev/md127p3[/@/usr/local]
+```
+
 ## RHEL
 
 ### RHEL 9beta (BACKUP=NETFS)
