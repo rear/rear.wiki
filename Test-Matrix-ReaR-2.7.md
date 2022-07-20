@@ -58,9 +58,9 @@ POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | gre
 ```
 Cf. https://github.com/rear/rear/pull/2827#issuecomment-1164428971
 
-### SLES15 SP4 with RAID1 on 9GB sda and 10GB sdb migrated to 8GB sda and 10GB sdb
+### SLES15 SP4 with RAID1 migrated to replacement system with different disk size
 
-Original system:
+Original system with 9 GB sda and 10 GB sdb:
 ```
 # parted -s /dev/sda unit GiB print
 Model: ATA QEMU HARDDISK (scsi)
@@ -128,6 +128,8 @@ GRUB2_INSTALL_DEVICES="/dev/sda /dev/sdb"
 AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE=20
 AUTOINCREASE_DISK_SIZE_THRESHOLD_PERCENTAGE=10
 ```
+
+#### Migration to replacement system with 8 GB sda and 10 GB sdb
 
 During "rear recover"
 (all migration mode user confirmation dialogs were accepted unaltered):
@@ -244,6 +246,125 @@ TARGET                   SOURCE
 |-/var                   /dev/md127p3[/@/var]
 |-/tmp                   /dev/md127p3[/@/tmp]
 `-/usr/local             /dev/md127p3[/@/usr/local]
+```
+
+#### Migration to replacement system with 11 GB sda and 10 GB sdb
+
+During "rear recover"
+(all migration mode user confirmation dialogs were accepted unaltered):
+```
+RESCUE localhost:~ # rear -D recover
+...
+Comparing disks
+Device sda has size 11811160064 bytes but 9663676416 bytes is expected (needs manual configuration)
+Device sdb has expected (same) size 10737418240 bytes (will be used for 'recover')
+Switching to manual disk layout configuration (GiB sizes rounded down to integer)
+/dev/sda had size 9663676416 (9 GiB) but is now 11811160064 (11 GiB)
+/dev/sdb has same size 10737418240 (10 GiB)
+Could not automap /dev/sda (no disk with same size 9663676416 found)
+Using /dev/sdb (same name and same size 10737418240) for recreating /dev/sdb
+Original disk /dev/sda does not exist (with same size) in the target system
+Using /dev/sda (the only available of the disks) for recreating /dev/sda
+Current disk mapping table (source => target):
+  /dev/sdb => /dev/sdb
+  /dev/sda => /dev/sda
+...
+Trying to automatically resize last partition when disk size changed
+Examining gpt device /dev/md127 to automatically resize its last active partition
+New /dev/md127 is 1073741824 bytes bigger than old device
+Checking /dev/md127p1 if it is the last partition on /dev/md127
+Checking /dev/md127p2 if it is the last partition on /dev/md127
+Checking /dev/md127p3 if it is the last partition on /dev/md127
+Found 'rear-noname' partition /dev/md127p3 as last partition on /dev/md127
+Determining if last partition /dev/md127p3 is resizeable
+Determining new size for last partition /dev/md127p3
+Determining if last partition /dev/md127p3 actually needs to be increased or shrinked
+Increasing last partition /dev/md127p3 up to end of device (new device at least 10% bigger)
+Changed last partition /dev/md127p3 size from 8053063680 to 9554624512 bytes
+...
+Determining disks to be wiped ...
+Disks to be completely overwritten: /dev/md127 
+RAID device /dev/md127 does not exist - trying to determine the parent disks of its component devices
+/dev/sda is a parent of component device /dev/sda of /dev/md127 that should be wiped
+Adding parent /dev/sda to be wiped (/dev/sda is not write-protected)
+/dev/sdb is a parent of component device /dev/sdb of /dev/md127 that should be wiped
+Adding parent /dev/sdb to be wiped (/dev/sdb is not write-protected)
+Disks to be wiped: /dev/sda /dev/sdb 
+...
+Start system layout restoration.
+Creating software RAID /dev/md127
+Disk '/dev/md127': creating 'gpt' partition table
+Disk '/dev/md127': creating partition number 1 with name ''md127p1''
+Disk '/dev/md127': creating partition number 2 with name ''md127p2''
+Disk '/dev/md127': creating partition number 3 with name ''md127p3''
+Creating filesystem of type btrfs with mount point / on /dev/md127p3.
+Mounting filesystem /
+Creating swap on /dev/md127p2
+Disk layout created.
+...
+Backup restore program 'tar' started ...
+...
+Restoring finished ...
+...
+Installing GRUB2 boot loader...
+Installing GRUB2 on /dev/sda (/dev/sda in GRUB2_INSTALL_DEVICES is mapped to /dev/sda in /var/lib/rear/layout/disk_mappings)
+Installing GRUB2 on /dev/sdb (/dev/sdb in GRUB2_INSTALL_DEVICES is mapped to /dev/sdb in /var/lib/rear/layout/disk_mappings)
+...
+Finished 'recover'.
+
+RESCUE localhost:~ # reboot
+```
+
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 11.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  10.0GiB  8.90GiB  btrfs           md127p3
+
+# parted -s /dev/sdb unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 10.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  10.0GiB  8.90GiB  btrfs           md127p3
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME             TYPE  FSTYPE             SIZE
+/dev/sda         disk  linux_raid_member   11G
+`-/dev/md127     raid1                     10G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              8.9G
+/dev/sdb         disk  linux_raid_member   10G
+`-/dev/md127     raid1                     10G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              8.9G
+/dev/sr0         rom                     1024M
+
+# findmnt -a -t btrfs -o TARGET,SOURCE
+TARGET                   SOURCE
+/                        /dev/md127p3[/@]
+|-/home                  /dev/md127p3[/@/home]
+|-/boot/grub2/i386-pc    /dev/md127p3[/@/boot/grub2/i386-pc]
+|-/boot/grub2/x86_64-efi /dev/md127p3[/@/boot/grub2/x86_64-efi]
+|-/srv                   /dev/md127p3[/@/srv]
+|-/opt                   /dev/md127p3[/@/opt]
+|-/root                  /dev/md127p3[/@/root]
+|-/tmp                   /dev/md127p3[/@/tmp]
+|-/usr/local             /dev/md127p3[/@/usr/local]
+`-/var                   /dev/md127p3[/@/var]
 ```
 
 ## RHEL
