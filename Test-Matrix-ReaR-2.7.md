@@ -96,7 +96,6 @@ NAME             TYPE  FSTYPE             SIZE
   |-/dev/md127p1 part                     102M
   |-/dev/md127p2 part  swap                 1G
   `-/dev/md127p3 part  btrfs              7.5G
-/dev/sr0         rom                     1024M
 
 # findmnt -a -t btrfs -o TARGET,SOURCE
 TARGET                   SOURCE
@@ -232,7 +231,6 @@ NAME             TYPE  FSTYPE             SIZE
   |-/dev/md127p1 part                     102M
   |-/dev/md127p2 part  swap                 1G
   `-/dev/md127p3 part  btrfs              6.9G
-/dev/sr0         rom   iso9660           77.8M
 
 # findmnt -a -t btrfs -o TARGET,SOURCE
 TARGET                   SOURCE
@@ -351,7 +349,6 @@ NAME             TYPE  FSTYPE             SIZE
   |-/dev/md127p1 part                     102M
   |-/dev/md127p2 part  swap                 1G
   `-/dev/md127p3 part  btrfs              8.9G
-/dev/sr0         rom                     1024M
 
 # findmnt -a -t btrfs -o TARGET,SOURCE
 TARGET                   SOURCE
