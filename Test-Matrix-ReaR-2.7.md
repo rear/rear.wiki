@@ -364,7 +364,7 @@ TARGET                   SOURCE
 `-/var                   /dev/md127p3[/@/var]
 ```
 
-### SLES15 SP4 with RAID0 migrated to replacement systems with smaller disk size
+### SLES15 SP4 with RAID0 migrated to replacement systems with smaller and bigger disk size
 
 Original system with 9 GB sda and 10 GB sdb:
 ```
@@ -413,7 +413,6 @@ TARGET        SOURCE                                 FSTYPE
 `-/boot       /dev/sda2                              ext4
 
 # grep -v '^#' etc/rear/local.conf
-
 OUTPUT=ISO
 BACKUP=NETFS
 BACKUP_OPTIONS="nfsvers=3,nolock"
@@ -501,6 +500,7 @@ Backup restore program 'tar' started ...
 ...
 Restoring finished ...
 ...
+Installing GRUB2 boot loader...
 Installing GRUB2 on /dev/sda (/dev/sda in GRUB2_INSTALL_DEVICES is mapped to /dev/sda in /var/lib/rear/layout/disk_mappings)
 ...
 Finished 'recover'.
@@ -555,8 +555,128 @@ TARGET        SOURCE                                 FSTYPE
 `-/boot       /dev/sda2                              ext4
 ```
 
+#### Migration to replacement system with 11 GB sda and 10 GB sdb
 
+During "rear recover" (all migration mode user confirmation dialogs were accepted unaltered):
+```
+RESCUE localhost:~ # rear -D recover
+...
+Comparing disks
+Device sda has size 11811160064 bytes but 9663676416 bytes is expected (needs manual configuration)
+Device sdb has expected (same) size 10737418240 bytes (will be used for 'recover')
+Switching to manual disk layout configuration (GiB sizes rounded down to integer)
+/dev/sda had size 9663676416 (9 GiB) but is now 11811160064 (11 GiB)
+/dev/sdb has same size 10737418240 (10 GiB)
+Could not automap /dev/sda (no disk with same size 9663676416 found)
+Using /dev/sdb (same name and same size 10737418240) for recreating /dev/sdb
+Original disk /dev/sda does not exist (with same size) in the target system
+Using /dev/sda (the only available of the disks) for recreating /dev/sda
+Current disk mapping table (source => target):
+  /dev/sdb => /dev/sdb
+  /dev/sda => /dev/sda
+...
+Trying to automatically resize last partition when disk size changed
+Examining gpt device /dev/sda to automatically resize its last active partition
+New /dev/sda is 2147483648 bytes bigger than old device
+Checking /dev/sda1 if it is the last partition on /dev/sda
+Checking /dev/sda2 if it is the last partition on /dev/sda
+Checking /dev/sda3 if it is the last partition on /dev/sda
+Found 'rear-noname' partition /dev/sda3 as last partition on /dev/sda
+Determining if last partition /dev/sda3 is resizeable
+Determining new size for last partition /dev/sda3
+Determining if last partition /dev/sda3 actually needs to be increased or shrinked
+Increasing last partition /dev/sda3 up to end of device (new device at least 10% bigger)
+Changed last partition /dev/sda3 size from 9126805504 to 11586764800 bytes
+Examining gpt device /dev/md127 to automatically resize its last active partition
+New /dev/md127 is 2147483648 bytes bigger than old device
+Checking /dev/md127p1 if it is the last partition on /dev/md127
+Found 'rear-noname' partition /dev/md127p1 as last partition on /dev/md127
+Determining if last partition /dev/md127p1 is resizeable
+Determining new size for last partition /dev/md127p1
+Determining if last partition /dev/md127p1 actually needs to be increased or shrinked
+Increasing last partition /dev/md127p1 up to end of device (new device at least 10% bigger)
+Changed last partition /dev/md127p1 size from 19327352832 to 22009610240 bytes
+...
+Determining disks to be wiped ...
+Disks to be completely overwritten: /dev/md127 /dev/sda 
+RAID device /dev/md127 does not exist - trying to determine the parent disks of its component devices
+/dev/sdb is a parent of component device /dev/sdb of /dev/md127 that should be wiped
+Adding parent /dev/sdb to be wiped (/dev/sdb is not write-protected)
+Disks to be wiped: /dev/sdb /dev/sda 
+...
+Start system layout restoration.
+Disk '/dev/sda': creating 'gpt' partition table
+Disk '/dev/sda': creating partition number 1 with name ''sda1''
+Disk '/dev/sda': creating partition number 2 with name ''sda2''
+Disk '/dev/sda': creating partition number 3 with name ''sda3''
+Creating software RAID /dev/md127
+Disk '/dev/md127': creating 'gpt' partition table
+Disk '/dev/md127': creating partition number 1 with name ''md127p1''
+Creating filesystem of type btrfs with mount point / on /dev/md127p1.
+Mounting filesystem /
+Running snapper/installation-helper
+Creating filesystem of type ext4 with mount point /boot on /dev/sda2.
+Mounting filesystem /boot
+Disk layout created.
+...
+Backup restore program 'tar' started ...
+...
+Restoring finished ...
+...
+Installing GRUB2 boot loader...
+Installing GRUB2 on /dev/sda (/dev/sda in GRUB2_INSTALL_DEVICES is mapped to /dev/sda in /var/lib/rear/layout/disk_mappings)
+...
+Finished 'recover'.
 
+RESCUE localhost:~ # reboot
+```
+
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 11.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system  Name  Flags
+ 1      0.00GiB  0.01GiB  0.01GiB               sda1  bios_grub
+ 2      0.01GiB  0.21GiB  0.20GiB  ext4         sda2  legacy_boot
+ 3      0.21GiB  11.0GiB  10.8GiB               sda3  raid
+
+# parted -s /dev/sdb unit GiB print
+Error: /dev/sdb: unrecognised disk label
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 10.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: unknown
+Disk Flags:
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME               TYPE  FSTYPE             SIZE
+/dev/sda           disk                      11G
+|-/dev/sda1        part                       8M
+|-/dev/sda2        part  ext4               204M
+`-/dev/sda3        part  linux_raid_member 10.8G
+  `-/dev/md127     raid0                   20.8G
+    `-/dev/md127p1 part  btrfs             20.5G
+/dev/sdb           disk  linux_raid_member   10G
+`-/dev/md127       raid0                   20.8G
+  `-/dev/md127p1   part  btrfs             20.5G
+
+# findmnt -a -t btrfs,ext4 -o TARGET,SOURCE,FSTYPE
+TARGET        SOURCE                                 FSTYPE
+/             /dev/md127p1[/@/.snapshots/1/snapshot] btrfs
+|-/var        /dev/md127p1[/@/var]                   btrfs
+|-/opt        /dev/md127p1[/@/opt]                   btrfs
+|-/.snapshots /dev/md127p1[/@/.snapshots]            btrfs
+|-/home       /dev/md127p1[/@/home]                  btrfs
+|-/tmp        /dev/md127p1[/@/tmp]                   btrfs
+|-/root       /dev/md127p1[/@/root]                  btrfs
+|-/srv        /dev/md127p1[/@/srv]                   btrfs
+|-/usr/local  /dev/md127p1[/@/usr/local]             btrfs
+`-/boot       /dev/sda2                              ext4
+```
 
 ## RHEL
 
