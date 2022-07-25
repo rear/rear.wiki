@@ -249,7 +249,7 @@ TARGET                   SOURCE
 
 #### Migration to replacement system with 8 GB sda and 7 GB sdb
 
-Works with adapted AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE because sdb is shriked by more than 20%.
+Works with adapted AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE because sdb is shrinked by more than 20%.
 Rebooted replacement system after "rear recover":
 ```
 # parted -s /dev/sda unit GiB print
