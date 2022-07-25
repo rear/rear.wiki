@@ -475,7 +475,8 @@ TARGET                   SOURCE
 
 ### SLES15 SP4 with RAID0 migrated to replacement systems with smaller and bigger disk size
 
-Original system with 9 GB sda and 10 GB sdb:
+#### Original system with 9 GB sda and 10 GB sdb
+
 ```
 # parted -s /dev/sda unit GiB print
 Model: ATA QEMU HARDDISK (scsi)
@@ -539,7 +540,7 @@ AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE=20
 AUTOINCREASE_DISK_SIZE_THRESHOLD_PERCENTAGE=10
 ```
 
-#### Migration to replacement system with 8 GB sda and 10 GB sdb
+#### Migration to replacement system with smaller 8 GB sda and same size 10 GB sdb
 
 During "rear recover" (all migration mode user confirmation dialogs were accepted unaltered):
 ```
@@ -664,7 +665,58 @@ TARGET        SOURCE                                 FSTYPE
 `-/boot       /dev/sda2                              ext4
 ```
 
-#### Migration to replacement system with 11 GB sda and 10 GB sdb
+#### Migration to replacement system with smaller 8 GB sda and smaller 7 GB sdb
+
+Works with adapted AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE because sdb is shrinked by more than 20%.
+
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 8.00GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system  Name  Flags
+ 1      0.00GiB  0.01GiB  0.01GiB               sda1  bios_grub
+ 2      0.01GiB  0.21GiB  0.20GiB  ext4         sda2  legacy_boot
+ 3      0.21GiB  8.00GiB  7.79GiB               sda3  raid
+
+# parted -s /dev/sdb unit GiB print
+Error: /dev/sdb: unrecognised disk label
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 7.00GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: unknown
+Disk Flags: 
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME               TYPE  FSTYPE             SIZE
+/dev/sda           disk                       8G
+|-/dev/sda1        part                       8M
+|-/dev/sda2        part  ext4               204M
+`-/dev/sda3        part  linux_raid_member  7.8G
+  `-/dev/md127     raid0                   14.8G
+    `-/dev/md127p1 part  btrfs             14.5G
+/dev/sdb           disk  linux_raid_member    7G
+`-/dev/md127       raid0                   14.8G
+  `-/dev/md127p1   part  btrfs             14.5G
+
+# findmnt -a -t btrfs,ext4 -o TARGET,SOURCE,FSTYPE
+TARGET                  SOURCE                                 FSTYPE
+/mnt/local              /dev/md127p1[/@/.snapshots/1/snapshot] btrfs
+|-/mnt/local/.snapshots /dev/md127p1[/@/.snapshots]            btrfs
+|-/mnt/local/home       /dev/md127p1[/@/home]                  btrfs
+|-/mnt/local/opt        /dev/md127p1[/@/opt]                   btrfs
+|-/mnt/local/root       /dev/md127p1[/@/root]                  btrfs
+|-/mnt/local/srv        /dev/md127p1[/@/srv]                   btrfs
+|-/mnt/local/usr/local  /dev/md127p1[/@/usr/local]             btrfs
+|-/mnt/local/tmp        /dev/md127p1[/@/tmp]                   btrfs
+|-/mnt/local/var        /dev/md127p1[/@/var]                   btrfs
+`-/mnt/local/boot       /dev/sda2                              ext4
+```
+
+#### Migration to replacement system with bigger 11 GB sda and same size 10 GB sdb
 
 During "rear recover" (all migration mode user confirmation dialogs were accepted unaltered):
 ```
