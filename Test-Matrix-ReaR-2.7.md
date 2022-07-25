@@ -301,6 +301,59 @@ TARGET                   SOURCE
 `-/var                   /dev/md127p3[/@/var]
 ```
 
+#### Migration to replacement system with 11 GB sda and 12 GB sdb
+
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 11.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  11.0GiB  9.90GiB  btrfs           md127p3
+
+# parted -s /dev/sdb unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 12.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  11.0GiB  9.90GiB  btrfs           md127p3
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME             TYPE  FSTYPE             SIZE
+/dev/sda         disk  linux_raid_member   11G
+`-/dev/md127     raid1                     11G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              9.9G
+/dev/sdb         disk  linux_raid_member   12G
+`-/dev/md127     raid1                     11G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              9.9G
+
+# findmnt -a -t btrfs -o TARGET,SOURCE
+TARGET                   SOURCE
+/                        /dev/md127p3[/@]
+|-/opt                   /dev/md127p3[/@/opt]
+|-/boot/grub2/i386-pc    /dev/md127p3[/@/boot/grub2/i386-pc]
+|-/boot/grub2/x86_64-efi /dev/md127p3[/@/boot/grub2/x86_64-efi]
+|-/var                   /dev/md127p3[/@/var]
+|-/home                  /dev/md127p3[/@/home]
+|-/tmp                   /dev/md127p3[/@/tmp]
+|-/root                  /dev/md127p3[/@/root]
+|-/srv                   /dev/md127p3[/@/srv]
+`-/usr/local             /dev/md127p3[/@/usr/local]
+```
+
 #### Migration to replacement system with 11 GB sda and 10 GB sdb
 
 During "rear recover"
