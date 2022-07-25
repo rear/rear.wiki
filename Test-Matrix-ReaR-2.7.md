@@ -60,7 +60,8 @@ Cf. https://github.com/rear/rear/pull/2827#issuecomment-1164428971
 
 ### SLES15 SP4 with RAID1 migrated to replacement systems with smaller and bigger disk size
 
-Original system with 9 GB sda and 10 GB sdb:
+#### Original system with 9 GB sda and 10 GB sdb
+
 ```
 # parted -s /dev/sda unit GiB print
 Model: ATA QEMU HARDDISK (scsi)
@@ -244,6 +245,60 @@ TARGET                   SOURCE
 |-/var                   /dev/md127p3[/@/var]
 |-/tmp                   /dev/md127p3[/@/tmp]
 `-/usr/local             /dev/md127p3[/@/usr/local]
+```
+
+#### Migration to replacement system with 8 GB sda and 7 GB sdb
+
+Works with adapted AUTOSHRINK_DISK_SIZE_LIMIT_PERCENTAGE because sdb is shriked by more than 20%.
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 8.00GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  7.00GiB  5.90GiB  btrfs           md127p3
+
+# parted -s /dev/sdb unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 7.00GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name     Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                  md127p1  bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)  md127p2  swap
+ 3      1.10GiB  7.00GiB  5.90GiB  btrfs           md127p3
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME             TYPE  FSTYPE             SIZE
+/dev/sda         disk  linux_raid_member    8G
+`-/dev/md127     raid1                      7G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              5.9G
+/dev/sdb         disk  linux_raid_member    7G
+`-/dev/md127     raid1                      7G
+  |-/dev/md127p1 part                     102M
+  |-/dev/md127p2 part  swap                 1G
+  `-/dev/md127p3 part  btrfs              5.9G
+
+# findmnt -a -t btrfs -o TARGET,SOURCE
+TARGET                   SOURCE
+/                        /dev/md127p3[/@]
+|-/boot/grub2/x86_64-efi /dev/md127p3[/@/boot/grub2/x86_64-efi]
+|-/opt                   /dev/md127p3[/@/opt]
+|-/boot/grub2/i386-pc    /dev/md127p3[/@/boot/grub2/i386-pc]
+|-/home                  /dev/md127p3[/@/home]
+|-/usr/local             /dev/md127p3[/@/usr/local]
+|-/root                  /dev/md127p3[/@/root]
+|-/srv                   /dev/md127p3[/@/srv]
+|-/tmp                   /dev/md127p3[/@/tmp]
+`-/var                   /dev/md127p3[/@/var]
 ```
 
 #### Migration to replacement system with 11 GB sda and 10 GB sdb
