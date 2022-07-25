@@ -688,7 +688,7 @@ Model: ATA QEMU HARDDISK (scsi)
 Disk /dev/sdb: 7.00GiB
 Sector size (logical/physical): 512B/512B
 Partition Table: unknown
-Disk Flags: 
+Disk Flags:
 
 # lsblk -ipo NAME,TYPE,FSTYPE,SIZE
 NAME               TYPE  FSTYPE             SIZE
@@ -703,17 +703,17 @@ NAME               TYPE  FSTYPE             SIZE
   `-/dev/md127p1   part  btrfs             14.5G
 
 # findmnt -a -t btrfs,ext4 -o TARGET,SOURCE,FSTYPE
-TARGET                  SOURCE                                 FSTYPE
-/mnt/local              /dev/md127p1[/@/.snapshots/1/snapshot] btrfs
-|-/mnt/local/.snapshots /dev/md127p1[/@/.snapshots]            btrfs
-|-/mnt/local/home       /dev/md127p1[/@/home]                  btrfs
-|-/mnt/local/opt        /dev/md127p1[/@/opt]                   btrfs
-|-/mnt/local/root       /dev/md127p1[/@/root]                  btrfs
-|-/mnt/local/srv        /dev/md127p1[/@/srv]                   btrfs
-|-/mnt/local/usr/local  /dev/md127p1[/@/usr/local]             btrfs
-|-/mnt/local/tmp        /dev/md127p1[/@/tmp]                   btrfs
-|-/mnt/local/var        /dev/md127p1[/@/var]                   btrfs
-`-/mnt/local/boot       /dev/sda2                              ext4
+TARGET        SOURCE                                 FSTYPE
+/             /dev/md127p1[/@/.snapshots/1/snapshot] btrfs
+|-/opt        /dev/md127p1[/@/opt]                   btrfs
+|-/home       /dev/md127p1[/@/home]                  btrfs
+|-/tmp        /dev/md127p1[/@/tmp]                   btrfs
+|-/var        /dev/md127p1[/@/var]                   btrfs
+|-/.snapshots /dev/md127p1[/@/.snapshots]            btrfs
+|-/root       /dev/md127p1[/@/root]                  btrfs
+|-/srv        /dev/md127p1[/@/srv]                   btrfs
+|-/usr/local  /dev/md127p1[/@/usr/local]             btrfs
+`-/boot       /dev/sda2                              ext4
 ```
 
 #### Migration to replacement system with bigger 11 GB sda and same size 10 GB sdb
