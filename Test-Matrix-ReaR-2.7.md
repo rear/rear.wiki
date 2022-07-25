@@ -839,6 +839,55 @@ TARGET        SOURCE                                 FSTYPE
 `-/boot       /dev/sda2                              ext4
 ```
 
+#### Migration to replacement system with bigger 11 GB sda and bigger 12 GB sdb
+
+Rebooted replacement system after "rear recover":
+```
+# parted -s /dev/sda unit GiB print
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sda: 11.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system  Name  Flags
+ 1      0.00GiB  0.01GiB  0.01GiB               sda1  bios_grub
+ 2      0.01GiB  0.21GiB  0.20GiB  ext4         sda2  legacy_boot
+ 3      0.21GiB  11.0GiB  10.8GiB               sda3  raid
+
+# parted -s /dev/sdb unit GiB print
+Error: /dev/sdb: unrecognised disk label
+Model: ATA QEMU HARDDISK (scsi)
+Disk /dev/sdb: 12.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: unknown
+Disk Flags:
+
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE
+NAME               TYPE  FSTYPE             SIZE
+/dev/sda           disk                      11G
+|-/dev/sda1        part                       8M
+|-/dev/sda2        part  ext4               204M
+`-/dev/sda3        part  linux_raid_member 10.8G
+  `-/dev/md127     raid0                   22.8G
+    `-/dev/md127p1 part  btrfs             22.5G
+/dev/sdb           disk  linux_raid_member   12G
+`-/dev/md127       raid0                   22.8G
+  `-/dev/md127p1   part  btrfs             22.5G
+
+# findmnt -a -t btrfs,ext4 -o TARGET,SOURCE,FSTYPE
+TARGET        SOURCE                                 FSTYPE
+/             /dev/md127p1[/@/.snapshots/1/snapshot] btrfs
+|-/opt        /dev/md127p1[/@/opt]                   btrfs
+|-/root       /dev/md127p1[/@/root]                  btrfs
+|-/.snapshots /dev/md127p1[/@/.snapshots]            btrfs
+|-/home       /dev/md127p1[/@/home]                  btrfs
+|-/srv        /dev/md127p1[/@/srv]                   btrfs
+|-/var        /dev/md127p1[/@/var]                   btrfs
+|-/tmp        /dev/md127p1[/@/tmp]                   btrfs
+|-/usr/local  /dev/md127p1[/@/usr/local]             btrfs
+`-/boot       /dev/sda2                              ext4
+```
+
 ## RHEL
 
 ### RHEL 9beta (BACKUP=NETFS)
