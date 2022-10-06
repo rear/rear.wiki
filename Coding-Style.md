@@ -86,7 +86,7 @@ By default bash proceeds with the next command when something failed. Do not let
 
 Preferably during development of new scripts or when scripts are much overhauled and while testing new code use `set -ue` to die from unset variables and unhandled errors and use `set -o pipefail` to better notice failures in a pipeline. When leaving the script restore the ReaR default bash flags and options with `apply_bash_flags_and_options_commands "$DEFAULT_BASH_FLAGS_AND_OPTIONS_COMMANDS"` see `usr/sbin/rear` https://raw.githubusercontent.com/rear/rear/master/usr/sbin/rear
 
-Using `set -eu -o pipefail` also during runtime is currently not recommended because it is a double-edged sword which can cause more problems in practice (i.e. problems for ReaR users) than it intends to solve in theory.
+Using `set -eu -o pipefail` also in general during runtime on the user's system is currently not recommended because it is a double-edged sword which can cause more problems in practice (i.e. problems for ReaR users) than it intends to solve in theory.
 
 For more details see the ReaR GitHub upstream issue `make rear working with "set -ue -o pipefail"` https://github.com/rear/rear/issues/700 therein in particular https://github.com/rear/rear/issues/700#issuecomment-297954640 and https://github.com/rear/rear/issues/700#issuecomment-297962827 and other comments therein that list examples where `set -e -u -o pipefail` results more problems in practice than it solves.
 
