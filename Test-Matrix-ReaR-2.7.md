@@ -11,7 +11,7 @@ We will fill up this page with tests we have done (and we accept input and feedb
 ### SLES11 SP4 with LVM that is LUKS encrypted
 
 ```
-# lsblk -o NAME,KNAME,FSTYPE,LABEL,SIZE,MOUNTPOINT
+# lsblk -o NAME,KNAME,FSTYPE,SIZE,MOUNTPOINT
 NAME                     KNAME FSTYPE       SIZE MOUNTPOINT
 sda                      sda                 15G
 ├─sda1                   sda1  ext3         156M /boot
@@ -33,7 +33,7 @@ the needed options (e.g. 'lsblk -nlpo KNAME /dev/sda' fails because '-p' is not 
 ### SLES15 SP3 with LVM that is LUKS encrypted with btrfs root LV and xfs home LV
 
 ```
-# lsblk -ipo NAME,KNAME,PKNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT
+# lsblk -ipo NAME,KNAME,TYPE,FSTYPE,SIZE,MOUNTPOINT
 NAME                                               KNAME     TYPE  FSTYPE     SIZE MOUNTPOINT
 /dev/sda                                           /dev/sda  disk              15G
 |-/dev/sda1                                        /dev/sda1 part               8M
