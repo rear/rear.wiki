@@ -44,7 +44,8 @@ Specific guidelines about that compromise are subject to further discussion...
 
 We have currently some branches:
 * master
-* rear-2.3
-* rear-2.4
+* rear-2.7
+* rear-2.6
+* ...
 
 All commits will be done against the master branch and only when we are satisfied with the results then we will make a release branch. For details see our [development page](http://relax-and-recover.org/development/).
