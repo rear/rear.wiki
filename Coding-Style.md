@@ -1,7 +1,7 @@
 
 # Why
 
-[Relax-and-Recover](https://relax-and-recover.org/) is written in [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) (at least bash version 3 is needed), a language that can be used in various styles. We like to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
+[Relax-and-Recover](https://relax-and-recover.org/) is written in [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) (Bash version 4 is needed), a language that can be used in various styles. We like to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
 
 Here is a collection of coding hints that should help to get a more consistent code base.
 
@@ -95,7 +95,7 @@ For more details see the ReaR GitHub upstream issue `make rear working with "set
 Implement adaptions and enhancements in a backward compatible way so that your changes do not cause regressions for others.
 
 * One same Relax-and-Recover code must work on various different systems. On older systems as well as on newest systems and on various different Linux distributions.
-* Preferably use simple generic functionality that works on any Linux system. Better very simple code than oversophisticated (possibly fragile) constructs. In particular avoid special bash version 4 features (Relax-and-Recover code should also work with bash version 3).
+* Preferably use simple generic functionality that works on any Linux system. Better very simple code than oversophisticated (possibly fragile) constructs.
 * When there are incompatible differences on different systems 	distinction of cases with separated code is needed because it is more important that the Relax-and-Recover code works everywhere than having generic code that sometimes fails.
 
 # Dirty hacks welcome
