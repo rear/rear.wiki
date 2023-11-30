@@ -102,6 +102,7 @@ Implement adaptions and enhancements in a backward compatible way so that your c
 
 When there are special issues on particular systems it is more important that the Relax-and-Recover code works than having nice looking clean code that sometimes fails. In such special cases any dirty hacks that intend to make it work everywhere are welcome. But for dirty hacks the above listed coding hints become mandatory rules:
 
+* Provide a comment in the code that tells what exact code part is a dirty hack (use the term "dirty hack").
 * Provide explanatory comments that tell what a dirty hack does together with a GitHub issue or any other public accessible and stable URL that tells about the reasoning behind the dirty hack to enable others to properly adapt or clean up a dirty hack at any time later when the reason for it had changed or gone away.
 * Try as good as you can to foresee possible errors or failures of a dirty hack and error out with meaningful error messages if things go wrong to enable others to understand the reason behind a failure.
 * Implement the dirty hack in a way so that it does not cause regressions for others.
