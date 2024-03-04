@@ -34,18 +34,20 @@ Try to find out what that code is about - it does a useful thing.
  obsolete_foo_files=$( echo $foo_files | awk ... )
  rm -f $obsolete_foo_files </pre> that tells the intent behind (regardless whether or not that code is the best way to do it - but now others can easily improve it).
 * Use functions to separate longer programs into parts that can be understood independently provided the function can be understood independent of its caller code (i.e. when the function implements some generic functionality) but do not split up longer programs into artificial parts (i.e. keep together what belongs together).
-* Avoid `||` and `&&` one-liners. Prefer proper if-then-else-fi blocks.<br>
- Exceptions are simple do-or-die statements like<br>
- `COMMAND || Error "meaningful error message"`<br>
- and only if it aids readability compared to a if-then-fi clause.
-* Use `$( COMMAND )` instead of backticks `` `COMMAND` ``
+* Avoid `||` and `&&` one-liners.<br>
+  Prefer if-then-else-fi blocks.<br>
+  Exceptions are simple do-or-die statements like<br>
+  `COMMAND || Error "meaningful error message"`<br>
+  and only if it aids readability compared to an if-then-fi clause.
+* Always use `$( COMMAND )` instead of backticks `` `COMMAND` ``<br>
+  because backticks are always hard to read and backticks cannot be nested.
 * Use spaces when possible to aid readability like<br>
- `output=( $( COMMAND1 OPTION1 | COMMAND2 OPTION2 ) )`<br>
- instead of  `output=($(COMMAND1 OPTION1|COMMAND2 OPTION2))`<br>
- In particular avoid bash arithmetic evaluation and expansion<br>
- without spaces as in `result=$(((foo-bar)*baz))`<br>
- but prefer readability over compression when possible<br>
- `result=$(( ( foo - bar ) * baz ))`
+  `output=( $( COMMAND1 OPTION1 | COMMAND2 OPTION2 ) )`<br>
+  instead of  `output=($(COMMAND1 OPTION1|COMMAND2 OPTION2))`<br>
+  In particular avoid bash arithmetic evaluation and expansion<br>
+  without spaces as in `result=$(((foo-bar)*baz))`<br>
+  but prefer readability over compression when possible<br>
+  `result=$(( ( foo - bar ) * baz ))`
 
 # Code must be easy to understand (answer the WHY)
 
