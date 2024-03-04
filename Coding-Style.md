@@ -152,8 +152,9 @@ as it's not ASCII compatible
 
 # Text layout
 
-* Indentation with 4 blanks, no tabs.
-* Block level statements in same line.<br>
+* Indentations only with space characters, never with tabs.
+* The usual indentation is 4 spaces.
+* Block level statements like `if CONDITION ; then` should be in one same line<br>
   Example:
 <pre>
 while CONDITION1 ; do
