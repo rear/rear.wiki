@@ -168,7 +168,7 @@ done
 # Variables
 
 * Curly braces only where really needed:<br>
-  `$FOO` instead of `${FOO}`, but `${FOO:-default_foo}`<br>
+  `$FOO` instead of `${FOO}`, but for example `${FOO:-default_value}`<br>
   except `${FOO}` aids readability compared to `$FOO` for example as in<br>
   `PREFIX${FOO}.SUFFIX` versus `PREFIX$FOO.SUFFIX` that is harder to read.
  * All variables that are used in more than a single script must be all-caps:<br>
