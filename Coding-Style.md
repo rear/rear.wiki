@@ -11,7 +11,10 @@ The overall idea behind this coding hints is:
 
 # Make yourself understood
 
-Make yourself understood to enable others to fix and enhance your code properly as needed.
+<b>Make yourself understood<br>
+to make your code maintainable which means<br>
+at any time later others still understand your code<br>
+so they can properly fix and enhance your code as needed.</b>
 
 From this overall idea the following coding hints are derived.
 
