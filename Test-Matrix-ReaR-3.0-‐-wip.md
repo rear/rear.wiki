@@ -1,4 +1,4 @@
-# Test Matrix ReaR 2.8
+# Test Matrix ReaR 3.0
 
 We will fill up this page with tests we have done (and we accept input and feedback from the ReaR community).
 
