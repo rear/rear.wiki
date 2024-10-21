@@ -266,7 +266,7 @@ There is a global `shopt -s nullglob extglob` setting in usr/sbin/rear where the
 Assume `foo*bar` is used but no file matches, then
 
 * `ls foo*bar` becomes plain `ls` which lists all files in the current working directory instead of the intended files
-* `grep SOMETHING foo*bar` becomes `grep SOMETHING` which searches for SOMETHING in the standard input (i.e. on stdin) that is normally what the user types in on his keyboard instead of the intended search for SOMETHING in files that match `foo*bar` but usually while ReaR is running the user does not type on his keyboard so `grep SOMETHING` waits endlessly for input and for the user is looks as if ReaR has hung up
+* `grep SOMETHING foo*bar` becomes `grep SOMETHING` which searches for SOMETHING in the standard input (i.e. on stdin) that is normally what the user types in on his keyboard instead of the intended search for SOMETHING in files that match `foo*bar` but usually while ReaR is running the user does not type on his keyboard so `grep SOMETHING` waits endlessly for input and for the user it looks as if ReaR has hung up
 
 Be prepared for possibly empty or empty looking (i.e. blank) values.
 
