@@ -142,5 +142,7 @@ https://github.com/rear/rear/issues/3346
 The small difference is that in the `BACKUP_PROG_INCLUDE=( ... )` line there is no /var/crash
 which is intentionally excluded because it is not needed in the backup but by default without the `BACKUP_PROG_INCLUDE=( ... )` line /var/crash gets included in the backup because https://github.com/rear/rear/pull/3175 includes mounted btrfs subvolumes.
 
+BACKUP_PROG_EXCLUDE+=( /var/crash ) works regardless that then the files in the backup are somewhat inconsistent because then the symbolic link /var/log/dump to /var/crash is in the backup but not its link target /var/crash
+
 
 ## Ubuntu
