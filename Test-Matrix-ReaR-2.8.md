@@ -115,7 +115,6 @@ etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.con
 ```
 # grep -v '^#' etc/rear/local.conf
 
-# grep -v '^#' etc/rear/local.conf
 OUTPUT=ISO
 BACKUP=NETFS
 BACKUP_OPTIONS="nfsvers=3,nolock"
