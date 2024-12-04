@@ -158,7 +158,7 @@ which is intentionally excluded because it is not needed in the backup but by de
 
 BACKUP_PROG_EXCLUDE+=( /var/crash ) works regardless that then the files in the backup are somewhat inconsistent because then the symbolic link /var/log/dump to /var/crash is in the backup but not its link target /var/crash which gets recreated from scratch by "rear recover" during btrfs subvolumes setup.
 
-### SLES 11 SP 4 with simple ext3 default (only out of curiosity)
+### SLES 11 SP 4 with simple ext3 default (only an attempt out of curiosity)
 
 SLES 11 is no longer supported by ReaR upstream since ReaR 2.6, see
 https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-6.md
@@ -216,10 +216,12 @@ but with modified usr/sbin/rear (commented out that 'exit 1')
 #    exit 1
 }
 ```
-tested "rear mkbackup" and then "rear recover" on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
+use it "bona fide" - arbitrary things that need Bash 4 features will randomly go wrong.
 
-That "rear mkbackup" and "rear recover" worked in this specific case of a very simple SLES 11 system on a simple VM does not mean ReaR 2.8 works for SLES 11 or is meant to be used on SLES 11 production systems.
-But is shows that the simpler the system and the (virtual) hardware it runs on, the simpler and easier to get ReaR working with some manual adaptions and enhancements for a specific use case.
+Tested "rear mkbackup" and then "rear recover" on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
+
+That "rear mkbackup" and "rear recover" worked in this specific case of a very simple SLES 11 system on simple test VMs does not mean ReaR 2.8 works for SLES 11 in general or could be even meant to be used on SLES 11 production systems because arbitrary things that need Bash 4 features will randomly go wrong on the original system when "rear mkbackup" is run there (up to loss of data and/or destroyed original system).
+But it proves that the simpler the system and the (virtual) hardware it runs on, the simpler and easier to get ReaR working with some manual adaptions and enhancements for a specific use case.
 
 
 ## Ubuntu
