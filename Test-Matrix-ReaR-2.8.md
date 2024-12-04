@@ -216,7 +216,7 @@ but with modified usr/sbin/rear (commented out that 'exit 1')
 #    exit 1
 }
 ```
-use it "bona fide" - arbitrary things that need Bash 4 features will randomly go wrong.
+using it "bona fide" - but arbitrary things that need Bash 4 features will randomly go wrong.
 
 Tested "rear mkbackup" and then "rear recover" on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
 
