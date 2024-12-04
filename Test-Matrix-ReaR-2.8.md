@@ -71,6 +71,21 @@ https://github.com/rear/rear/issues/3346
 
 ### SLES 12 SP 5 with default btrfs structure
 
+SLES 12 is no longer supported by ReaR upstream,
+only SLES 15 and openSUSE Leap 15.x are supported by ReaR upstream, see
+https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
+
+Nevertheless a simple SLES 15 system was tested here to show that
+"ReaR 2.8 may still work for SLES < 15 and openSUSE Leap < 15.x", see
+https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
+
+See also the section "Inappropriate expectations" in
+https://en.opensuse.org/SDB:Disaster_Recovery
+which reads (excerpt)
+```
+The simpler the system, the simpler and easier the recovery.
+```
+
 On a KVM/QEMU VM with BIOS and a single 15G virtual harddisk:
 ```
 # lsblk -ipo NAME,TRAN,TYPE,FSTYPE,SIZE,MOUNTPOINT 
@@ -142,6 +157,69 @@ The small difference is that in the `BACKUP_PROG_INCLUDE=( ... )` line there is 
 which is intentionally excluded because it is not needed in the backup but by default without the `BACKUP_PROG_INCLUDE=( ... )` line /var/crash gets included in the backup because https://github.com/rear/rear/pull/3175 includes mounted btrfs subvolumes.
 
 BACKUP_PROG_EXCLUDE+=( /var/crash ) works regardless that then the files in the backup are somewhat inconsistent because then the symbolic link /var/log/dump to /var/crash is in the backup but not its link target /var/crash which gets recreated from scratch by "rear recover" during btrfs subvolumes setup.
+
+### SLES 11 SP 4 with simple ext3 default (only out of curiosity)
+
+SLES 11 is no longer supported by ReaR upstream since ReaR 2.6, see
+https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-6.md
+
+ReaR 2.8 is only supported for SLES 15 and openSUSE Leap 15.x by ReaR upstream, see
+https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
+
+Nevertheless a very simple SLES 11 system was tested here to show that
+"ReaR 2.8 may still work for SLES < 15 and openSUSE Leap < 15.x", see
+https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
+and in particular in this case see the section "Inappropriate expectations" in
+https://en.opensuse.org/SDB:Disaster_Recovery
+which reads (excerpt)
+```
+The simpler the system, the simpler and easier the recovery.
+```
+
+On a KVM/QEMU VM with BIOS and a single 15G virtual harddisk:
+```
+# lsblk -io NAME,FSTYPE,SIZE,MOUNTPOINT
+
+NAME   FSTYPE    SIZE MOUNTPOINT
+sda               15G 
+|-sda1 swap        2G [SWAP]
+`-sda2 ext3       13G /
+sr0    iso9660   3.2G /media/SLES-11-SP4-DVD-x86_6412211
+```
+
+Tested with GitHub master code plus the changes in https://github.com/rear/rear/pull/3356
+
+etc/rear/local.conf (based on template conf/examples/SLE11-ext3-example.conf)
+```
+# grep -v '^#' etc/rear/local.conf
+
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.178.66/nfs
+{ SSH_ROOT_PASSWORD='rear' ; } 2>>/dev/$SECRET_OUTPUT_DEV
+USE_DHCLIENT="yes"
+FIRMWARE_FILES=( 'no' )
+MODULES=( 'loaded_modules' )
+```
+
+Unmodified usr/sbin/rear fails with
+```
+ERROR: ReaR needs bash version 4 or higher
+```
+because SLES11 has GNU bash version 3.2.57
+so ReaR 2.8 is clearly not expected to "just work" with SLES11
+but with modified usr/sbin/rear (commented out that 'exit 1')
+```
+((BASH_VERSINFO[0] >= 4)) || {
+    echo "ERROR: ReaR needs bash version 4 or higher" >&2
+#    exit 1
+}
+```
+tested "rear mkbackup" and then "rear recover" on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
+
+That "rear mkbackup" and "rear recover" worked in this specific case of a very simple SLES 11 system on a simple VM does not mean ReaR 2.8 works for SLES 11 or is meant to be used on SLES 11 production systems.
+But is shows that the simpler the system and the (virtual) hardware it runs on, the simpler and easier to get ReaR working with some manual adaptions and enhancements for a specific use case.
 
 
 ## Ubuntu
