@@ -6,7 +6,7 @@ In order to have a well-documented release process, please add any necessary ste
 == Testing
 - Create new test matrix in wiki at: https://github.com/rear/rear/wiki
 - Update milestone planning at: https://github.com/rear/rear/issues/milestones
-- Announce freeze period and ask for community testing on rear-users@lists.relax-and-recover.org
+- Announce freeze period and ask for community testing via our "ReaR Download" page
 
 == Preparation
 This all becomes part of a +make release+ target ! (Wishful thinking ?)
@@ -49,11 +49,9 @@ make deb OFFICIAL=1
 rpmlint -vi dist/rear-2.x-1.*.rpm
 rpmlint -vi dist/rear-2.x-1.*.src.rpm
 
-make dist OFFICIAL=1  (for the tar-ball to be used to upload to SourceForge and Fedora)
+make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
 
 ----
-  * bodhi builds (fedora-update); or use the fedora release procedures with +git+
-- Commit above changes to version branch (if any)
 
 - Create OBS build
   * +make obs OFFICIAL=1+
@@ -79,6 +77,5 @@ git commit -S --allow-empty -m 'ReaR 2.x release'
 
 
 == Announcement channels
-- Website at: http://relax-and-recover.org/
+- Website at: https://relax-and-recover.org/
 - Add link on the documentation page of the Release Notes for the new release
-- Mailing lists: rear-announce@lists.relax-and-recover.org and rear-users@lists.relax-and-recover.org
