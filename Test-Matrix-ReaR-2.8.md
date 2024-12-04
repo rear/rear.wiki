@@ -158,7 +158,7 @@ which is intentionally excluded because it is not needed in the backup but by de
 
 BACKUP_PROG_EXCLUDE+=( /var/crash ) works regardless that then the files in the backup are somewhat inconsistent because then the symbolic link /var/log/dump to /var/crash is in the backup but not its link target /var/crash which gets recreated from scratch by "rear recover" during btrfs subvolumes setup.
 
-### SLES 11 SP 4 with simple ext3 default (only an attempt out of curiosity)
+### SLES 11 SP 4 with simple ext3 default (an experiment out of curiosity)
 
 SLES 11 is no longer supported by ReaR upstream since ReaR 2.6, see
 https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-6.md
