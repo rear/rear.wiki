@@ -43,7 +43,7 @@ NAME        TRAN   TYPE FSTYPE   SIZE MOUNTPOINTS
 
 Tested with GitHub master code at commit f611b127904fc5785f35286e516d33a5f540cf1b dated Nov 28 2024
 
-etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+etc/rear/local.conf (based on the template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 # grep -v '^#' etc/rear/local.conf 
 
@@ -69,6 +69,152 @@ and
 https://github.com/rear/rear/issues/3346
 
 
+### SLES 15 SP 6 with RAID1 and LUKS encryption and LVM and default btrfs structure
+
+On a KVM/QEMU VM with BIOS and two 15G virtual harddisks /dev/vda and /dev/vdb:
+```
+# parted -s /dev/vda unit GiB print
+
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 15.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name  Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                        bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)        swap
+ 3      1.10GiB  7.10GiB  6.00GiB                        lvm
+ 4      7.10GiB  13.1GiB  6.00GiB                        lvm
+ 5      13.1GiB  14.9GiB  1.76GiB
+```
+```
+# parted -s /dev/vdb unit GiB print
+
+Model: Virtio Block Device (virtblk)
+Disk /dev/vdb: 15.0GiB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+Number  Start    End      Size     File system     Name  Flags
+ 1      0.00GiB  0.10GiB  0.10GiB                        bios_grub
+ 2      0.10GiB  1.10GiB  1.00GiB  linux-swap(v1)        swap
+ 3      1.10GiB  7.10GiB  6.00GiB                        lvm
+ 4      7.10GiB  13.1GiB  6.00GiB                        lvm
+ 5      13.1GiB  14.9GiB  1.76GiB
+```
+```
+# lsblk -ipo NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS /dev/vda /dev/vdb
+
+NAME                                               TYPE  FSTYPE             SIZE MOUNTPOINTS
+/dev/vda                                           disk  linux_raid_member   15G 
+`-/dev/md127                                       raid1                     15G 
+  |-/dev/md127p1                                   part                     102M 
+  |-/dev/md127p2                                   part  swap                 1G [SWAP]
+  |-/dev/md127p3                                   part  crypto_LUKS          6G 
+  | `-/dev/mapper/cr_myRAID1p3                     crypt LVM2_member          6G 
+  |   |-/dev/mapper/myVGraid1p3p4-myLVroot         lvm   btrfs               10G /usr/local
+  |   |                                                                          /var
+  |   |                                                                          /tmp
+  |   |                                                                          /opt
+  |   |                                                                          /boot/grub2/x86_64-efi
+  |   |                                                                          /root
+  |   |                                                                          /srv
+  |   |                                                                          /boot/grub2/i386-pc
+  |   |                                                                          /
+  |   `-/dev/mapper/myVGraid1p3p4-myLVencrypt      lvm   crypto_LUKS          1G 
+  |     `-/dev/mapper/cr_myVGraid1p3p4-myLVencrypt crypt ext3              1022M /LVencrypt
+  |-/dev/md127p4                                   part  crypto_LUKS          6G 
+  | `-/dev/mapper/cr_myRAID1p4                     crypt LVM2_member          6G 
+  |   `-/dev/mapper/myVGraid1p3p4-myLVroot         lvm   btrfs               10G /usr/local
+  |                                                                              /var
+  |                                                                              /tmp
+  |                                                                              /opt
+  |                                                                              /boot/grub2/x86_64-efi
+  |                                                                              /root
+  |                                                                              /srv
+  |                                                                              /boot/grub2/i386-pc
+  |                                                                              /
+  `-/dev/md127p5                                   part  crypto_LUKS        1.8G 
+    `-/dev/mapper/cr_home                          crypt ext4               1.8G /home
+/dev/vdb                                           disk  linux_raid_member   15G 
+`-/dev/md127                                       raid1                     15G 
+  |-/dev/md127p1                                   part                     102M 
+  |-/dev/md127p2                                   part  swap                 1G [SWAP]
+  |-/dev/md127p3                                   part  crypto_LUKS          6G 
+  | `-/dev/mapper/cr_myRAID1p3                     crypt LVM2_member          6G 
+  |   |-/dev/mapper/myVGraid1p3p4-myLVroot         lvm   btrfs               10G /usr/local
+  |   |                                                                          /var
+  |   |                                                                          /tmp
+  |   |                                                                          /opt
+  |   |                                                                          /boot/grub2/x86_64-efi
+  |   |                                                                          /root
+  |   |                                                                          /srv
+  |   |                                                                          /boot/grub2/i386-pc
+  |   |                                                                          /
+  |   `-/dev/mapper/myVGraid1p3p4-myLVencrypt      lvm   crypto_LUKS          1G 
+  |     `-/dev/mapper/cr_myVGraid1p3p4-myLVencrypt crypt ext3              1022M /LVencrypt
+  |-/dev/md127p4                                   part  crypto_LUKS          6G 
+  | `-/dev/mapper/cr_myRAID1p4                     crypt LVM2_member          6G 
+  |   `-/dev/mapper/myVGraid1p3p4-myLVroot         lvm   btrfs               10G /usr/local
+  |                                                                              /var
+  |                                                                              /tmp
+  |                                                                              /opt
+  |                                                                              /boot/grub2/x86_64-efi
+  |                                                                              /root
+  |                                                                              /srv
+  |                                                                              /boot/grub2/i386-pc
+  |                                                                              /
+  `-/dev/md127p5                                   part  crypto_LUKS        1.8G 
+    `-/dev/mapper/cr_home                          crypt ext4               1.8G /home
+```
+```
+# findmnt -a -t btrfs -o TARGET,SOURCE
+
+TARGET                   SOURCE
+/                        /dev/mapper/myVGraid1p3p4-myLVroot[/@]
+|-/root                  /dev/mapper/myVGraid1p3p4-myLVroot[/@/root]
+|-/boot/grub2/i386-pc    /dev/mapper/myVGraid1p3p4-myLVroot[/@/boot/grub2/i386-pc]
+|-/boot/grub2/x86_64-efi /dev/mapper/myVGraid1p3p4-myLVroot[/@/boot/grub2/x86_64-efi]
+|-/var                   /dev/mapper/myVGraid1p3p4-myLVroot[/@/var]
+|-/opt                   /dev/mapper/myVGraid1p3p4-myLVroot[/@/opt]
+|-/srv                   /dev/mapper/myVGraid1p3p4-myLVroot[/@/srv]
+|-/usr/local             /dev/mapper/myVGraid1p3p4-myLVroot[/@/usr/local]
+`-/tmp                   /dev/mapper/myVGraid1p3p4-myLVroot[/@/tmp]
+```
+
+Tested with GitHub master code plus the changes in https://github.com/rear/rear/pull/3356
+
+etc/rear/local.conf (based on the template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+# grep -v '^#' etc/rear/local.conf
+
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.178.66/nfs
+NETFS_KEEP_OLD_BACKUP_COPY=yes
+REQUIRED_PROGS+=( snapper chattr )
+PROGS+=( lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+{ SSH_ROOT_PASSWORD='rear' ; } 2>>/dev/$SECRET_OUTPUT_DEV
+USE_DHCLIENT="yes"
+FIRMWARE_FILES=( 'no' )
+MODULES=( 'loaded_modules' )
+LUKS_CRYPTSETUP_OPTIONS+=" --force-password"
+DISKS_TO_BE_WIPED="/dev/vda /dev/vdb"
+GRUB2_INSTALL_DEVICES="/dev/vda /dev/vdb"
+```
+
+The additional cryptsetup option '--force-password' in LUKS_CRYPTSETUP_OPTIONS was needed because of a weak LUKS password that was used only for this test here.
+
+Explicity specifying the (virtual) harddisks /dev/vda and /dev/vdb in DISKS_TO_BE_WIPED helps to ensure the actual low level disks get wiped during "rear recover" (and not e.g. the higher level RAID1 disk /dev/md127).
+
+Explicity specifying the right disks where GRUB2 should be installed in GRUB2_INSTALL_DEVICES is needed because the current automatism fails to determine where to install GRUB2 when there is more than one disk where GRUB2 can and should be installed into the "MBR" of the disk.
+
+Tested "rear mkrescue" plus "rear mkbackuponly" and then "rear recover" on another KVM/QEMU VM with BIOS and two 15G virtual harddisks /dev/vda and /dev/vdb
+
+
 ### SLES 12 SP 5 with default btrfs structure
 
 SLES 12 is no longer supported by ReaR upstream,
@@ -78,13 +224,6 @@ https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-
 Nevertheless a simple SLES 15 system was tested here to show that
 "ReaR 2.8 may still work for SLES < 15 and openSUSE Leap < 15.x", see
 https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
-
-See also the section "Inappropriate expectations" in
-https://en.opensuse.org/SDB:Disaster_Recovery
-which reads (excerpt)
-```
-The simpler the system, the simpler and easier the recovery.
-```
 
 On a KVM/QEMU VM with BIOS and a single 15G virtual harddisk:
 ```
@@ -126,7 +265,7 @@ TARGET                    SOURCE
 
 Tested with GitHub master code at commit 5dd6204289cbe7ec05e6b11f6bfda2c44f95fb2a dated Dec 3 2024
 
-etc/rear/local.conf (based on template conf/examples/SLE12-SP2-btrfs-example.conf)
+etc/rear/local.conf (based on the template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 # grep -v '^#' etc/rear/local.conf
 
@@ -157,6 +296,7 @@ The small difference is that in the `BACKUP_PROG_INCLUDE=( ... )` line there is 
 which is intentionally excluded because it is not needed in the backup but by default without the `BACKUP_PROG_INCLUDE=( ... )` line /var/crash gets included in the backup because https://github.com/rear/rear/pull/3175 includes mounted btrfs subvolumes.
 
 BACKUP_PROG_EXCLUDE+=( /var/crash ) works regardless that then the files in the backup are somewhat inconsistent because then the symbolic link /var/log/dump to /var/crash is in the backup but not its link target /var/crash which gets recreated from scratch by "rear recover" during btrfs subvolumes setup.
+
 
 ### SLES 11 SP 4 with simple ext3 default (an experiment out of curiosity)
 
@@ -189,7 +329,7 @@ sr0    iso9660   3.2G /media/SLES-11-SP4-DVD-x86_6412211
 
 Tested with GitHub master code plus the changes in https://github.com/rear/rear/pull/3356
 
-etc/rear/local.conf (based on template conf/examples/SLE11-ext3-example.conf)
+etc/rear/local.conf (based on the template conf/examples/SLE11-ext3-example.conf)
 ```
 # grep -v '^#' etc/rear/local.conf
 
