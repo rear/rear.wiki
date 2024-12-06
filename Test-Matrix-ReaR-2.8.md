@@ -327,7 +327,13 @@ sda               15G
 sr0    iso9660   3.2G /media/SLES-11-SP4-DVD-x86_6412211
 ```
 
-Tested with GitHub master code plus the changes in https://github.com/rear/rear/pull/3356
+Tested with GitHub master code plus the initial changes in https://github.com/rear/rear/pull/3356
+see https://github.com/rear/rear/pull/3356/commits/5bdeaff0c7cfcc6b3f217339b50bcd3412bdaa1e
+which had a fallback to try 'ln' again without the '-r' option
+that is meanwhile removed to simplify the code
+see https://github.com/rear/rear/pull/3356/commits/a5c359940c34961a21e25fbe39ceeec8262543ab
+so we now error out when relative symlinking fails and do no longer support old systems
+with 'ln' from coreutils < 8.16 that does not support the '-r/--relative' option
 
 etc/rear/local.conf (based on the template conf/examples/SLE11-ext3-example.conf)
 ```
