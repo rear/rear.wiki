@@ -182,7 +182,8 @@ TARGET                   SOURCE
 `-/tmp                   /dev/mapper/myVGraid1p3p4-myLVroot[/@/tmp]
 ```
 
-Tested with GitHub master code plus the changes in https://github.com/rear/rear/pull/3356
+Tested with GitHub master code plus the initial changes in https://github.com/rear/rear/pull/3356
+see https://github.com/rear/rear/pull/3356/commits/5bdeaff0c7cfcc6b3f217339b50bcd3412bdaa1e
 
 etc/rear/local.conf (based on the template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
