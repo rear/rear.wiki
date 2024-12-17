@@ -36,11 +36,8 @@ git log --format="%aN" $(git merge-base master 2.6)..master | sort -u | sed -e '
   * usr/sbin/rear '(modify VERSION = )'
   * packaging/rpm/rear.spec '(modify Version:)'
   * packaging/debian/changelog '(add changelog entries)'
-- Tag version in master branch:
-----
-git tag -s -a rear-2.xx -m "Rear release 2.xx"
-git tag -s -a 2.xx -m "Rear release 2.xx"
-----
+
+
 - Test packaging configuration (RPM, DEB, ...)
 ----
 make rpm OFFICIAL=1
@@ -62,17 +59,18 @@ make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
 ----
 git commit -S --allow-empty -m 'ReaR 2.x release'
 ----
-- If everything looks OK
+
+- Tag version in master branch:
 ----
-  * git push --tags
-----
-- When everything is done we can push the tags to our GH master:
-----
-git push origin :refs/tags/2.xx
-git push origin :refs/tags/rear-2.xx
+git tag -s -a rear-2.xx -m "Rear release 2.xx"
+git tag -s -a 2.xx -m "Rear release 2.xx"
 ----
 
-- Create a new 'stable' branch in Git - use the 'Code' -> 'Switch branch' field
+- If everything looks OK
+----
+  git push --tags
+----
+
 
 == Distribution
 
