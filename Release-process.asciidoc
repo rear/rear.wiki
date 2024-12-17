@@ -46,7 +46,7 @@ git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e '
 
 * edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
 
-* usr/sbin/rear '(modify VERSION = )'
+* usr/sbin/rear '(modify VERSION = )' and perhaps also modify a DATE
 
 * packaging/rpm/rear.spec '(modify Version:)'
 
