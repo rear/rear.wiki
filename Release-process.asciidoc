@@ -12,7 +12,7 @@ In order to have a well-documented release process, please add any necessary ste
 
 This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
-=== Make a local git clone of our GitHub repository and change into it:
+=== Make a local git clone of our GitHub rear/rear repository and change into it:
 ----
 git clone https://github.com/rear/rear.git
 
@@ -79,7 +79,7 @@ git tag -s -a rear-2.xx -m "Rear release 2.xx"
 git tag -s -a 2.xx -m "Rear release 2.xx"
 ----
 
-=== If everything looks OK push the changes in the local git clone to our GitHub repository:
+=== If everything looks OK push the changes in the local git clone to our GitHub rear/rear repository:
 ----
 git push --tags
 ----
