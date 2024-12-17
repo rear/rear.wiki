@@ -61,7 +61,6 @@ rpmlint -vi dist/rear-2.x-1.*.rpm
 rpmlint -vi dist/rear-2.x-1.*.src.rpm
 
 make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
-
 ----
 
 === Create OBS build:
@@ -82,7 +81,7 @@ git tag -s -a 2.xx -m "Rear release 2.xx"
 
 === If everything looks OK push the changes in the local git clone to our GitHub repository:
 ----
-  git push --tags
+git push --tags
 ----
 
 
