@@ -66,7 +66,7 @@ make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
 
 === Create OBS build:
 ----
-  * make obs OFFICIAL=1
+make obs OFFICIAL=1
 ----
 
 === Mark in master branch where the release happened:
