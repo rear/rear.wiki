@@ -12,7 +12,7 @@ In order to have a well-documented release process, please add any necessary ste
 
 This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
-=== Make a local git clone of our GitHub rear/rear repository and change into it:
+=== Make a pristine local git clone of our GitHub rear/rear repository and change into it:
 ----
 git clone https://github.com/rear/rear.git
 
