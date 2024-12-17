@@ -9,36 +9,50 @@ In order to have a well-documented release process, please add any necessary ste
 - Announce freeze period and ask for community testing via our "ReaR Download" page
 
 == Preparation
+
 This all becomes part of a +make release+ target ! (Wishful thinking ?)
 
-- Finalize commits/versions
-  * Update the ChangeLog file (when we have one), or the release notes on the rear web pages
-  * To compile the information for the release notes use the following commands:
+=== Make a local git clone of our GitHub repository and change into it:
+----
+git clone https://github.com/rear/rear.git
+
+cd rear
+----
+
+=== Finalize commits/versions:
+
+* Update the ChangeLog file (when we have one), or the release notes on the rear web pages
+
+* To compile the information for the release notes use the following commands:
 ----
 git log --format="* %s : %b %n" --topo-order
 git log --format="%ae %ad%n%s :%n%b%n" --graph | fmt -78 -t | less
 ----
 to find all modifications since last release.
 
-  * Convert the release notes from the ReaR web pages into a simple text file:
+* Convert the release notes from the ReaR web pages into a simple text file:
 ----
 export LC_ALL=POSIX
 export LANG=POSIX
-w3m -dump -cols 78 http://relax-and-recover.org/documentation/release-notes-2-xx | iconv -f UTF-8 -t ASCII//TRANSLIT | sed -e 's/^      ? /      - /' > doc/rear-release-notes.txt
-----
-  * Add the list of contributors which did something for this new release via (in this example the previous release was 2.6):
-----
-git log --format="%aN" $(git merge-base master 2.6)..master | sort -u | sed -e 's/,/, /g'
+lynx --dump https://relax-and-recover.org/documentation/release-notes-2-NN > doc/rear-release-notes.txt
 ----
 
-  * review doc/rear-release-notes.txt for broken lines (visual check)
-  * edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
-  * usr/sbin/rear '(modify VERSION = )'
-  * packaging/rpm/rear.spec '(modify Version:)'
-  * packaging/debian/changelog '(add changelog entries)'
+* Add the list of contributors which did something for this new release via (in this example the previous release was 2.7):
+----
+git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e 's/,/, /g'
+----
 
+* review doc/rear-release-notes.txt for broken lines (visual check)
 
-- Test packaging configuration (RPM, DEB, ...)
+* edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
+
+* usr/sbin/rear '(modify VERSION = )'
+
+* packaging/rpm/rear.spec '(modify Version:)'
+
+* packaging/debian/changelog '(add changelog entries)'
+
+=== Test packaging configuration (RPM, DEB, ...):
 ----
 make rpm OFFICIAL=1
 make deb OFFICIAL=1
@@ -50,23 +64,23 @@ make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
 
 ----
 
-- Create OBS build
+=== Create OBS build:
 ----
   * make obs OFFICIAL=1
 ----
 
-- Mark in master branch where the release happened:
+=== Mark in master branch where the release happened:
 ----
 git commit -S --allow-empty -m 'ReaR 2.x release'
 ----
 
-- Tag version in master branch:
+=== Tag version in master branch:
 ----
 git tag -s -a rear-2.xx -m "Rear release 2.xx"
 git tag -s -a 2.xx -m "Rear release 2.xx"
 ----
 
-- If everything looks OK
+=== If everything looks OK push the changes in the local git clone to our GitHub repository:
 ----
   git push --tags
 ----
