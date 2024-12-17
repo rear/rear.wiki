@@ -42,17 +42,17 @@ lynx --dump https://relax-and-recover.org/documentation/release-notes-2-NN > doc
 git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e 's/,/, /g'
 ----
 
-* review doc/rear-release-notes.txt for broken lines (visual check)
+* doc/rear-release-notes.txt : visual check (e.g. for broken lines)
 
-* edit/update rear.8.adoc man page with new version nr and go over it to modify what is needed
+* rear.8.adoc : Update version number and go over it to modify what is needed
 
-* usr/sbin/rear '(modify VERSION = )' and perhaps also modify a DATE
+* usr/sbin/rear : Update VERSION and RELEASE_DATE in usr/sbin/rear
 
-* packaging/rpm/rear.spec '(modify Version:)'
+* packaging/rpm/rear.spec : Update Version
 
-* packaging/debian/changelog '(add changelog entries)'
+* packaging/debian/changelog :  Add changelog entries
 
-=== Test packaging configuration (RPM, DEB, ...):
+=== Test packaging (RPM, DEB, ...):
 ----
 make rpm OFFICIAL=1
 make deb OFFICIAL=1
@@ -68,7 +68,7 @@ make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
 make obs OFFICIAL=1
 ----
 
-=== Mark in master branch where the release happened:
+=== Add empty commit in master branch to denote where the release happened:
 ----
 git commit -S --allow-empty -m 'ReaR 2.x release'
 ----
