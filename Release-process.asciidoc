@@ -44,7 +44,7 @@ git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e '
 
 * doc/rear-release-notes.txt : visual check (e.g. for broken lines)
 
-* rear.8.adoc : Update version number and go over it to modify what is needed
+* rear.8.adoc : Update version number and release date and go over it to modify what is needed
 
 * usr/sbin/rear : Update VERSION and RELEASE_DATE in usr/sbin/rear
 
