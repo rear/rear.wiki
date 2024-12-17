@@ -54,20 +54,24 @@ make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
 ----
 
 - Create OBS build
-  * +make obs OFFICIAL=1+
-- If everything looks OK
-  * +git push --tags+
-- If you need afterwards some fixes to be applied you can remove the tags as follow:
 ----
-git tag -d 2.xx
-git tag -d rear-2.xx
-git push origin :refs/tags/2.xx
-git push origin :refs/tags/rear-2.xx
+  * make obs OFFICIAL=1
 ----
+
 - Mark in master branch where the release happened:
 ----
 git commit -S --allow-empty -m 'ReaR 2.x release'
 ----
+- If everything looks OK
+----
+  * git push --tags
+----
+- When everything is done we can push the tags to our GH master:
+----
+git push origin :refs/tags/2.xx
+git push origin :refs/tags/rear-2.xx
+----
+
 - Create a new 'stable' branch in Git - use the 'Code' -> 'Switch branch' field
 
 == Distribution
