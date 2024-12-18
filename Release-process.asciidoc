@@ -50,7 +50,9 @@ git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e '
 
 * packaging/rpm/rear.spec : Update Version
 
-* packaging/debian/changelog :  Add changelog entries
+* packaging/debian/changelog : Add changelog entries
+
+* packaging/debian/rear.dsc : Update Version
 
 === Test packaging (RPM, DEB, ...):
 ----
