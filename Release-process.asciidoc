@@ -79,6 +79,10 @@ git clone https://github.com/rear/rear.git
 mv rear rear-release
 
 cd rear-release
+
+git config --global user.email "user@email.domain"
+
+git config --global user.name "forename surname"
 ----
 
 === Add empty commit in master branch to denote where the release happened:
