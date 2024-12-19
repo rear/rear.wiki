@@ -95,6 +95,10 @@ git tag -s -a 2.X -m "Rear release 2.X"
 git push --tags
 ----
 
+=== Create a new 'stable' branch:
+
+At GitHub under `< > Code` in the branches `mas... v` dropdown menu use 'Switch branches/tags' to create a new branch named 'rear-2.X'
+
 
 == Distribution
 
