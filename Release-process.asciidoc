@@ -97,6 +97,9 @@ git tag -u <keyid> -a 2.X -m "Rear release 2.X"
 git push --tags
 git push
 ----
+Because 'git push --tags' does not push the empty commit with commit message 'ReaR 2.X release'
+a subsequent plain 'git push' is needed also get that commit pushed,
+see https://github.com/rear/rear/issues/3238#issuecomment-2553668279
 
 === Create a new 'stable' branch:
 
