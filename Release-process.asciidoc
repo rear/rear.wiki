@@ -83,13 +83,13 @@ cd rear-release
 
 === Add empty commit in master branch to denote where the release happened:
 ----
-git commit -S --allow-empty -m 'ReaR 2.X release'
+git commit -S<keyid> --allow-empty -m 'ReaR 2.X release'
 ----
 
 === Tag version in master branch:
 ----
-git tag -s -a rear-2.X -m "Rear release 2.X"
-git tag -s -a 2.X -m "Rear release 2.X"
+git tag -u <keyid> -a rear-2.X -m "Rear release 2.X"
+git tag -u <keyid> -a 2.X -m "Rear release 2.X"
 ----
 
 === Finally push the changes in the local git clone to our GitHub rear/rear repository:
