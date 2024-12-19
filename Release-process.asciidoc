@@ -107,8 +107,9 @@ see https://github.com/rear/rear/issues/3238#issuecomment-2553668279
 
 === Create a new 'stable' branch:
 
-At GitHub under `< > Code` in the branches `mas... v` dropdown menu use 'Switch branches/tags' to create a new branch named 'rear-2.X'
+At GitHub under `< > Code` in the branches `mas... v` dropdown menu use 'Switch branches/tags' to create a new branch named 'rear-2.X'.
 
+It is questionable if an additional branch with same name as a tag may cause more confusion than to be actually helpful, see https://github.com/rear/rear/issues/3238#issuecomment-2553173729 and subsequent comments. 
 
 == Distribution
 
