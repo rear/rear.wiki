@@ -95,6 +95,7 @@ git tag -u <keyid> -a 2.X -m "Rear release 2.X"
 === Finally push the changes in the local git clone to our GitHub rear/rear repository:
 ----
 git push --tags
+git push
 ----
 
 === Create a new 'stable' branch:
