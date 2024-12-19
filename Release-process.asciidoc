@@ -8,20 +8,22 @@ In order to have a well-documented release process, please add any necessary ste
 - Update milestone planning at: https://github.com/rear/rear/issues/milestones
 - Announce freeze period and ask for community testing via our "ReaR Download" page
 
+=== Test packaging (RPM, DEB):
+----
+make rpm OFFICIAL=1
+make deb OFFICIAL=1
+
+rpmlint -vi dist/rear-2.X-1.*.rpm
+rpmlint -vi dist/rear-2.X-1.*.src.rpm
+
+make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
+----
+
 == Preparation
-
-This all becomes part of a +make release+ target ! (Wishful thinking ?)
-
-=== Make a pristine local git clone of our GitHub rear/rear repository and change into it:
-----
-git clone https://github.com/rear/rear.git
-
-cd rear
-----
 
 === Finalize commits/versions:
 
-* Update the ChangeLog file (when we have one), or the release notes on the rear web pages
+* Update the release notes on the ReaR web pages
 
 * To compile the information for the release notes use the following commands:
 ----
@@ -30,14 +32,16 @@ git log --format="%ae %ad%n%s :%n%b%n" --graph | fmt -78 -t | less
 ----
 to find all modifications since last release.
 
-* Convert the release notes from the ReaR web pages into a simple text file:
+* Convert the release notes from the ReaR web pages into ASCII text:
 ----
 export LC_ALL=POSIX
 export LANG=POSIX
-lynx --dump https://relax-and-recover.org/documentation/release-notes-2-NN > doc/rear-release-notes.txt
+lynx --dump https://relax-and-recover.org/documentation/release-notes-2-X > doc/rear-release-notes.txt
 ----
 
 * Add the list of contributors which did something for this new release via (in this example the previous release was 2.7):
+
+Skipped because it seems this is no longer done - at least not since ReaR 2.4 - because doc/rear-release-notes.txt does not contain contributor names.
 ----
 git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e 's/,/, /g'
 ----
@@ -54,34 +58,39 @@ git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e '
 
 * packaging/debian/rear.dsc : Update Version
 
-=== Test packaging (RPM, DEB, ...):
-----
-make rpm OFFICIAL=1
-make deb OFFICIAL=1
-
-rpmlint -vi dist/rear-2.x-1.*.rpm
-rpmlint -vi dist/rear-2.x-1.*.src.rpm
-
-make dist OFFICIAL=1  (for the tar-ball to be used to upload to ??)
-----
-
 === Create OBS build:
+Skipped for now because 'obs' related things in Makefile look problematic,
+e.g. see https://github.com/rear/rear/issues/3369
+but also other things look problematic,
+it seems the 'obs' related things in Makefile are outdated.
+Furthermore it seems creating things on OBS should happen after the actual release?
 ----
 make obs OFFICIAL=1
 ----
 
+== The actual release
+
+=== Make a pristine local git clone of our GitHub rear/rear repository and change into it:
+----
+git clone https://github.com/rear/rear.git
+
+mv rear rear-release
+
+cd rear-release
+----
+
 === Add empty commit in master branch to denote where the release happened:
 ----
-git commit -S --allow-empty -m 'ReaR 2.x release'
+git commit -S --allow-empty -m 'ReaR 2.X release'
 ----
 
 === Tag version in master branch:
 ----
-git tag -s -a rear-2.xx -m "Rear release 2.xx"
-git tag -s -a 2.xx -m "Rear release 2.xx"
+git tag -s -a rear-2.X -m "Rear release 2.X"
+git tag -s -a 2.X -m "Rear release 2.X"
 ----
 
-=== If everything looks OK push the changes in the local git clone to our GitHub rear/rear repository:
+=== Finally push the changes in the local git clone to our GitHub rear/rear repository:
 ----
 git push --tags
 ----
