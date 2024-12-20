@@ -193,7 +193,6 @@ OUTPUT=ISO
 BACKUP=NETFS
 BACKUP_OPTIONS="nfsvers=3,nolock"
 BACKUP_URL=nfs://192.168.178.66/nfs
-NETFS_KEEP_OLD_BACKUP_COPY=yes
 REQUIRED_PROGS+=( snapper chattr )
 PROGS+=( lsattr )
 COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
