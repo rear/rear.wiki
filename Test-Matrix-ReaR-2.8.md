@@ -185,6 +185,12 @@ TARGET                   SOURCE
 Tested with GitHub master code plus the initial changes in https://github.com/rear/rear/pull/3356
 see https://github.com/rear/rear/pull/3356/commits/5bdeaff0c7cfcc6b3f217339b50bcd3412bdaa1e
 
+Also tested on SLES 15 SP6 with the released ReaR 2.8 built as RPM on the openSUSE Build Service
+https://build.opensuse.org/package/show/Archiving:Backup:Rear/rear-2.8
+for SLE 15 SP3 (the SLE service pack number does not matter for ReaR because ReaR is only bash scripts, e.g. SP3 versus SP6) on x86_64 from the openSUSE Build Service download location
+http://download.opensuse.org/repositories/Archiving:/Backup:/Rear/SLE_15_SP3/x86_64/rear-2.8-3.x86_64.rpm
+
+
 etc/rear/local.conf (based on the template conf/examples/SLE12-SP2-btrfs-example.conf)
 ```
 # grep -v '^#' etc/rear/local.conf
