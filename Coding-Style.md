@@ -21,7 +21,7 @@ From this overall idea the following coding hints are derived.
 For the fun of it an extreme example what coding style should be avoided:
 <pre>
 #!/bin/bash
-for i in `seq 1 2 $((2*$1-1))`;do echo $((j+=i));done
+for i in `seq 1 2 $((2*${1-10}-1))`;do echo $((j+=i));done
 </pre>
 Try to find out what that code is about - it does a useful thing.
 
