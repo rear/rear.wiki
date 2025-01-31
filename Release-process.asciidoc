@@ -92,8 +92,8 @@ git commit -S<keyid> --allow-empty -m 'ReaR 2.X release'
 
 === Tag version in master branch:
 ----
-git tag -u <keyid> -a rear-2.X -m "Rear release 2.X"
-git tag -u <keyid> -a 2.X -m "Rear release 2.X"
+git tag -u <keyid> -a rear-2.X -m "ReaR release 2.X"
+git tag -u <keyid> -a 2.X -m "ReaR release 2.X"
 ----
 
 === Finally push the changes in the local git clone to our GitHub rear/rear repository:
