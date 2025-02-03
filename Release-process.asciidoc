@@ -57,6 +57,9 @@ git log --format="%aN" $(git merge-base master 2.7)..master | sort -u | sed -e '
 * packaging/rpm/rear.spec : Update Version
 
 * packaging/debian/changelog : Add changelog entries
+** Use `debchange` if available to automate the changelog formatting:
+** To create the entry: `cd packaging; EDITOR=emacs debchange -v 2.X-1` (change the editor according to your preferences)
+** To update the entry (for example to update the timestamp): `cd packaging; EDITOR=emacs debchange -r` (if not editing anything, save the file anyway for the timestamp update to take effect)
 
 * packaging/debian/rear.dsc : Update Version
 
