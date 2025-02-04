@@ -92,6 +92,7 @@ git commit -S<keyid> --allow-empty -m 'ReaR 2.X release'
 ----
 
 === Tag version in master branch:
+Regarding the two tags 'rear-2.X' and '2.X' see https://github.com/rear/rear/pull/3389#issuecomment-2632131305
 ----
 git tag -u <keyid> -a rear-2.X -m "ReaR release 2.X"
 git tag -u <keyid> -a 2.X -m "ReaR release 2.X"
