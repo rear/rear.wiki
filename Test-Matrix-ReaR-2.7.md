@@ -946,9 +946,11 @@ In particular networking worked in the ReaR recovery system
 (it is needed there to access the backup on the NFS server)
 but in the rebooted recreated system there was no networking
 (only the loopback interface was active).
-Rather unexpected that SLES 15 SP 6 networking
-does not work on the recreated system
-with the restored network config files from the backup.
+Rather unexpected that with SLES 15 SP 6
+its default DHCP based networking
+with a single (virtual) ethernet card
+does no longer work on the recreated system
+with the restored network config files from the backup?
 
 ## RHEL
 
