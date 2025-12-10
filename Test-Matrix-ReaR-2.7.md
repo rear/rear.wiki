@@ -888,6 +888,68 @@ TARGET        SOURCE                                 FSTYPE
 `-/boot       /dev/sda2                              ext4
 ```
 
+### SLES 15 SP 6 with default btrfs structure
+
+The dracut-mkinitrd-deprecated RPM package must be installed
+to have /sbin/mkinitrd which is needed to create the initrd
+during "rear recover".
+
+On a KVM/QEMU VM with BIOS and a single 15G virtual harddisk:
+```
+# lsblk -ipo NAME,TRAN,TYPE,FSTYPE,SIZE,MOUNTPOINTS
+
+NAME        TRAN   TYPE FSTYPE   SIZE MOUNTPOINTS
+/dev/sr0    sata   rom  iso9660 15.3G 
+/dev/vda    virtio disk           15G 
+|-/dev/vda1 virtio part            8M 
+|-/dev/vda2 virtio part btrfs     13G /var
+|                                     /tmp
+|                                     /usr/local
+|                                     /srv
+|                                     /root
+|                                     /opt
+|                                     /home
+|                                     /boot/grub2/x86_64-efi
+|                                     /boot/grub2/i386-pc
+|                                     /.snapshots
+|                                     /
+`-/dev/vda3 virtio part swap       2G [SWAP]
+```
+
+etc/rear/local.conf (based on the template conf/examples/SLE12-SP2-btrfs-example.conf)
+```
+# grep -v '^#' etc/rear/local.conf
+
+OUTPUT=ISO
+BACKUP=NETFS
+BACKUP_OPTIONS="nfsvers=3,nolock"
+BACKUP_URL=nfs://192.168.178.66/nfs
+REQUIRED_PROGS+=( snapper chattr lsattr )
+COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
+SSH_ROOT_PASSWORD="rear"
+USE_DHCLIENT="yes"
+FIRMWARE_FILES=( 'no' )
+MODULES=( 'loaded_modules' )
+USE_SERIAL_CONSOLE='no'
+```
+
+`USE_SERIAL_CONSOLE='no'` avoids https://github.com/rear/rear/issues/2843
+`No recovery system startup messages (inappropriate kernel 'console' setting)`
+when no serial console is used.
+
+Tested "rear mkbackup" and then "rear recover"
+on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
+
+All looks well during "rear recover".
+In particular networking worked in the ReaR recovery system
+(it is needed there to access the backup on the NFS server)
+but in the rebooted recreated system there was no networking
+(only the loopback interface was active).
+Rather unexpected that SLES 15 SP 6 networking
+does not work on the recreated system
+with the restored network config files from the backup.
+
 ## RHEL
 
 ### RHEL 9beta (BACKUP=NETFS)
