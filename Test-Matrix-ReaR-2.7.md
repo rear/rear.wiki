@@ -936,16 +936,24 @@ MODULES=( 'loaded_modules' )
 USE_SERIAL_CONSOLE='no'
 ```
 
-`USE_SERIAL_CONSOLE='no'`
+```
+USE_SERIAL_CONSOLE='no'
+```
 avoids
 https://github.com/rear/rear/issues/2843
-`No recovery system startup messages (inappropriate kernel 'console' setting)`
+```
+No recovery system startup messages (inappropriate kernel 'console' setting)
+```
 when no serial console is used.
 
-`PRE_RECOVERY_COMMANDS=( 'sed -i -e "s/,space_cache,/,space_cache=v2,/" /var/lib/rear/layout/disklayout.conf' )`
+```
+PRE_RECOVERY_COMMANDS=( 'sed -i -e "s/,space_cache,/,space_cache=v2,/" /var/lib/rear/layout/disklayout.conf' )
+```
 avoids
 https://github.com/rear/rear/issues/3545
-`"rear recover" btrfs filesytem upgrade issue with 'space_cache' mount option`
+```
+"rear recover" btrfs filesytem upgrade issue with 'space_cache' mount option
+```
 when there is a btrfs filesystem which was created by older btrfs software
 and meanwhile the system software became upgraded to newer btrfs software
 but the btrfs filesystem was not upgraded to the newer btrfs default 'space_cache=v2',
