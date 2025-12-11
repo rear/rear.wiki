@@ -926,6 +926,8 @@ BACKUP_OPTIONS="nfsvers=3,nolock"
 BACKUP_URL=nfs://192.168.178.66/nfs
 REQUIRED_PROGS+=( snapper chattr lsattr )
 COPY_AS_IS+=( /usr/lib/snapper/installation-helper /etc/snapper/config-templates/default )
+BACKUP_PROG_INCLUDE=( /boot/grub2/i386-pc /boot/grub2/x86_64-efi /home /opt /root /tmp /srv /usr/local /var )
+PRE_RECOVERY_COMMANDS=( 'sed -i -e "s/,space_cache,/,space_cache=v2,/" /var/lib/rear/layout/disklayout.conf' )
 POST_RECOVERY_SCRIPT=( 'if snapper --no-dbus -r $TARGET_FS_ROOT get-config | grep -q "^QGROUP.*[0-9]/[0-9]" ; then snapper --no-dbus -r $TARGET_FS_ROOT set-config QGROUP= ; snapper --no-dbus -r $TARGET_FS_ROOT setup-quota && echo snapper setup-quota done || echo snapper setup-quota failed ; else echo snapper setup-quota not used ; fi' )
 SSH_ROOT_PASSWORD="rear"
 USE_DHCLIENT="yes"
@@ -934,23 +936,32 @@ MODULES=( 'loaded_modules' )
 USE_SERIAL_CONSOLE='no'
 ```
 
-`USE_SERIAL_CONSOLE='no'` avoids https://github.com/rear/rear/issues/2843
+`PRE_RECOVERY_COMMANDS=( 'sed -i -e "s/,space_cache,/,space_cache=v2,/" /var/lib/rear/layout/disklayout.conf' )`
+avoids
+https://github.com/rear/rear/issues/3545
+`"rear recover" btrfs filesytem upgrade issue with 'space_cache' mount option`
+when there is a btrfs filesystem which was created by older btrfs software
+and meanwhile the system software became upgraded to newer btrfs software
+but the btrfs filesystem was not upgraded to the newer btrfs default 'space_cache=v2',
+cf. https://en.opensuse.org/SDB:Disaster_Recovery#Version_upgrades_with_Relax-and-Recover
+```
+When you have a working disaster recovery procedure,
+do not upgrade ReaR and do not change the basic software that is used by ReaR
+(like partitioning tools, filesystem tools, bootloader tools, ISO image creating tools, and so on).
+
+For each ReaR version upgrade and for each change of a software that is used by ReaR
+you must carefully and completely re-validate that your particular disaster recovery procedure
+still works for you. 
+```
+
+`USE_SERIAL_CONSOLE='no'`
+avoids
+https://github.com/rear/rear/issues/2843
 `No recovery system startup messages (inappropriate kernel 'console' setting)`
 when no serial console is used.
 
 Tested "rear mkbackup" and then "rear recover"
 on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
-
-All looks well during "rear recover".
-In particular networking worked in the ReaR recovery system
-(it is needed there to access the backup on the NFS server)
-but in the rebooted recreated system there was no networking
-(only the loopback interface was active).
-Rather unexpected that with SLES 15 SP 6
-its default DHCP based networking
-with a single (virtual) ethernet card
-does no longer work on the recreated system
-with the restored network config files from the backup?
 
 ## RHEL
 
