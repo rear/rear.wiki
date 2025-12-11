@@ -936,6 +936,12 @@ MODULES=( 'loaded_modules' )
 USE_SERIAL_CONSOLE='no'
 ```
 
+`USE_SERIAL_CONSOLE='no'`
+avoids
+https://github.com/rear/rear/issues/2843
+`No recovery system startup messages (inappropriate kernel 'console' setting)`
+when no serial console is used.
+
 `PRE_RECOVERY_COMMANDS=( 'sed -i -e "s/,space_cache,/,space_cache=v2,/" /var/lib/rear/layout/disklayout.conf' )`
 avoids
 https://github.com/rear/rear/issues/3545
@@ -953,12 +959,6 @@ For each ReaR version upgrade and for each change of a software that is used by 
 you must carefully and completely re-validate that your particular disaster recovery procedure
 still works for you. 
 ```
-
-`USE_SERIAL_CONSOLE='no'`
-avoids
-https://github.com/rear/rear/issues/2843
-`No recovery system startup messages (inappropriate kernel 'console' setting)`
-when no serial console is used.
 
 Tested "rear mkbackup" and then "rear recover"
 on another KVM/QEMU VM with BIOS and a single 15G virtual harddisk.
