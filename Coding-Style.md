@@ -268,7 +268,7 @@ Assume `foo*bar` is used but no file matches, then
 * `ls foo*bar` becomes plain `ls` which lists all files in the current working directory instead of the intended files
 * `grep SOMETHING foo*bar` becomes `grep SOMETHING` which searches for SOMETHING in the standard input (i.e. on stdin) that is normally what the user types in on his keyboard instead of the intended search for SOMETHING in files that match `foo*bar` but usually while ReaR is running the user does not type on his keyboard so `grep SOMETHING` waits endlessly for input and for the user it looks as if ReaR has hung up
 
-Be prepared for possibly empty or empty looking (i.e. blank) values.
+Be prepared for possibly empty or empty looking (i.e. blank) values:
 
 For example code like
 <pre>
@@ -296,6 +296,22 @@ for user in "${USERS[@]}" ; do
 done
 </pre>
 when empty or blank lines are wrong in the valid_users file.
+
+Be prepared for possibly empty command options:
+
+In particular in non-debug modes the ReaR variables `v` and `verbose` are empty
+so those variables must be used without quoting to avoid that they falsely become
+an unwated additional empty argument for example as in
+<pre>
+unset v
+touch myfile
+set -x
+cp "$v" myfile myfile.old
+
++ cp '' myfile myfile.old
+cp: target 'myfile.old' is not a directory
+</pre>
+cf. https://github.com/rear/rear/pull/3571#issuecomment-3938572559
 
 # Return early, return often
 
