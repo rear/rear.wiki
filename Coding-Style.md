@@ -3,11 +3,11 @@
 
 [Relax-and-Recover](https://relax-and-recover.org/) is written in [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) (Bash version 4 is needed), a language that can be used in various styles. We like to make it easier for everybody to understand the Relax-and-Recover code and subsequently to contribute fixes and enhancements.
 
-Here is a collection of coding hints that should help to get a more consistent code base.
+Here is a collection of coding recommendations that should help to get a more consistent code base.
 
-Don't be afraid to contribute to Relax-and-Recover even if your contribution does not fully match all this coding hints. Currently large parts of the Relax-and-Recover code are not yet in compliance with this coding hints. This is an ongoing step by step process. Nevertheless try to understand the idea behind this coding hints so that you know how to break them properly (i.e. "learn the rules so you know how to break them properly").
+Don't be afraid to contribute to Relax-and-Recover even if your contribution does not fully match all this coding recommendations. Currently large parts of the Relax-and-Recover code are not yet in compliance with this coding recommendations. This is an ongoing step by step process. Nevertheless try to understand the idea behind this coding recommendations so that you know how to break them properly (i.e. "learn the rules so you know how to break them properly").
 
-The overall idea behind this coding hints is:
+The overall idea behind this coding recommendations is:
 
 # Make yourself understood
 
@@ -16,7 +16,7 @@ to make your code maintainable which means<br>
 at any time later others still understand your code<br>
 so they can properly fix and enhance your code as needed.</b>
 
-From this overall idea the following coding hints are derived.
+From this overall idea the following coding recommendations are derived.
 
 For the fun of it an extreme example what coding style should be avoided:
 <pre>
@@ -105,7 +105,7 @@ Implement adaptions and enhancements in a backward compatible way so that your c
 
 # Dirty hacks welcome
 
-When there are special issues on particular systems it is more important that the Relax-and-Recover code works than having nice looking clean code that sometimes fails. In such special cases any dirty hacks that intend to make it work everywhere are welcome. But for dirty hacks the above listed coding hints become mandatory rules:
+When there are special issues on particular systems it is more important that the Relax-and-Recover code works than having nice looking clean code that sometimes fails. In such special cases any dirty hacks that intend to make it work everywhere are welcome. But for dirty hacks the above listed coding recommendations become mandatory rules:
 
 * Provide a comment in the code that tells what exact code part is a dirty hack (use the term "dirty hack").
 * Provide explanatory comments that tell what a dirty hack does together with a GitHub issue or any other public accessible and stable URL that tells about the reasoning behind the dirty hack to enable others to properly adapt or clean up a dirty hack at any time later when the reason for it had changed or gone away.
