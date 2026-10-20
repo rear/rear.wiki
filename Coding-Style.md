@@ -213,6 +213,12 @@ function help_to_do_something () {
     ...
 }
 ...
+if ! help_to_do_something ; then
+    LogPrintError "aborting do_something (help_to_do_something failed)"
+    unset -f help_to_do_something
+    return 1
+fi
+...
 unset -f help_to_do_something
 </pre>
 
