@@ -201,19 +201,45 @@ All scripts in usr/share/rear/ are sourced from within the Source() function so 
 * Use the `function` keyword to define a function.
 * Function names should be lower case, words separated by underline (`_`).
 * In general local variables in functions must be marked with `local` to avoid that a variable with same name that may exist outside of the function (e.g. a variable in a script) could get set to an unintended new value by the function.
+* Local helper functions must be 'unset' because bash does not support 'local function ...' to ensure that only locally intended specific helper functions cannot be misused as generic global functions (cf. https://unix.stackexchange.com/questions/104755/how-can-i-create-a-local-function-in-my-bashrc and https://github.com/rear/rear/pull/3647#issuecomment-5951434875)
 
-Example:
+Example of a helper function that is meant to be used only within one specific script:
 <pre>
-function install_grub2 () {
+# 123_do_something.sh
+local ...
+...
+function help_to_do_something () {
+    local ...
+    ...
+}
+...
+unset -f help_to_do_something
+</pre>
+
+Example of a generic global function with nested helper functions:
+<pre>
+function install_bootloader () {
     local bootloader_install_device="$1"
     if ! test "$bootloader_install_device" ; then
-        BugError "install_grub2() called without bootloader_install_device argument"
+        BugError "install_bootloader() called without bootloader_install_device argument"
     fi
     if ! test -b "$bootloader_install_device" ; then
-        Error "Cannot install GRUB2 in '$bootloader_install_device' (no block device)"
+        Error "Cannot install bootloader on '$bootloader_install_device' (no block device)"
     fi
-    Debug "Installing GRUB2 in '$bootloader_install_device'"
+    Debug "Installing bootloader on '$bootloader_install_device'"
+    function bios_bootloader_install () {
+        local ...
+        Debug "Installing bootloader for BIOS booting"
+        ...
+    }
+    function efi_bootloader_install ()  {
+        local 
+        Debug "Installing bootloader for EFI booting"
+        ...
+    }
     ...
+    unset -f bios_bootloader_install
+    unset -f efi_bootloader_install
 }
 </pre>
 
