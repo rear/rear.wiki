@@ -238,8 +238,7 @@ function install_bootloader () {
         ...
     }
     ...
-    unset -f bios_bootloader_install
-    unset -f efi_bootloader_install
+    unset -f bios_bootloader_install efi_bootloader_install
 }
 </pre>
 
