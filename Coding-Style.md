@@ -208,18 +208,18 @@ Example of a helper function that is meant to be used only within one specific s
 # 123_do_something.sh
 local ...
 ...
-function help_to_do_something () {
+function prepare_something () {
     local ...
     ...
 }
 ...
-if ! help_to_do_something ; then
-    LogPrintError "aborting do_something (help_to_do_something failed)"
-    unset -f help_to_do_something
+if ! prepare_something ; then
+    LogPrintError "cannot do_something (prepare_something failed)"
+    unset -f prepare_something
     return 1
 fi
 ...
-unset -f help_to_do_something
+unset -f prepare_something
 </pre>
 
 Example of a generic global function with nested helper functions:
