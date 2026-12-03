@@ -434,7 +434,7 @@ This way no COMMAND output is in ReaR's log file but it is more important that t
 if COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
     Log "COMMAND finished with zero exit code"
 else
-    LogPrintError "COMMAND failed with non-zero exit code $?"
+    LogPrint "COMMAND failed with non-zero exit code $?"
     LogPrint "Trying FALLBACK_COMMAND instead"
     if FALLBACK_COMMAND ... 0&lt;&amp;6 1&gt;&amp;7 2&gt;&amp;8 ; then
         Log "FALLBACK_COMMAND finished with zero exit code"
