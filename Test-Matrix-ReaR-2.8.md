@@ -4,6 +4,7 @@ We will fill up this page with tests we have done.
 
 We appreciate input and feedback from the ReaR community.
 
+The "ReaR 2.8 release" commit at GitHub is d9f5befdda4e0e685e4be09cef6069bc24c39968 dated Dec 19 2024
 
 ## Debian
 
