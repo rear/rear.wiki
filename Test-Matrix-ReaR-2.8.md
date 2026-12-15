@@ -227,7 +227,7 @@ SLES 12 is no longer supported by ReaR upstream,
 only SLES 15 and openSUSE Leap 15.x are supported by ReaR upstream, see
 https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
 
-Nevertheless a simple SLES 15 system was tested here to show that
+Nevertheless a simple SLES 12 system was tested here to show that
 "ReaR 2.8 may still work for SLES < 15 and openSUSE Leap < 15.x", see
 https://github.com/rear/rear.github.com/blob/master/documentation/release-notes-2-8.md
 
